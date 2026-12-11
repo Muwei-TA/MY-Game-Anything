@@ -38,19 +38,19 @@ function shelf(k='py',keep=false){
  <a class="bookTitle" href="https://github.com/${I[k][6]}" target="_blank" rel="noreferrer noopener">${I[k][4]} ${ic('ext')}</a>
  ${entryCard(k)}
  <p class="muted">${k==='park'?'关卡根据专栏主题设计，链接定位到作者目录。':k==='ai'?'主课在前，扩展材料在后。部分案例保留原文英语。':''}点击标题联网阅读，写回信可记录自己的例子。</p>
- <div class="resources"><input type="search" id="find" aria-label="搜索本书" placeholder="标题、章节或回信…" value="${esc(query)}"><select id="group" aria-label="按章节筛选"><option value="">全部章节</option>${sections.map(t=>`<option value="${esc(t)}" ${t===filterKey?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+ <div class="resources"><input type="search" id="find" aria-label="搜索本书" placeholder="${k==='ai'?'搜索标题、中文要点或回信…':'标题、章节或回信…'}" value="${esc(query)}"><select id="group" aria-label="按章节筛选"><option value="">全部章节</option>${sections.map(t=>`<option value="${esc(t)}" ${t===filterKey?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
  <div class="tabs bookTabs">${tab('filter:all',viewMode==='all','全部')}${tab('filter:open',viewMode==='open','未过关')}${tab('filter:review',viewMode==='review','复习 '+chapterCount(k,2))}${tab('filter:star',viewMode==='star','收藏 '+chapterCount(k,4))}${tab('letters',reviewOnly,'我的回信')}</div>
  <div class="line"><strong id="found"></strong><div class="line right" id="pages"></div></div><div class="reading"></div>`);
  $('#find').oninput=e=>{query=e.target.value;pageNo=0;renderRows()};
  $('#group').onchange=e=>{filterKey=e.target.value;pageNo=0;renderRows()};
- renderRows();if(keep){$('.reading').scrollTop=bookScroll;modal.scrollTop=dialogScroll}
+ const offset=bookScroll;renderRows();if(keep){$('.reading').scrollTop=offset;modal.scrollTop=dialogScroll}
 }
 function renderRows(){
  const k=readIsland,needle=query.trim().toLowerCase();
  selection=[];
  CATALOG[k].forEach(([g,title],i)=>{
   const memo=data.notes[k+':'+i]||'',flags=data.chap[k+'-'+i]||0;
-  if((filterKey&&filterKey!==g)||(reviewOnly&&!memo)||!(g+title+memo).toLowerCase().includes(needle))return;
+  if((filterKey&&filterKey!==g)||(reviewOnly&&!memo)||!(g+title+memo+(k==='ai'?LESSONS[k][i]?.goal||'':'')).toLowerCase().includes(needle))return;
   if((viewMode==='review'&&!(flags&2))||(viewMode==='star'&&!(flags&4))||(viewMode==='open'&&((flags&1)||!LESSONS[k][i])))return;
   selection.push(i)
  });
@@ -77,7 +77,11 @@ function launchChapter(id,fromBook=false){
  if(!hasChapter(id))return;
  const [k,j]=id.split('-'),i=+j,{kind,goal,learn,items,trap,hint,recap,explain}=LESSONS[k][i],
   [group,title,url]=CATALOG[k][i],n=items.length;
- if(fromBook)rememberScroll();
+ if(fromBook){
+  rememberScroll();
+  const rank=selection.indexOf(i);
+  if(rank>=0&&pageNo!==Math.floor(rank/chunkSize)){pageNo=Math.floor(rank/chunkSize);bookScroll=0}
+ }
  if(k!==readIsland||!fromBook){
   query=filterKey='';reviewOnly=false;viewMode='all';selection=[];pageNo=Math.floor(i/chunkSize);bookScroll=dialogScroll=0
  }
@@ -105,7 +109,7 @@ function launchChapter(id,fromBook=false){
   feed.className='notice '+cls;feed.innerHTML=ic(cls==='tip'?'bulb':cls==='bad'?'reset':'env')+'<div class="notetext">'+esc(s)+'</div>'
  };
  const step=()=>completedSteps.length;
- const tip=()=>explain?.[step()]||hint;
+ const tip=()=>explain?.[step()]?hint+'　'+explain[step()]:hint;
  const flag=()=>{assisted=true;data.chap[id]|=2;save()};
  $('#clue').onclick=()=>{flag();note(tip(),'tip');feed.scrollIntoView({block:'nearest'})};
  $('#starLesson').onclick=e=>{data.chap[id]^=4;save();e.currentTarget.innerHTML=star()};
