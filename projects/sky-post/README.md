@@ -10,6 +10,21 @@
 
 [逐篇清单与统计口径](COVERAGE.md) · [来源路径](sources.tsv) · 用 `python3 check_lessons.py` 查看已接入篇数。
 
+## M9 · 实操工坊
+
+打开「逐篇闯关 → 实操工坊」后，目录只保留能实操的篇目。可以先试起风邮局第 4 天，装袋时处理空袋、整除和有余量三种情况。想练二分查找，到齿轮钟楼搜「二分查找」。要做模型手算，在 AI 工程选择「练习 · 手算与排错」。
+
+| 教材 | 关联篇目 | 在工坊里做什么 |
+| --- | ---: | --- |
+| Python-100-Days | 123 | 编辑并运行 Python，395 组输入对照输出。点样例看实际差异，点击「下个空位」可定位待填写代码 |
+| Hello 算法 | 100 | 根据当前数组、图、子问题或操作记录逐步推演。重开可换一组数据 |
+| PythonPark | 139 | 在仓储、图像处理、机器学习等情境中处理离线样本 |
+| AI Engineering | 447 | 在资源预算、模型计算和评估中验证决策，含 51 篇手算与排错练习 |
+
+工坊覆盖 **809 篇**。PythonPark 与 AI 工程的 586 个入口复用 116 个参数化实验，相近主题可以用新数据重练。工坊与基础关、稽查分别计分，不增加来源数。脱离手册独立练习时可以先想好答案再操作。首次独立通过得 3 星，出错或请求提示最高得 2 星，查看 Python 参考解法最高得 1 星。每篇保留最高星，重开可以补星。代码草稿仅留在当前关卡，导出存档不包含代码。
+
+Python 练习在本机运行。网站、数据库、网络采集、机器学习等章节用普通变量和小型样本模拟其中一条规则，不会连接真实服务或训练模型。
+
 ## M8 · 故障现场与职业实践
 
 在「逐篇闯关 → AI 工程」按章节筛选「故障现场」、「职业实践」或「术语专题」。原有的 2,583 篇顺序保持不变。追加的第 2014 至 2073 篇是 60 个现场案例，后面是项目验收、推理工程师面试和 15 篇术语专题。先看症状，依据日志和测量数据判断原因，再决定如何验证。例如，第 2016 篇需要解释为什么缓存池只用了 5% 仍会内存不足。案例使用教材版本的实验条件，数值不能直接套用到其他机器。
@@ -52,7 +67,7 @@ AI 部分按固定版本的 MIT 授权选用课程练习、选项、解释与术
 python3 build.py
 ~~~
 
-输出的 SkyPost.html 可以单独分发给学习者，亦会生成一份带 ga.json 的 game-anything/sky-post-browser 游戏目录。没有外部服务、CDN 或模型密钥依赖。Python 关卡在 Web Worker 里运行 Skulpt 1.2.0 的 Python 3 子集，按三组样本对照打印结果。没有文件、网络或第三方导入练习。请只输入自己的练习代码。其余课程使用小型离线数据，旨在展示计算机制。样例通过不能证明对所有输入都正确，也不能衡量学习迁移。
+输出的 SkyPost.html 可以单独分发给学习者，亦会生成一份带 ga.json 的 game-anything/sky-post-browser 游戏目录。没有外部服务、CDN 或模型密钥依赖。Python 关卡在 Web Worker 里运行 Skulpt 1.2.0 的 Python 3 子集，按每题至少三组样本对照打印结果。没有文件、网络或第三方导入练习。请只输入自己的练习代码。其余课程使用小型离线数据，旨在展示计算机制。样例通过不能证明对所有输入都正确，也不能衡量学习迁移。
 
 使用 [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything/tree/929cb38c57d500941ce1c23708132a995ba445a2) 0.1.1 创建工作区与浏览器工程，游戏规则及界面为独立实现，面向真人。调试时可在仓库根目录完成 npm ci 后，在本目录运行以下命令。限定在生成的 game 子目录。
 
@@ -67,6 +82,7 @@ node ../../harness/cli/ga.mjs serve game-anything/sky-post-browser/game --raw
 - shell.html、base.css、game.js 构成地图、关卡导航、存档及复习逻辑。sky.png 是原创地图插画。
 - py.js、algo.js、park.js、ai.js 和 finale.js 分别提供五段关卡。每关包含目标、讲解、提示、复盘、来源、交互和测试路径。catalog.js 保留首版索引顺序。新增单元保存在 lessons/ 下，atlas.js 与 atlas.css 提供逐篇交互。构建时把关卡和书目按固定顺序嵌入 HTML。
 - worker.js、pybuiltins.js 与 py-engine/ 下的 Skulpt 运行时共同处理 Python。程序在本机新建的工作线程里执行，有输出上限和运行超时。组件授权见 licenses/ 和游戏内的「帮助」。
+- challenges.js 处理稽查、实操入口与独立星数。lab.js 和 lab.css 提供实操界面，py-lab.js、algo-lab.js、data-lab.js 提供练习。verify-inspection.cjs 和 verify-lab.cjs 验证成品，两种宽度都要测。
 - verify.cjs 逐步操作 57 关经典主线。verify-atlas.cjs 在两种宽度下逐篇操作，每关先故意选错、用提示、重试，再验证正确路径与存档恢复。journey.cjs 检验错误答案、提示、手写代码、收藏、复习、回信、导出和跨浏览器上下文恢复。qa/ 保存本次测试结果。测试采用 Chromium 视口模拟，尚未在实体手机、Safari 或 Firefox 上验证。
 
 运行自动化测试需提前安装 Node.js、Playwright 1.65.1 及它使用的 Chromium。仅游玩无需安装这些依赖。
@@ -78,5 +94,9 @@ node verify.cjs
 node journey.cjs
 node verify-atlas.cjs
 node verify-inspection.cjs
+node test-py-lab.cjs
+node test-algo-lab.cjs
+node test-data-lab.cjs
+node verify-lab.cjs
 ~~~
 

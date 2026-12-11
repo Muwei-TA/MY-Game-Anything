@@ -1,7 +1,7 @@
 // The classic game and chapter flags keep their M6 identities. A medal is
 // a personal best: 0 is an attempted run, 1–3 are completed runs.
-const extraModes={scan:'错件稽查'};
-const extraOffers=(mode,k,i)=>mode==='scan'&&!!LESSONS[k]?.[i];
+const extraModes={scan:'错件稽查',lab:'实操工坊'};
+const extraOffers=(mode,k,i)=>mode==='lab'?hasLab(k,i):mode==='scan'&&!!LESSONS[k]?.[i];
 let bookMode='base';
 function readMedals(raw,d){
  for(const mode of Object.keys(extraModes)){
@@ -64,7 +64,8 @@ function launchExtra(mode,id){
  }
  cleanup();now='@'+id;
  const stamp=runner,[group,title,url]=CATALOG[k][i],lv=LESSONS[k][i];
- const exercise=lv;
+ const exercise=mode==='lab'?labFor(k,i):lv;
+ const heading=mode==='scan'?extraModes.scan:({py:'Python 实写',algo:'算法推演',park:'货港实验',ai:'数据实验'})[k];
  const control=(label,attr,icon)=>`<button class="sub" ${attr}>${ic(icon)}${label}</button>`;
  const starText=()=>ic('star')+((data.chap[id]&4)?' 已收藏':' 收藏');
  app.innerHTML=`<main class="stage chapter extraStage" style="--ink:${I[k][2]}">${top()}<div class="sheet">
@@ -73,7 +74,7 @@ function launchExtra(mode,id){
  <div class="kicker">${esc(group)}</div><h1>${esc(title)}</h1><p class="goal">${esc(exercise.goal)}</p>
  <details class="readmore"><summary>随身手册 · 学习规则</summary><p>${esc(exercise.learn)}</p></details>
  <a class="booklink" href="${esc(url)}" rel="noreferrer noopener" target="_blank">${ic('ext')} ${k==='park'?'作者目录':'查看教材'}</a></aside>
- <section class="boardbox"><div class="boardhead"><h2>${extraModes[mode]}</h2><div class="actions">${control('重开','data-extra="retry"','reset')}</div></div>
+ <section class="boardbox"><div class="boardhead"><h2>${heading}</h2><div class="actions">${control('重开','data-extra="retry"','reset')}</div></div>
  <div id="arena"></div><div class="notice" role="status" id="feed"></div></section></div></div></main>`;
  let finished=false;
  const note=(text,style='')=>{
@@ -115,7 +116,8 @@ function launchExtra(mode,id){
   bind()
  };
  bind();
- dispose=mountInspection($('#arena'),exercise,{note,finish,attempt:()=>recordRun(mode,id,0)});
+ const mount=mode==='lab'?mountLab:mountInspection;
+ dispose=mount($('#arena'),exercise,{note,finish,attempt:()=>recordRun(mode,id,0)});
  scrollTo(0,0)
 }
 

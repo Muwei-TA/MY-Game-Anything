@@ -118,6 +118,33 @@ dialog{background:var(--paper);border:2px solid #234462;border-radius:24px;box-s
 .scanControls{gap:6px}.scanControls .sub,.scanControls .primary{font-size:13px;padding:8px 11px;gap:4px}
 .scanControls .primary .ic{display:none}.extraStage .notice{font-size:13px}
 }
+
+.samples{background:#eef7f8;border:1px solid #bad0d9;border-radius:15px;overflow:hidden}
+.sampleTabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid #ccdfe3}
+.sampleTabs button{flex:auto;padding:7px 10px;border-radius:9px;font-weight:750;font-size:14px;min-height:38px;color:#33556d}
+.sampleTabs button[aria-pressed=true]{color:white;background:#136e69;box-shadow:0 2px #14544e}
+.sampleTabs button:hover{outline:1px solid #458ea2}
+.sampleCase{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));padding:14px;gap:14px}
+.sampleCase small{font-weight:800;color:#466984;display:block;margin-bottom:7px}
+.sampleCase pre,.simBoard pre,.exampleCode{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font:600 15px/1.6 "SFMono-Regular",Consolas,monospace}
+.sampleCase .rightAnswer pre{color:#116957}
+.sampleCase .wrongAnswer pre{color:#ab4025}
+.simBoard,.exampleCode{background:#1b3954;color:white;border-radius:15px;overflow:hidden}
+.exampleCode{padding:15px 19px;margin-top:15px}
+.simCap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;color:#ffdf82;font-size:14px;background:#254969}
+.simCap .sub{min-height:36px;padding:4px 10px;border:1px solid #7693a5;color:white;background:#254969;box-shadow:none;font-size:14px}
+.simCap .ic{width:17px}.simBoard pre{padding:17px 19px;line-height:1.8;font-size:17px}
+.decision{font-size:17px;line-height:1.6;margin:17px 0 10px;white-space:pre-wrap}
+.runBar{margin:14px 0 0;flex-wrap:wrap}
+.runBar .primary{margin-left:auto}.runBar .ic{width:16px}
+.extraStage .py-text{min-height:116px;max-height:410px;font-size:16px}
+.extraStage .py-text:focus{outline:2px solid #f8ce6c;outline-offset:-3px}
+@media(max-width:600px){
+ .runBar{gap:6px}.runBar .sub,.runBar .primary{font-size:13px;padding:8px 10px;gap:3px}.runBar .ic{display:none}
+ .simBoard pre,.decision{font-size:15px}.sampleCase pre,.exampleCode{font-size:14px}
+ .sampleCase{padding:11px;gap:9px}.sampleTabs{gap:4px;padding:5px}.sampleTabs button{font-size:13px;padding:6px}
+ .extraStage .py-text{font-size:14px;max-height:285px}
+}
 </style></head><body>
 <div id="app"></div><dialog id="modal"></dialog><div role="status" id="toast"></div>
 <script type="text/plain" id="python-engine">(function(){'use strict';var $jscomp=$jscomp||{};$jscomp.scope={};$jscomp.ASSUME_ES5=!1;$jscomp.ASSUME_NO_NATIVE_MAP=!1;$jscomp.ASSUME_NO_NATIVE_SET=!1;$jscomp.SIMPLE_FROUND_POLYFILL=!1;$jscomp.defineProperty=$jscomp.ASSUME_ES5||"function"==typeof Object.defineProperties?Object.defineProperty:function(m,q,a){m!=Array.prototype&&m!=Object.prototype&&(m[q]=a.value)};$jscomp.getGlobal=function(m){return"undefined"!=typeof window&&window===m?m:"undefined"!=typeof global&&null!=global?global:m};$jscomp.global=$jscomp.getGlobal(this);
@@ -1184,16 +1211,17 @@ Sk.misceval.op2method_={Eq:Sk.builtin.str.$eq,NotEq:Sk.builtin.str.$ne,Gt:Sk.bui
 Sk.builtinFiles={"files":{"src/builtin/sys.js":"var $builtinmodule=function(){var b,a=Math.pow,c={},d=[],e=Sk.getSysArgv();for(b=0;b<e.length;++b)d.push(new Sk.builtin.str(e[b]));return c.argv=new Sk.builtins.list(d),c.copyright=new Sk.builtin.str(\"Copyright 2009-2010 Scott Graham.\\nAll Rights Reserved.\\n\"),Sk.__future__.python3?(c.version=\"3.7(ish) [Skulpt]\",c.version_info=new Sk.builtin.tuple([new Sk.builtin.int_(3),new Sk.builtin.int_(7)])):(c.version=\"2.7(ish) [Skulpt]\",c.version_info=new Sk.builtin.tuple([new Sk.builtin.int_(2),new Sk.builtin.int_(7)])),c.maxint=new Sk.builtin.int_(a(2,53)-1),c.maxsize=new Sk.builtin.int_(a(2,53)-1),c.modules=Sk.sysmodules,c.path=Sk.realsyspath,c.getExecutionLimit=new Sk.builtin.func(function(){return null===Sk.execLimit?Sk.builtin.none.none$:new Sk.builtin.int_(Sk.execLimit)}),c.setExecutionLimit=new Sk.builtin.func(function(a){if(null===Sk.execLimit)throw new Sk.builtin.NotImplementedError(\"Execution limiting is not enabled\");void 0!==a&&(Sk.execLimit=Sk.builtin.asnum$(a))}),c.resetTimeout=new Sk.builtin.func(function(){Sk.execStart=new Date}),c.getYieldLimit=new Sk.builtin.func(function(){return null===Sk.yieldLimit?Sk.builtin.none.none$:new Sk.builtin.int_(Sk.yieldLimit)}),c.setYieldLimit=new Sk.builtin.func(function(a){if(null===Sk.yieldLimit)throw new Sk.builtin.NotImplementedError(\"Yielding is not enabled\");void 0!==a&&(Sk.yieldLimit=Sk.builtin.asnum$(a))}),c.debug=new Sk.builtin.func(function(){return Sk.builtin.none.none$}),c.__stdout__=new Sk.builtin.file(new Sk.builtin.str(\"/dev/stdout\"),new Sk.builtin.str(\"w\")),c.__stdin__=new Sk.builtin.file(new Sk.builtin.str(\"/dev/stdin\"),new Sk.builtin.str(\"r\")),c.stdout=c.__stdout__,c.stdin=c.__stdin__,c};"}};
 
 
-self.onmessage = async ({data:{key,inputs,code}})=>{
+self.onmessage = async ({data:{key,inputs,code,preludes}})=>{
  let results=[];
  for(let value of inputs){
+  const prelude=preludes?preludes[results.length]:key+' = '+JSON.stringify(value);
   let printed='';
   try{
    if(code.length>3600||/\b(import|open|eval|exec|input|__import__|compile|js_eval)\b/.test(code))throw Error('本关限用内置计算与输出，请移除导入、文件或输入操作。');
    Sk.configure({__future__:Sk.python3,output:s=>{printed+=s;if(printed.length>1500)throw Error('输出过长，请检查循环。')},execLimit:650,read:f=>{if(Sk.builtinFiles.files[f])return Sk.builtinFiles.files[f]; throw Error('本关仅使用 Python 内置功能。')}});
-   await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<课内练习>',false,key+' = '+JSON.stringify(value)+'\n'+code,true));
+   await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<课内练习>',false,prelude+'\n'+code,true));
    results.push({value:printed.replace(/\n$/,'')})
-  }catch(e){let err=String(e);err=err.replace(/on line (\d+)/,(_,n)=>'第 '+Math.max(1,Number(n)-1)+' 行');results.push({error:err.slice(0,140)})}
+  }catch(e){let err=String(e);err=err.replace(/on line (\d+)/,(_,n)=>'第 '+Math.max(1,Number(n)-prelude.split('\n').length)+' 行');results.push({error:err.slice(0,140)})}
  }
  self.postMessage(results);
 };
@@ -2831,7 +2859,7 @@ ai:['AI 工程','星轨天文台','#6143a2','99% 21%','AI Engineering from Scrat
 final:['联合夜航','云海总局','#254a71','50% 42%','四岛联合任务','让最后一班飞艇带着正确的信件起飞。','']};
 const islands=['py','algo','park','ai'],routes=[...islands,...(C.final?['final']:[])],ids=routes.flatMap(k=>C[k].map((_,i)=>k+'-'+i)),count=ids.length;
 const num=i=>String(i).padStart(2,'0'),get=id=>{let [k,i]=id.split('-');return C[k][+i]},idOf=(k,i)=>k+'-'+i;
-const KEY='skypost.cn.1',blank=()=>({v:1,won:{},retry:{},notes:{},current:'py-0',audio:false,bookmarks:{},stars:{},chap:{},medals:{scan:{}},last:''});
+const KEY='skypost.cn.1',blank=()=>({v:1,won:{},retry:{},notes:{},current:'py-0',audio:false,bookmarks:{},stars:{},chap:{},medals:{scan:{},lab:{}},last:''});
 let data=blank(),temporary=false,now='',dispose,ctx,readIsland='py',filterKey='',query='',reviewOnly=false,winLock=false,runner=0,toastTimer;
 function clean(raw){
  if(raw?.v!==1||!raw.won||!raw.notes)throw Error('文件格式不符');
@@ -2881,12 +2909,13 @@ function shelf(k='py',keep=false){
  const advanced=bookMode!=='base';
  const available=(i)=>!advanced||extraOffers(bookMode,k,i);
  const entries=CATALOG[k],sections=Array.from(new Set(entries.filter((_,i)=>available(i)).map(r=>r[0])));
+ if(!sections.includes(filterKey))filterKey='';
  const reviewCount=advanced?entries.filter((_,i)=>available(i)&&data.medals[bookMode][k+'-'+i]<3).length:chapterCount(k,2);
  const starCount=entries.filter((_,i)=>available(i)&&(data.chap[k+'-'+i]&4)).length;
  dialog('逐篇闯关 · 教材与回信',`<div class="tabs">${islands.map(a=>tab('track:'+bookMode+':'+a,k===a,I[a][0])).join('')}</div>
  <a class="bookTitle" href="https://github.com/${I[k][6]}" target="_blank" rel="noreferrer noopener">${I[k][4]} ${ic('ext')}</a>
  ${extraMenu(k,bookMode)}
- ${advanced?'<p class="muted">找出错件再盖章。每篇保留最高星数。</p>':entryCard(k)}
+ ${advanced?`<p class="muted">${bookMode==='scan'?'找出错件再盖章。':k==='py'?'手写 Python，核对每组输入的运行结果。':'根据现场数据推演，重开可以换一组数据。'}每篇保留最高星数。</p>`:entryCard(k)}
  <p class="muted">${k==='park'?'关卡根据专栏主题设计，链接定位到作者目录。':k==='ai'?'主课在前，扩展材料在后。部分案例保留原文英语。':''}点击标题联网阅读，写回信可记录自己的例子。</p>
  <div class="resources"><input type="search" id="find" aria-label="搜索本书" placeholder="${k==='ai'?'搜索标题、中文要点或回信…':'标题、章节或回信…'}" value="${esc(query)}"><select id="group" aria-label="按章节筛选"><option value="">全部章节</option>${sections.map(t=>`<option value="${esc(t)}" ${t===filterKey?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
  <div class="tabs bookTabs">${tab('filter:all',viewMode==='all','全部')}${tab('filter:open',viewMode==='open','未过关')}${tab('filter:review',viewMode==='review',(advanced?'补星 ':'复习 ')+reviewCount)}${tab('filter:star',viewMode==='star','收藏 '+starCount)}${tab('letters',reviewOnly,'我的回信')}</div>
@@ -2988,7 +3017,7 @@ function launchChapter(id,fromBook=false){
   <div class="recap"><b>本篇要点</b><br>${esc(recapText)}</div>
   <details class="trail"><summary>回顾这 ${n} 步</summary><ol>${trail.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
   <p class="muted">${assisted?'已加入逐篇复习。重新独立完成即可移出。':next!==undefined?'下一篇 · '+esc(CATALOG[k][next][1]):'本组任务完成，可以回到目录继续选关。'}</p>
-  <div class="actions"><button class="sub" data-go="backbook">回目录</button><button class="sub" data-go="extra:scan:${id}">错件稽查</button><button class="sub" data-go="restart">重练</button>
+  <div class="actions"><button class="sub" data-go="backbook">回目录</button><button class="sub" data-go="extra:scan:${id}">错件稽查</button>${hasLab(k,i)?`<button class="sub" data-go="extra:lab:${id}">实操工坊</button>`:''}<button class="sub" data-go="restart">重练</button>
   <button class="primary" data-go="${next!==undefined?'advance:'+k+'-'+next:'home'}">${next!==undefined?'下一篇':'回地图'} ${ic('next')}</button></div>`,'success')
  }
  function choose(key,text,on=false,done=false){
@@ -3029,10 +3058,2319 @@ function launchChapter(id,fromBook=false){
  paint();note('可以先尝试，也可以打开随身手册查看规则。');scrollTo(0,0)
 }
 
+// Python-100-Days. Zero-based indices match CATALOG.py and existing saves.
+// Mark the editable part(s) of a working program with «…». Each run starts
+// with fresh Python variables. Examples use plain data, never executable JS.
+const pyLabs = (() => {
+  const labs = {};
+  function add(index, names, goal, learn, hint, template, ...examples) {
+    if (Object.hasOwn(labs, index)) throw Error('Duplicate Python lab ' + index);
+    const parts = /«([^«»]+)»/g;
+    const solution = template.replace(parts, '$1');
+    const starter = template.replace(parts, '___');
+    const cases = examples.map(([value, expected]) => {
+      const args = names.split(', ');
+      const values = args.length === 1 ? [value] : value;
+      const prelude = args.map((key, i) => key + ' = ' + JSON.stringify(values[i])).join('\n');
+      return [prelude, String(expected)];
+    });
+    labs[index] = {goal, learn, hint, starter, solution, cases};
+  }
+
+  // 起风邮局 · 从第一行输出到对象协作
+  add(0, 'port', '解释器已经读入站名 port。让它原样打印站名，试投三站。',
+    '脚本里要用 print 显示值。给变量名加引号会把它当作固定文字。',
+    '把变量 port 放进括号。', 'print(«port»)',
+    ['云港','云港'], ['北塔','北塔'], ['C7','C7']);
+  add(1, 'gate', '每张票只打印一行“登机口 编号”，两者之间留一个空格。保留代码里的说明。',
+    '井号后的说明不参与执行。print 同时接收多个值时，默认用空格分隔。',
+    '在固定文字后用逗号传入 gate。', '# 打印登机条\nprint("登机口", «gate»)',
+    [7,'登机口 7'], [12,'登机口 12'], [0,'登机口 0']);
+  add(2, 'zip_code, count', '保留邮编前导零，把件数字符串转为整数，补录一件。输出邮编和新件数。',
+    '需要保留原格式的编号可以用字符串存储，需要加减的数量先转成整数。',
+    '给 count 套上 int(...)。', 'total = «int(count)» + 1\nprint(zip_code, total)',
+    [['007','9'],'007 10'], [['032','0'],'032 1'], [['420','11'],'420 12']);
+  add(3, 'n, capacity', '每袋最多装 capacity 封，输出装完 n 封信至少要几个袋子。空批次不用袋子。',
+    '整除给出满袋数，余数非零时再开一袋。也可以把分子先加上容量减一，再整除。',
+    '用 n // capacity 求满袋数，n % capacity 检查余量。',
+    'bags = «n // capacity»\nif «n % capacity != 0»:\n    bags += 1\nprint(bags)',
+    [[17,5],4], [[12,4],3], [[0,7],0], [[2,3],1]);
+  add(4, 'w', '包裹重量为正。1 千克以内收费 5 元，超过 1 到 3 千克收 8 元，更重收 12 元。输出费用。',
+    '从较小的上限开始判断。进入 elif 时，前一个条件已经不成立。',
+    '两处上限都包含等号。', 'if «w <= 1»:\n    print(5)\nelif «w <= 3»:\n    print(8)\nelse:\n    print(12)',
+    [1,5], [2,8], [3,8], [4,12]);
+  add(5, 'stop', '按顺序扫描 1 至 9 号。到 stop 号前停止，跳过维修中的 3 号。打印扫描到的编号列表。',
+    'break 结束循环，continue 跳过这一轮。要先检查停机条件，才能处理 3 号恰为终点的情况。',
+    '遇到 stop 用 break，遇到 3 用 continue。',
+    'seen = []\nfor i in range(1, 10):\n    if i == stop:\n        «break»\n    if i == 3:\n        «continue»\n    seen.append(i)\nprint(seen)',
+    [7,'[1, 2, 4, 5, 6]'], [3,'[1, 2]'], [1,'[]'], [10,'[1, 2, 4, 5, 6, 7, 8, 9]']);
+  add(6, 'n', '前两班邮车各载 1 袋。之后每班等于前两班之和，输出第 n 班载量。班次从 1 开始。',
+    '用 a 和 b 保存相邻两班。一次并行赋值能让两个新值都用到更新前的数。',
+    '初始 a 已在第 1 班，只向前移动 n−1 次。', 'a, b = 1, 1\nfor i in range(«n - 1»):\n    a, b = «b, a + b»\nprint(a)',
+    [1,1], [2,1], [5,5], [8,21]);
+  add(7, 'route', '去掉航线首尾两个总站，输出中途站的列表。航线最少有两站。',
+    '切片保留起点，不包含终点。下标 −1 指向最后一个元素。',
+    '从下标 1 开始，在下标 −1 之前结束。', 'print(route[«1:-1»])',
+    [[1,4,3,8],'[4, 3]'], [[9,5],'[]'], [[7,2,4],'[2]']);
+  add(8, 'weights', '保留重量至少 3 的包裹，重量翻倍后从重到轻输出列表。',
+    '推导式既能筛选又能变换元素。sorted 接收 reverse=True 时按降序排列。',
+    '把变换放在 for 前，筛选放在 if 后。', 'out = [«w * 2» for w in weights if «w >= 3»]\nprint(sorted(out, reverse=True))',
+    [[3,1,4,2],'[8, 6]'], [[1,2],'[]'], [[5,7,5],'[14, 10, 10]']);
+  add(9, 'label', '标签已打包为“站名、起点、终点”。解包元组并输出站名和里程差（终点减起点）。',
+    '左侧变量按次序接收对应位置的值。元组可以整体传入，按字段读取。',
+    '用三个变量接住 t，最后做一次减法。', 't = tuple(label)\n«port, start, end» = t\nprint(port, «end - start»)',
+    [['云港',7,9],'云港 2'], [['南站',1,14],'南站 13'], [['北门',4,4],'北门 0']);
+  add(10, 'tag', '去掉标签两端空白，把字母改成大写，删去短横线。保留编号中的零。',
+    '字符串方法会生成新值，可以串联起来逐步清洗。',
+    '先 strip()，再 upper()，最后 replace("-", "")。', 'print(tag.«strip().upper().replace("-", "")»)',
+    [' ab-007 ','AB007'], ['X-y-2','XY2'], [' sz90','SZ90']);
+  add(11, 'old, today', '昨天和今天的站号都有重复。找出仅今天新增的站号，升序输出，不重复。',
+    '集合差 A − B 表示属于 A 但不属于 B 的元素。集合本身没有排序保证。',
+    '把两份列表转为集合，用今天减昨天。', 'new = «set(today) - set(old)»\nprint(sorted(new))',
+    [[[1,2],[2,3,3]],'[3]'], [[[3,4],[4]],'[]'], [[[],[9,2,2]],'[2, 9]']);
+  add(12, 'sites, target', '统计每个站点的来信数，再输出 target 站的数量。没收到信就输出 0。',
+    '字典的 get 可以为缺失的键指定初值，再把加一后的计数写回去。',
+    '累加和查询都要应对没见过的键。', 'counts = {}\nfor site in sites:\n    counts[site] = «counts.get(site, 0) + 1»\nprint(«counts.get(target, 0)»)',
+    [[['北','南','北'],'北'],2], [[['西'],'南'],0], [[['东','南'],'东'],1]);
+  add(13, 'n, vip_base', '定义运费函数，每件 2 元，默认基础费 3 元。一次输出普通价和指定基础费的会员价。',
+    '默认参数让调用方可以省略一个实参。return 交回计算结果，外层再统一打印。',
+    'base 默认设为 3，让返回值同时用到 base 和 count。', 'def fee(count, base=«3»):\n    return «base + 2 * count»\nprint(fee(n), fee(n, vip_base))',
+    [[4,1],'11 9'], [[0,0],'3 0'], [[9,2],'21 20']);
+  add(14, 'hours', '统计一组非空运输时长。输出最短、最长和极差，彼此用空格分隔。',
+    '把统计过程封装进函数，可以先求两个极值，再把差作为第三个返回值。',
+    '用 min、max 取极值。极差等于最大值减最小值。', 'def stats(xs):\n    lo, hi = «min(xs), max(xs)»\n    return lo, hi, «hi - lo»\na, b, c = stats(hours)\nprint(a, b, c)',
+    [[8,1,3,4],'1 8 7'], [[2],'2 2 0'], [[4,4,7],'4 7 3']);
+  add(15, 'bags', '每条记录依次包含站名、重量。按重量降序投递，同重保持原顺序，输出以空格分隔的站名。',
+    '排序键只返回重量。Python 的稳定排序让键值相同的记录保留原有相对顺序。',
+    '用 lambda row: row[1] 取得重量。', 'ordered = sorted(bags, key=«lambda row: row[1]», reverse=True)\nprint(" ".join(row[0] for row in ordered))',
+    [[['西',3],['北',1],['南',3]],'西 南 北'], [[['Z',1],['A',1]],'Z A'], [[['X',2],['Y',7]],'Y X']);
+  add(16, 'n', '给计价函数套上审计装饰器。先打印“已核价”，再由外层打印原函数返回的邮资。',
+    '装饰器接收函数并返回包装函数。包装层做完额外工作，还要把原结果交回调用方。',
+    '先调用 fn(x) 保存结果，记录后返回它。', 'def audit(fn):\n    def wrapped(x):\n        result = «fn(x)»\n        print("已核价")\n        return «result»\n    return wrapped\n@audit\ndef fee(x):\n    return 2 * x + 1\nprint(fee(n))',
+    [0,'已核价\n1'], [4,'已核价\n9'], [7,'已核价\n15']);
+  add(17, 'n', '两只邮袋都从空袋开始。甲袋收 n 封，乙袋收 1 封，按甲乙顺序输出各自计数。',
+    '构造方法为每个实例单独创建计数。对象调用方法时，self 指向当前对象。',
+    '初始化和更新都写 self.count。', 'class Bag:\n    def __init__(self):\n        «self.count = 0»\n    def put(self):\n        «self.count += 1»\na, b = Bag(), Bag()\nfor i in range(n):\n    a.put()\nb.put()\nprint(a.count, b.count)',
+    [0,'0 1'], [1,'1 1'], [6,'6 1']);
+  add(18, 'grams', '运单对象用克存重量，柜台只读整千克数（舍去余量）。实现 kg 属性并输出结果。',
+    '用 @property 把一段计算包装成读取属性的接口，可以避免存两份相同含义的数据。',
+    '在属性方法里让 self.grams 整除 1000，读取 kg 时不用括号。', 'class Parcel:\n    def __init__(self, g):\n        self.grams = g\n    @property\n    def kg(self):\n        return «self.grams // 1000»\np = Parcel(grams)\nprint(«p.kg»)',
+    [999,0], [1000,1], [3750,3]);
+  add(19, 'orders', '一名固定岗领 3000 元，若干计件岗每单 4 元。orders 记录各计件岗单量，输出本月工资总和。',
+    '不同对象只要提供同名方法，汇总程序就能用统一的方式调用，具体公式由各类决定。',
+    '计件岗乘以单价，循环里统一调用 pay()。', 'class Fixed:\n    def pay(self):\n        return 3000\nclass Courier:\n    def __init__(self, n):\n        self.n = n\n    def pay(self):\n        return «self.n * 4»\nteam = [Fixed()] + [Courier(n) for n in orders]\nprint(sum(«person.pay()» for person in team))',
+    [[80],3320], [[3,0,5],3032], [[],3000]);
+
+  // 语言应用 · 对文件和网络只处理给定的离线数据
+  add(20, 'lines', '运单文件已读成文本行。合计能转成整数的件数，跳过破损行，输出总数。',
+    '每行单独尝试转换，遇到 ValueError 只跳过这一条，随后仍可处理下一行。',
+    'try 内调用 int，except 后写 ValueError。', 'total = 0\nfor line in lines:\n    try:\n        total += «int(line)»\n    except «ValueError»:\n        continue\nprint(total)',
+    [['3','坏','04'],7], [['?','0'],0], [[' 5 ','3'],8], [['1','2','3'],6]);
+  add(21, 'record', '把交接字典中的整数 id 和 n 按顺序写成紧凑 JSON 文本，只含这两个字段，不留空格。',
+    'JSON 对象的键用双引号包围，整数不用引号。此处只练习固定字段的整数编码，真实数据可用 json.dumps。',
+    '用 str 把两个整数变成文本，再插进已经给出的固定格式。', 'print(\'{"id":\' + «str(record["id"])» + \',"n":\' + «str(record["n"])» + "}")',
+    [{id:7,n:2},'{"id":7,"n":2}'], [{id:1,n:0},'{"id":1,"n":0}'], [{id:82,n:14},'{"id":82,"n":14}']);
+  add(22, 'code, address', '制作两栏 CSV。首栏纯数字编号保留前导零，地址一律用双引号包围，内部双引号写两遍。',
+    '逗号是字段分隔符。用双引号包住含逗号的字段，并转义字段内的引号，读者才知道哪里换列。',
+    '用 replace 把每个双引号替换成两个。', 'safe = address.replace(\'"\', «\'""\'»)\nprint(code + \',"\' + safe + \'"\')',
+    [['007','河,北'],'007,"河,北"'], [['01','A"B'],'01,"A""B"'], [['9','塔楼'],'9,"塔楼"']);
+  add(23, 'sheet, row', '旧表格已读成二维列表，首行是标题。row 是从 1 开始的工作表行号。读出这一行 B 列的件数。',
+    '工作表从第 1 行、第 1 列计数。二维列表和 xlrd 的位置下标都从 0 开始。',
+    '先减去一得到行下标，再取列下标 1。', 'print(sheet[«row - 1»][«1»])',
+    [[[['站','件'],['北',8],['南',2]],2],8], [[[['站','件'],['西',1],['南',6]],3],6], [[[['站','件'],['东',0]],2],0]);
+  add(24, 'last', '新清册从 B2 到 B 列第 last 行。给末尾合计格生成 Excel 公式文本，形如 =SUM(B2:B5)。',
+    '公式中的单元格引用沿用表内行号。合计格本身在数据区之后，不能也算进去。',
+    '把 last 的文字形式拼接在第二个 B 后面。', 'print("=SUM(B2:B" + «str(last)» + ")")',
+    [5,'=SUM(B2:B5)'], [2,'=SUM(B2:B2)'], [103,'=SUM(B2:B103)']);
+  add(25, 'kind, site', '离线制作公文操作单。Word 的站名写成“加粗 站名”，PPT 的站名写成“标题 站名”。',
+    '文档按段落中的文字片段设置字形，演示文稿常用标题占位符。先按输出格式选择操作。',
+    '用字典把格式名映射到动作名。', 'actions = {"Word": "加粗", "PPT": "标题"}\nprint(«actions[kind]», site)',
+    [['Word','南'],'加粗 南'], [['PPT','北'],'标题 北'], [['PPT','云港'],'标题 云港']);
+  add(26, 'pages, stamp', 'PDF 页已简化为页名列表。按原顺序给每页叠加邮戳，输出以空格分隔的“页名+戳名”。',
+    '先合成单页，再依次把合成结果交给输出器。这里用字符串模拟图层次序。',
+    '把 page、加号文字和 stamp 拼接后追加到 out。', 'out = []\nfor page in pages:\n    out.append(«page + "+" + stamp»)\nprint(" ".join(out))',
+    [[['A','B'],'红'],'A+红 B+红'], [[['C'],'蓝'],'C+蓝'], [[['3','1','2'],'S'],'3+S 1+S 2+S']);
+  add(27, 'x, y, w, h', '裁剪邮票图。给定左上角 x、y 和宽高 w、h，输出 Pillow 裁剪框的左、上、右、下四个坐标。',
+    '右边界和下边界不包含在裁剪区域里，横向取到 x+w 之前即可。',
+    '右边界用 x+w，下边界用 y+h。', 'print(x, y, «x + w», «y + h»)',
+    [[10,20,80,60],'10 20 90 80'], [[0,0,1,1],'0 0 1 1'], [[4,3,2,8],'4 3 6 11']);
+  add(28, 'channel, code', '仅预览通知草稿。邮件以“主题”开头，短信以“提醒”开头，后接空格和保留前导零的取件号。',
+    '通知模板可单独保存。渠道决定所用模板，数据填充后先预览再交给发送系统。',
+    '判断 channel 是否等于 mail，使用两种不同的前缀。', 'prefix = "主题" if «channel == "mail"» else "提醒"\nprint(prefix, code)',
+    [['mail','009'],'主题 009'], [['sms','002'],'提醒 002'], [['sms','103'],'提醒 103']);
+  add(29, 'code', '模拟整串匹配 [A-Z]{2}[0-9]{3}。只接受两个大写英文字母加三个半角数字，打印 True 或 False。',
+    '完整匹配要求长度和每个位置都合格。逐个比较字符上下界，可以在离线练习中复现这个固定模式。',
+    '先检查长度，再要求前两位都介于 A 和 Z，后三位都介于 0 和 9。',
+    'letters = all(«"A" <= c <= "Z"» for c in code[:2])\ndigits = all(«"0" <= c <= "9"» for c in code[2:])\nprint(«len(code) == 5» and letters and digits)',
+    ['AB007','True'], ['Az007','False'], ['AA1234','False'], ['BC1X8','False'], ['ZZ999','True']);
+
+
+  // 进阶、数据库与 Django · 用本地记录复现关键步骤
+  add(30, 'nums', '平方生成器已启动。先打印第一个平方，再打印剩余平方的列表，最后再次转成列表并打印。输入非空。',
+    '生成器每取一次就前进一次，耗尽后不会自动倒回起点。', 'next 先取一项，list 再取走余下所有项。',
+    'g = (x * x for x in nums)\nprint(«next(g)»)\nprint(«list(g)»)\nprint(list(g))',
+    [[2,3,4],'4\n[9, 16]\n[]'], [[7],'49\n[]\n[]'], [[0,1],'0\n[1]\n[]']);
+  add(31, 'site', '把不含特殊字符的站名放进网页一级标题，输出完整的 HTML 片段。',
+    '起始标签和结束标签一起标识标题层级。真实网页处理外部文本时还需要 HTML 转义。',
+    '给站名加上 <h1> 和 </h1>。', 'print(«"<h1>" + site + "</h1>"»)',
+    ['南港','<h1>南港</h1>'], ['Gate 1','<h1>Gate 1</h1>'], ['A','<h1>A</h1>']);
+  add(32, 'sites', '模拟 Linux 的 sort | uniq -c。按站号字母升序输出每站一行“次数 站号”。',
+    '同站记录排在一起后才能正确统计连续重复项。在 Python 中可先取不同站号再逐一统计。',
+    '遍历 sorted(set(sites))，用 count 求出现次数。',
+    'for s in «sorted(set(sites))»:\n    print(«sites.count(s)», s)',
+    [['B','A','B'],'1 A\n2 B'], [['Z'],'1 Z'], [['C','C','B','A'],'1 A\n1 B\n2 C']);
+  add(33, 'schema, db', '模拟选择数据库后的表清单。schema 将库名映射到表名列表。按字母序输出 db 的所有表名，用空格分隔。',
+    '可先选中一个数据库，再列出其中的表。其他库的同名表不会自动并到当前库。',
+    '先按 db 取列表，再对表名执行 sorted。', 'tables = «schema[db]»\nprint(" ".join(«sorted(tables)»))',
+    [[{mail:['site','bag'],test:['log']},'mail'],'bag site'], [[{mail:['site'],test:['log']},'test'],'log'], [[{t:['y','b','c']},'t'],'b c y']);
+  add(34, 'rows', '检查建表约束。每行是编号和站名。要求编号唯一、站名不为 None。输入中的短横线代表缺失值，合法才打印 True。',
+    '主键唯一性需要跨行比较。非空约束则要逐行验证，本关用约定的标记替代数据库的 NULL。',
+    '比较去重前后长度，再用 all 检查每行第二列。',
+    'ids = [r[0] for r in rows]\nunique = «len(ids) == len(set(ids))»\nprint(unique and all(«r[1] != "-"» for r in rows))',
+    [[[1,'南'],[2,'南']],'True'], [[[1,'西'],[1,'北']],'False'], [[[2,'-']],'False']);
+  add(35, 'rows, target, weight', '模拟一条带 WHERE 条件的更新。行里依次是唯一编号、重量。只改 target 的重量，然后按原顺序打印全部重量列表。',
+    'UPDATE 的筛选条件决定哪些行改变。条件没有命中时表仍需保持原样。',
+    '比较 r[0] 和 target，只更新匹配行的 r[1]。', 'for r in rows:\n    if «r[0] == target»:\n        «r[1] = weight»\nprint([r[1] for r in rows])',
+    [[[[1,2],[3,8]],3,5],'[2, 5]'], [[[[2,5]],8,3],'[5]'], [[[[7,3],[2,1]],7,4],'[4, 1]']);
+  add(36, 'rows, minimum', '每行包含站号和签收标志（1 已签收）。输出达到 minimum 件签收量的站号列表，按数字升序。',
+    'WHERE 先筛选行，GROUP BY 再分组，HAVING 最后按组筛选。这里用计数字典实现同样的结果。',
+    '只累加已签收的记录，再筛出达到下限的站。',
+    'counts = {}\nfor s, done in rows:\n    if «done == 1»:\n        counts[s] = counts.get(s, 0) + 1\nprint(sorted(s for s in counts if «counts[s] >= minimum»))',
+    [[[[1,1],[1,0],[2,1],[2,1]],2],'[2]'], [[[[7,1],[3,1]],1],'[3, 7]'], [[[[5,0]],1],'[]']);
+  add(37, 'grants, revoke', '本地模拟报表员的授权表。删除本次撤销的权限后，打印是否仍持有 SELECT。',
+    '撤销某个授权只影响指定权限。集合差可以复现仅有直接授权时的这一步。',
+    '把两份记录转成集合，取差后检查成员。', 'remaining = «set(grants) - set(revoke)»\nprint(«"SELECT" in remaining»)',
+    [[['SELECT','UPDATE'],['UPDATE']],'True'], [[['SELECT'],['SELECT']],'False'], [[[],[]],'False']);
+  add(38, 'scores, x', '按照件数从高到低做 SQL RANK 排名。同分同名次，后一位会跳号。输出成绩 x 对应的名次。',
+    '名次等于严格高于该成绩的人数加一。无需去重，高分并列仍然占用多席。',
+    '统计 v > x 的人数。', 'rank = 1 + sum(1 for v in scores if «v > x»)\nprint(rank)',
+    [[[9,9,4],4],3], [[[9,9,4],9],1], [[[4,8,2,4],4],2]);
+  add(39, 'records', '模拟只读视图。原表每条记录含站号、件数和内部备注。输出仅保留前两列的二维列表。',
+    '视图可以把常用的列选择封装起来，调用方只拿到查询结果中选定的字段。',
+    '对每条记录取前两项，切片右边界填 2。', 'def report(rows):\n    return [«r[:2]» for r in rows]\nprint(report(records))',
+    [[[1,2,'A'],[3,4,'B']],'[[1, 2], [3, 4]]'], [[], '[]'], [[[9,0,'C']],'[[9, 0]]']);
+  add(40, 'filters', '联合索引按 site、day、id 排列。filters 是等值条件字段。算出能从最左端连续匹配多少列。',
+    '普通索引前缀查找从第一列开始，遇到缺失列就停止。条件在查询里的书写次序不影响本题。',
+    '遍历索引字段，遇到第一个未提供的字段就 break。',
+    'n = 0\nfor col in ["site", "day", "id"]:\n    if «col not in filters»:\n        break\n    n += 1\nprint(n)',
+    [['day','id'],0], [['site','id'],1], [['day','site'],2], [['id','site','day'],3]);
+  add(41, 'old, changes', '模拟数据库事务。库存从 old 开始，按序应用增减量。任何一步库存为负就整批回滚，打印最终库存。',
+    '事务可以把多次更新一起提交或全部撤回。保留原数，在临时副本上试算。',
+    '中途出现负数时恢复 old 并结束循环。',
+    'stock = old\nfor delta in changes:\n    stock += delta\n    if «stock < 0»:\n        stock = «old»\n        break\nprint(stock)',
+    [[5,[2,-4]],3], [[2,[-3,5]],2], [[7,[-4,-3]],0]);
+  add(42, 'label', '模拟 Hive 的拆分和标准化。输入为“站码-编号”，站码改成大写，编号去掉前导零。输出两栏。',
+    '同一原始字符串可以拆成多个字段。编号转整数只适合本题明确要丢弃前导零的场合。',
+    '按短横线拆分，再用 upper 和 int。', 'site, num = label.«split("-")»\nprint(«site.upper()», int(num))',
+    ['ab-007','AB 7'], ['Z-1','Z 1'], ['cd-000','CD 0']);
+  add(43, 'n', '模拟 Django 文本模板，把唯一占位符 {{ n }} 替换成当天件数，打印渲染结果。',
+    '视图准备上下文，模板负责布局。这里仅模拟单个整数占位符，不执行模板代码。',
+    '用 replace 替换完整占位符，件数先转为字符串。',
+    'template = "今日 {{ n }} 件"\nprint(template.replace("{{ n }}", «str(n)»))',
+    [0,'今日 0 件'], [7,'今日 7 件'], [42,'今日 42 件']);
+  add(44, 'bags, site', '模拟 ORM 的 filter。每条邮袋记录含编号、所属站点。按原顺序输出该站所有邮袋编号的列表。',
+    '按站点筛选可能返回多条结果，也可能一条都找不到。列表可以表示这种查询的输出。',
+    '先用第二列比较站点，选中后保留第一列。', 'print([«row[0]» for row in bags if «row[1] == site»])',
+    [[[[8,'N'],[3,'E'],[2,'N']],'N'],'[8, 2]'], [[[[5,'W']],'S'],'[]'], [[[[1,'E']],'E'],'[1]']);
+  add(45, 'count, statuses', '模拟 Ajax 点赞按钮。按顺序读响应状态码，每次 2xx 才把当前数字加一。输出最后显示的数。',
+    '异步请求完成后要检查结果。页面按约定只为成功响应更新局部状态。',
+    '2xx 从 200 开始，到 300 之前结束。', 'for status in statuses:\n    if «200 <= status < 300»:\n        count += 1\nprint(count)',
+    [[3,[200,404,204]],5], [[7,[300,500]],7], [[0,[201]],1]);
+  add(46, 'sessions, sid', '浏览器只提供会话编号 sid。模拟后端查表，输出对应昵称，无效编号显示“游客”。',
+    '采用数据库会话时，浏览器保存标识，服务端用它查询会话内容。这里的编号都是模拟数据。',
+    '用 sessions.get 提供游客这个默认值。', 'print(«sessions.get(sid, "游客")»)',
+    [[{a:'北风',b:'小云'},'a'],'北风'], [[{},'z'],'游客'], [[{s:'小满'},'s'],'小满']);
+  add(47, 'amounts', '制作文本日报的合计行。输出“合计 件数”，件数用零补齐至少四位，超过四位不截断。',
+    '报表先做数值汇总，最后一步才处理显示格式。zfill 能按指定宽度补零。',
+    '先求和，再对字符串调用 zfill(4)。', 'total = «sum(amounts)»\nprint("合计", str(total).«zfill(4)»)',
+    [[2,3],'合计 0005'], [[], '合计 0000'], [[9999,12],'合计 10011']);
+  add(48, 'n', '日志显示列表查一次，每个邮袋再单独查一次站点。改成一次联表后，输出优化前查询次数、节省次数。',
+    '这类 N+1 查询里，主查询只发生一次，逐条关联查询的成本随着记录数增长。',
+    '优化前为 1+n，节省次数等于优化前减去 1。', 'before = «1 + n»\nprint(before, «before - 1»)',
+    [20,'21 20'], [0,'1 0'], [3,'4 3']);
+  add(49, 'layers', '模拟中间件日志。进入时按列表顺序记录名称，中间打印 V 表示视图，退出时反序记录。各项用空格分隔。',
+    '中间件层层包裹视图，最先进入的一层最后返回。倒序切片可以复现返回路线。',
+    '把 layers 的倒序副本加到列表尾部。', 'log = layers + ["V"] + «layers[::-1]»\nprint(" ".join(log))',
+    [['A','B'],'A B V B A'], [[], 'V'], [['X'],'X V X']);
+  add(50, 'data', '前端收到结构固定的接口响应。读取 rows 数组，输出其中所有记录的 n 字段之和。',
+    '对象按字段名取值，数组需要逐条遍历。接口两边要使用一致的字段名。',
+    '取 data["rows"]，再累加每项的 row["n"]。', 'rows = «data["rows"]»\nprint(sum(«row["n"]» for row in rows))',
+    [{rows:[{site:'N',n:4},{site:'W',n:7}]},11], [{rows:[]},0], [{rows:[{site:'S',n:3}]},3]);
+  add(51, 'method, bag_id', '组装模拟 REST 请求行。POST 发往集合 /bags/，GET 和 PATCH 发往 /bags/编号/。方法与路径中间一个空格。',
+    '同一资源可以用不同 HTTP 方法操作。此处创建作用于集合，读取和部分更新作用于单个对象。',
+    '只有 method 不是 POST 时才加上编号和末尾斜杠。', 'path = "/bags/"\nif «method != "POST"»:\n    path += «str(bag_id) + "/"»\nprint(method, path)',
+    [['POST',0],'POST /bags/'], [['GET',8],'GET /bags/8/'], [['PATCH',17],'PATCH /bags/17/']);
+  add(52, 'ids, page, size', '邮袋已过滤但顺序打乱。先按编号升序排好，再按从 1 开始的页码，输出本页列表。',
+    '分页前需要稳定的顺序。先跳过前面各页，再截取一页，末页允许不满。',
+    '起始位置是 (page−1)×size，右边界再加一页。',
+    'start = «(page - 1) * size»\nprint(sorted(ids)[«start:start + size»])',
+    [[[7,1,5,2,9],2,2],'[5, 7]'], [[[3,1,2],2,2],'[3]'], [[[4],3,1],'[]'], [[[9,6],1,2],'[6, 9]']);
+  add(53, 'requests', '模拟初始为空且不失效的缓存。只有首次访问某站才去数据库读取，输出数据库查询次数和缓存命中次数。',
+    '缓存未命中时查询并回填。重复访问相同键时能复用上次结果。',
+    '用集合保存已读过的站号，命中数等于总数减去未命中数。',
+    'seen = set()\nfor key in requests:\n    if key not in seen:\n        «seen.add(key)»\nprint(len(seen), «len(requests) - len(seen)»)',
+    [[1,2,1,1],'2 2'], [[], '0 0'], [[3,4,5],'3 0']);
+  add(54, 'number, code', '短信服务仅接受 to 和 code 两个字段。构造离线请求字典，依次打印接收号与验证码，保留前导零。',
+    '第三方接口约定字段名和类型。把号码作为文本传递，能保留前导零。这里只准备虚构草稿。',
+    'to 对应 number，code 对应同名变量。', 'body = {"to": «number», "code": «code»}\nprint(body["to"], body["code"])',
+    [['T01','0090'],'T01 0090'], [['T02','6001'],'T02 6001'], [['T03','0000'],'T03 0000']);
+  add(55, 'jobs, now', '模拟定时任务，每项为“触发分钟、任务号”。按列表原顺序输出截至 now 已到期的任务号列表。',
+    '计划时刻早于或等于当前时刻的任务都可以进入待执行队列，未来任务继续等待。',
+    '如果 minute <= now 就收下 job。', 'print([«job» for minute, job in jobs if «minute <= now»])',
+    [[[[2,8],[7,1],[5,3]],5],'[8, 3]'], [[[[4,1]],3],'[]'], [[[[1,2],[2,3]],7],'[2, 3]']);
+  add(56, 'w', '为邮资单元测试编写期望值。重量非正输出 ValueError，正数至 1 千克输出 5，更重输出 8。',
+    '单元测试的期望结果来自需求，边界值和无效输入都要覆盖。此处用文字记录期望的异常名。',
+    '先单独处理 w <= 0，再判断 1 千克边界。',
+    'if «w <= 0»:\n    print("ValueError")\nelse:\n    print(«5 if w <= 1 else 8»)',
+    [-1,'ValueError'], [0,'ValueError'], [1,5], [2,8]);
+  add(57, 'checks', '模拟上线闸门。检查结果 1 表示通过、0 表示失败。输出首个失败步骤的编号，从 1 计数。全部通过输出 OK。',
+    '上线步骤有依赖关系，失败后要停在最早出错的步骤，后续检查不能掩盖先前的故障。',
+    '用 enumerate(checks, 1) 编号，找到 0 后 break。', 'result = "OK"\nfor i, ok in «enumerate(checks, 1)»:\n    if not ok:\n        result = i\n        break\nprint(result)',
+    [[1,1,1,1],'OK'], [[1,0,0,1],2], [[0,1,1,1],1]);
+
+
+  // 采集与并发 · 仅调度题内给定的数据
+  add(58, 'paths', '协议只允许读取 /public/ 下的班表。输入为已规范化的站内路径列表，统计范围内的路径数，不发请求。',
+    '先按明确授权范围限制候选列表。路径前缀末尾的斜杠可以排除名称相近的目录。',
+    '用 startswith 检查完整前缀 /public/。',
+    'print(sum(1 for p in paths if «p.startswith("/public/")»))',
+    [['/public/1','/private/2'],1], [['/publicity/3','/public'],0], [['/public/x','/public/y'],2]);
+  add(59, 'nodes', '页面已解析成节点字典。只保留标签为 a 且类名恰为 port 的节点，按顺序打印它们的 href，每行一个。',
+    '先按标签和属性筛选节点，再从命中节点提取链接。此处每个节点只有一个类名。',
+    '标签和类名要同时成立，最后读取 href。',
+    'for node in nodes:\n    if «node["tag"] == "a" and node["class"] == "port"»:\n        print(«node["href"]»)',
+    [[{tag:'a',class:'port',href:'/7'},{tag:'a',class:'info',href:'/3'}],'/7'],
+    [[{tag:'p',class:'port'},{tag:'a',class:'port',href:'/A'}],'/A'],
+    [[{tag:'a',class:'port',href:'/1'},{tag:'a',class:'port',href:'/2'}],'/1\n/2']);
+  add(60, 'status, body', '模拟请求班表。仅当状态码为 200 才读取 body 中的 n。其他状态一律输出 ERR。',
+    '先核对接口约定的成功状态，再提取字段。错误响应可能使用完全不同的结构。',
+    '判断状态码后再访问 body["n"]。', 'if «status == 200»:\n    print(«body["n"]»)\nelse:\n    print("ERR")',
+    [[200,{n:7}],7], [[404,{}],'ERR'], [[200,{n:0}],0], [[500,{n:3}],'ERR']);
+  add(61, 'stock, requests', '模拟已由同一把锁保护的取件过程。每次请求领一封，有货才扣减，输出成功次数和剩余库存。',
+    '检查库存与扣减必须在同一临界区内完成。串行模拟一次只允许一个请求修改库存。',
+    '只有 stock 大于 0 才能同时增加成功次数、减少库存。',
+    'ok = 0\nfor i in range(requests):\n    if «stock > 0»:\n        «stock -= 1»\n        ok += 1\nprint(ok, stock)',
+    [[2,4],'2 0'], [[5,3],'3 2'], [[0,1],'0 0']);
+  add(62, 'queue', '子进程结果已送入队列，每项是进程号和件数。按到达次序逐项取出，输出处理的记录数与件数总和。',
+    '父进程汇总时每条结果只消费一次。这里用列表模拟已经收齐的消息，pop(0) 取队首。',
+    '解包第一个元素，累加它的第二栏。', 'n = total = 0\nwhile queue:\n    pid, count = «queue.pop(0)»\n    n += 1\n    total += «count»\nprint(n, total)',
+    [[[2,3],[1,5]],'2 8'], [[], '0 0'], [[[7,0]],'1 0']);
+  add(63, 'pages, slots, seconds', '每页耗时相同，同时最多处理 slots 页。忽略额外开销，求获准班表全部读完的最少秒数。',
+    '一轮可以处理一整批页面，末批就算只有一页也要等完整一轮。',
+    '页数除以并发位数后向上取整，再乘每轮秒数。',
+    'rounds = «(pages + slots - 1) // slots»\nprint(rounds * seconds)',
+    [[4,2,2],4], [[5,2,3],9], [[0,4,2],0], [[2,4,5],5]);
+  add(64, 'tasks', '模拟 asyncio.gather。每项为任务名和耗时，全部同时开始，无依赖。按提交顺序输出任务名，最后打印一行总秒数。',
+    '结果按提交顺序返回，等待时间由最慢的任务决定。输入至少有一项。',
+    '第一行取每项名称，用空格连接。第二行取耗时的最大值。',
+    'print(" ".join(«name» for name, t in tasks))\nprint(«max(t for name, t in tasks)»)',
+    [[['A',5],['B',1]],'A B\n5'], [[['X',3]],'X\n3'], [[['Z',1],['C',4],['F',2]],'Z C F\n4']);
+  add(65, 'states', '测试页每秒采样一次，首帧为第 0 秒。每帧记录按钮是否可见、是否启用，1 表示是。输出首次可点击的秒数，始终不可点输出 -1。',
+    '显式等待检查目标状态。按钮已经可见时，仍可能尚未启用。',
+    '同时检查两个条件，第一次满足后就停止。',
+    'hit = -1\nfor t, pair in enumerate(states):\n    if «pair[0] and pair[1]»:\n        hit = t\n        break\nprint(hit)',
+    [[[0,0],[1,0],[1,1]],2], [[[1,1],[1,1]],0], [[[0,1],[1,0]],-1]);
+  add(66, 'items', '模拟 Scrapy 数据管道。丢弃空白站名，去掉站名两端空白并按首次出现顺序去重，输出用空格分隔的结果。',
+    '采集回调提取字段后，管道还可以负责清洗、过滤和去重。先清洗再比较。',
+    'strip 后检查是否非空，且尚未收录。', 'out = []\nfor item in items:\n    name = «item.strip()»\n    if «name and name not in out»:\n        out.append(name)\nprint(" ".join(out))',
+    [[' B ','A','B'],'B A'], [[' ','X'],'X'], [['N','N',' S '],'N S']);
+
+  // 数据分析与可视化 · 纯 Python 复现数组和表格运算
+  add(67, 'hours', '统计慢件占比。运输严格超过 24 小时才算慢件。样本非空，输出整数百分数，舍去小数，不带百分号。',
+    '先定阈值，再按同一批样本计算分子分母。先乘 100 再整除可保留到整数百分数。',
+    '统计小时数大于 24 的记录，用全部样本数作分母。',
+    'slow = sum(1 for t in hours if «t > 24»)\nprint(«slow * 100 // len(hours)»)',
+    [[20,25,24],33], [[24,18],0], [[36,40],100], [[1,26],50]);
+  add(68, 'required, installed', '开工前检查分析环境。给定所需包名与已装包名，按字母序输出缺少的包，用空格分隔。全部齐备输出 OK。',
+    '依赖清单与当前环境的包名作集合差，可快速定位缺项。本题只检查名称。',
+    '用 set 去重求差，再排序输出。', 'missing = «set(required) - set(installed)»\nprint(" ".join(sorted(missing)) if missing else "OK")',
+    [[['numpy','pandas'],['numpy']],'pandas'], [[['numpy'],['numpy','extra']],'OK'], [[['scipy','pandas','numpy'],['pandas']],'numpy scipy']);
+  add(69, 'a, col', '用嵌套列表模拟 NumPy 二维数组取列。col 从 0 开始，按原行顺序输出这一列的列表。',
+    '数组的 a[:, col] 表示所有行、指定列。用列表实现时需要遍历每一行。',
+    '在推导式中从 row 取下标 col。', 'print([«row[col]» for row in a])',
+    [[[[2,5,8],[1,4,7]],1],'[5, 4]'], [[[[3],[8],[4]],0],'[3, 8, 4]'], [[[[6,7]],0],'[6]']);
+  add(70, 'a', '每行是一站，每列是一天。模拟 NumPy sum(axis=0)，输出每天跨站合计的列表。输入是非空矩形表。',
+    '沿第 0 轴求和时，行这一维被合并，列仍保留。zip(*a) 可把同列各项聚在一起。',
+    '对 zip(*a) 产生的每个列元组求和。', 'print([«sum(column)» for column in «zip(*a)»])',
+    [[[1,5],[3,7]],'[4, 12]'], [[[2,3,4]],'[2, 3, 4]'], [[[8],[2],[1]],'[11]']);
+  add(71, 'a, offset', '模拟按列广播。给矩阵每行都加同一条补贴向量 offset，长度与列数相同。输出更新后的二维列表。',
+    '一维向量按最后一个维度对齐，同一列在每一行使用相同的补贴。',
+    '遍历每行，再让 row 与 offset 用 zip 配对相加。',
+    'out = []\nfor row in a:\n    out.append([«x + y» for x, y in «zip(row, offset)»])\nprint(out)',
+    [[[[1,2],[3,4]],[1,0]],'[[2, 2], [4, 4]]'], [[[[5,4,1]],[2,3,8]],'[[7, 7, 9]]'], [[[[0],[7]],[3]],'[[3], [10]]']);
+  add(72, 'a, price', '每行记录一条路线的各类邮袋数量，price 是各类单价。模拟矩阵乘向量，输出各路线总价列表。',
+    '逐行计算点积，每类数量乘对应单价后求和。单价的次序需和数量列一致。',
+    '对 zip(row, price) 的每一对求乘积并累加。',
+    'totals = []\nfor row in a:\n    totals.append(sum(«n * p» for n, p in zip(row, price)))\nprint(totals)',
+    [[[[2,1],[1,3]],[4,5]],'[13, 19]'], [[[[3,0]],[0,2]],'[0]'], [[[[1],[5],[2]],[8]],'[8, 40, 16]']);
+  add(73, 'a, b', '模拟两份 Series 按站名对齐相加。缺失项按零处理，按站名字母序输出合计数列表。',
+    '先找出两边所有标签，再逐个标签取值。这样只出现了一天的站点也能保留。',
+    '用集合并集列出键，在两张表中都用 get 补零。',
+    'keys = sorted(«set(a) | set(b)»)\nprint([«a.get(k, 0) + b.get(k, 0)» for k in keys])',
+    [[{N:2,S:5},{S:1,W:4}],'[2, 6, 4]'], [[{X:3},{}],'[3]'], [[{A:1,B:4},{B:8,A:5}],'[6, 12]']);
+  add(74, 'rows, label, pos', '模拟 loc 和 iloc。每行包含唯一数字标签与件数。按给定标签和从 0 开始的位置各查一次，输出两次件数。',
+    'loc 根据标签，iloc 根据位置。数字标签与所在行的位置可以不同，两次查询都保证存在。',
+    'dict(rows) 可按标签查值，rows[pos] 取出整行后再取第二列。',
+    'by_label = dict(rows)\nprint(«by_label[label]», «rows[pos][1]»)',
+    [[[[10,2],[20,8],[30,4]],20,0],'8 2'], [[[[9,5],[2,7]],9,1],'5 7'], [[[[8,0]],8,0],'0 0']);
+  add(75, 'rows', '每行是单号、记录时间、重量。时间不重复，重量 -1 表示缺失。仅检查各单最新一条，按升序输出缺失重量的单号列表。',
+    '应先按时间选出最新记录，再判断缺失。提前丢掉缺失行会错误恢复过期数据。',
+    '按时间升序遍历，用新重量覆盖旧重量，再筛选 -1。',
+    'latest = {}\nfor key, t, w in sorted(rows, key=«lambda r: r[1]»):\n    latest[key] = w\nprint(sorted(k for k in latest if «latest[k] == -1»))',
+    [[[1,3,-1],[1,1,5],[2,2,4]],'[1]'], [[[9,1,-1],[9,2,0]],'[]'], [[[8,2,-1],[2,1,-1]],'[2, 8]']);
+  add(76, 'rows', '模拟分组汇总，每行记录站名和件数。输出总量最大的站名与总件数。输入非空且冠军唯一。',
+    '先组内求和再跨组比较。单笔数量最多的站未必拥有最高的总量。',
+    '字典按站累计，max 的 key 使用 totals.get。',
+    'totals = {}\nfor s, n in rows:\n    totals[s] = «totals.get(s, 0) + n»\nsite = max(totals, key=«totals.get»)\nprint(site, totals[site])',
+    [[['N',2],['S',5],['N',4]],'N 6'], [[['A',0]],'A 0'], [[['A',8],['B',9]],'B 9']);
+  add(77, 'counts', '月件数已按时间排序，至少三个月。输出最新三月合计和本月相较上月增加的件数，允许负数。',
+    '滚动窗口只覆盖最近几项。差分使用相邻两期的值，保留增减方向。',
+    '用 [-3:] 截最后三项，再用最后一项减去倒数第二项。',
+    'print(«sum(counts[-3:])», «counts[-1] - counts[-2]»)',
+    [[80,100,120],'300 20'], [[9,4,2,1],'7 -1'], [[2,2,2],'6 0']);
+  add(78, 'rows, site, day', '模拟双层索引。每行是站名、日期编号、件数。按站名和日期一起查件数，找不到时输出 -1。',
+    '站名或日期单独都可能重复。把两个值组为元组，便能作为唯一的字典键。',
+    '建表和查询时都用相同顺序的二元组。',
+    'table = {«(s, d)»: n for s, d, n in rows}\nprint(table.get(«(site, day)», -1))',
+    [[[['N',1,4],['N',2,9]],'N',2],9], [[[['S',1,0]],'S',1],0], [[[['N',2,4]],'S',2],-1]);
+  add(79, 'values', '给柱状图准备等比例柱高。以最大值对应 100 像素，其他值向下取整。数据非负且至少有一个正数。输出高度列表。',
+    '柱高用同一个比例尺并从零开始，才能按长度比较。先放大再整除可保留小数带来的贡献。',
+    '让每个数乘 100 再整除最大值。', 'peak = max(values)\nprint([«v * 100 // peak» for v in values])',
+    [[0,3,6],'[0, 50, 100]'], [[1,3],'[33, 100]'], [[8,8],'[100, 100]']);
+  add(80, 'n', '气泡图要求面积和件数成正比。1 件对应半径 3，件数均为完全平方数。输出整数半径。',
+    '圆面积与半径的平方成正比。件数增长四倍时，半径只需增长两倍。',
+    '用 n ** 0.5 取平方根，乘 3 后转为整数。', 'print(int(«3 * n ** 0.5»))',
+    [1,3], [4,6], [9,9], [25,15]);
+  add(81, 'rows', '给交互图准备横轴标签和数值。输入为站名与件数的行列表。第一行输出空格分隔的站名，第二行输出对应件数列表。',
+    '横轴和系列数据必须按相同顺序提取。单独给其中一列排序会让标签指向错误的数据。',
+    '两次遍历 rows 分别取索引 0、1。',
+    'print(" ".join(«r[0]» for r in rows))\nprint([«r[1]» for r in rows])',
+    [[['B',2],['A',7]],'B A\n[2, 7]'], [[['N',0]],'N\n[0]'], [[['W',9],['E',3]],'W E\n[9, 3]']);
+
+  // 机器学习 · 小样本手算与验证
+  add(82, 'labels', '已知训练标签。空列表表示无标签聚类，有标签且首个是字符串做分类，全是数字做回归。打印“聚类”“分类”或“回归”。',
+    '这批数据约定数字为连续目标，文字为类别。实际任务还需核对目标含义，数字也能编码类别。',
+    '先排除空列表，再用 isinstance 判断首项是不是 str。',
+    'if «not labels»:\n    print("聚类")\nelif «isinstance(labels[0], str)»:\n    print("分类")\nelse:\n    print("回归")',
+    [[], '聚类'], [['西','东'],'分类'], [[4,7,3],'回归']);
+  add(83, 'points, x', '用一维 3 近邻给新站 x 分线。历史记录是坐标和 0 或 1 两种线路。按绝对距离取最近三站，投票后输出线路。等距时保持原顺序。',
+    '先按距离选邻居，再用邻居的标签表决。二值标签求和达到 2，表示有至少两票投给 1。',
+    '以 abs(p[0] - x) 为排序键，取前三条。',
+    'near = sorted(points, key=«lambda p: abs(p[0] - x)»)[:3]\nvotes = sum(p[1] for p in near)\nprint(«1 if votes >= 2 else 0»)',
+    [[[[1,1],[4,0],[7,1],[8,1]],5],1], [[[[4,0],[1,1],[5,0],[0,1]],4],0], [[[[1,0],[3,1],[5,1]],2],1]);
+  add(84, 'n, votes', '森林前两棵树各投 0 或 1，第三棵在件数严格超过 20 时投 1。至少两票才加车。输出“加车”或“照常”。',
+    '树的分裂条件决定走哪条分支。等权硬投票时统计最终类别票数即可。',
+    '给 n > 20 的分支一票，再和前两票相加。',
+    'third = 1 if «n > 20» else 0\nprint("加车" if «sum(votes) + third >= 2» else "照常")',
+    [[20,[1,0]],'照常'], [[21,[1,0]],'加车'], [[1,[1,1]],'加车'], [[90,[0,0]],'照常']);
+  add(85, 'prior, urgent, normal', '来信含“急”。快件先验百分数为 prior，两类出现该字的条件百分数为 urgent、normal。输出后验较大的类别，平局归“普通”。',
+    '分别用先验乘条件概率。两类共享归一化分母，比较时可省略，百分数因子也能约去。',
+    '普通件先验为 100 减 prior。比较两个乘积。',
+    'fast = «prior * urgent»\nslow = «(100 - prior) * normal»\nprint("快件" if fast > slow else "普通")',
+    [[20,60,10],'快件'], [[10,80,20],'普通'], [[50,10,10],'普通']);
+  add(86, 'rows', '模型用 2×距离+5 预测分钟。每行包含距离和实际分钟。求平均绝对误差的整数部分。样本非空。',
+    '每次预测与实际值相减后先取绝对值，才能避免正负误差互相抵消。',
+    '逐笔用 abs 取差值大小，最后整除记录数。',
+    'errors = [«abs(2 * x + 5 - y)» for x, y in rows]\nprint(«sum(errors) // len(rows)»)',
+    [[[1,8],[3,14]],2], [[[2,9]],0], [[[1,4],[2,11],[4,18]],3]);
+  add(87, 'points, a, b', '做一轮一维 K-Means。各点归到较近中心，等距归 a。两组非空且均值为整数。按 a、b 顺序输出新中心。',
+    '先用旧中心分配完全部样本，再对每组求平均。分配过程中不移动中心。',
+    '比较到 a 和 b 的绝对距离，分别累加到两个列表。',
+    'left, right = [], []\nfor x in points:\n    if «abs(x - a) <= abs(x - b)»:\n        left.append(x)\n    else:\n        right.append(x)\nprint(sum(left) // len(left), «sum(right) // len(right)»)',
+    [[[1,3,8,10],1,8],'2 9'], [[[1,5,9],1,9],'3 9'], [[[2,4,6,8],8,2],'7 3']);
+  add(88, 'base, residuals, rate', '模拟提升法。初始预测 base，每轮加上该轮残差预测乘学习率 rate（整数百分数）。每步增量都恰好是整数，输出最终预测。',
+    '提升法按轮次修正当前预测。这里各轮给出已训练好的修正量，学习率控制每次迈多远。',
+    '每轮加 delta * rate // 100。',
+    'value = base\nfor delta in residuals:\n    value += «delta * rate // 100»\nprint(value)',
+    [[10,[4,-2],50],11], [[20,[-5,10],20],21], [[7,[],40],7]);
+  add(89, 'x, w, bias', '模拟一个神经元。输入与权重一一相乘并求和，加上偏置，再经过 ReLU，输出结果。',
+    'ReLU 把负数截成零，保留正数。先合并所有特征和偏置，再施加激活函数。',
+    '用 zip 对齐两个向量，最后取 0 和 z 的较大者。',
+    'z = sum(«a * b» for a, b in zip(x, w)) + bias\nprint(«max(0, z)»)',
+    [[[2,3],[1,-2],1],0], [[[1,2],[2,3],-1],7], [[[0],[3],5],5]);
+  add(90, 'text, word', '留言已用空格分词。统计某词出现次数，再输出它首次出现的位置（从 0 起），没有则为 -1。用空格分隔。',
+    '词袋只保留次数。加入首次出现的位置，能区别一些词频相同但顺序不同的留言。',
+    '先 split 分词，检查成员后再调用 index。',
+    'tokens = text.split()\nfirst = «tokens.index(word) if word in tokens else -1»\nprint(«tokens.count(word)», first)',
+    [['甲 寄给 乙','甲'],'1 0'], [['乙 寄给 甲','甲'],'1 2'], [['乙 乙','甲'],'0 -1'], [['甲 甲','甲'],'2 0']);
+  add(91, 'weeks, hold', '按周排序的样本要留下最后 hold 周评估。仅用更早的样本均值填补缺失值。输出该均值的整数部分，训练样本非空且非负，hold 为正。',
+    '如果最终评估数据参与估计均值，未来信息就泄露到了训练流程中。应先切分，再计算训练统计量。',
+    '取 weeks[:-hold]，在这个切片内求和与计数。',
+    'train = «weeks[:-hold]»\nprint(«sum(train) // len(train)»)',
+    [[[2,4,100],1],3], [[[8,6,0,0],2],7], [[[12,1],1],12]);
+
+
+  // 团队协作与上线演练
+  add(92, 'ours, theirs', '合并分支前先排查两边都修改过的文件。按字母升序打印这些文件名，用空格分隔。无交集则打印 OK。',
+    '同时改动同一文件值得检查。即使有交集，只要改的是不同位置，也可能自动合并。',
+    '对两组文件名取集合交集，再排序。',
+    'shared = «set(ours) & set(theirs)»\nprint(" ".join(sorted(shared)) if shared else "OK")',
+    [[['app.py','tests.py'],['app.py']],'app.py'], [[['log.py'],['ui.py']],'OK'], [[['b','a'],['a','b','c']],'a b']);
+  add(93, 'changed', '镜像有四层，依次为复制依赖表、安装依赖、复制源码、构建应用。changed 是变更层的编号列表，从 1 开始。输出需要重建的层数。',
+    '模拟线性构建缓存。某层变更后，该层与依赖它的全部后续层都要重建。无变化时无需重建。',
+    '找到最早的变更层，从这层数到第 4 层。',
+    'if changed:\n    first = «min(changed)»\n    print(«5 - first»)\nelse:\n    print(0)',
+    [[3],2], [[1,3],4], [[],0], [[4],1]);
+  add(94, 'times, start, end', '按微秒时间戳查某日发件数。start 是当日零点，end 是次日零点，恰好次日零点的记录不计。',
+    '用左闭右开区间能覆盖当日最后一微秒，同时避免把第二天的记录重复算入。直接比较时间列也便于范围查询。',
+    '使用 start <= t < end。', 'print(sum(1 for t in times if «start <= t < end»))',
+    [[[9,10,19,20],10,20],2], [[[0,4,9],4,5],1], [[[1,8],2,8],0]);
+  add(95, 'client, parcel_id', '两端共用包裹详情接口。无论移动端还是桌面端，都根据 parcel_id 输出 /api/parcels/编号/。',
+    '用业务资源与标识符建立稳定地址。客户端名称只说明请求来自哪里，不需要写进路径。',
+    '将 parcel_id 转为字符串，放在资源名后面。', 'print("/api/parcels/" + «str(parcel_id)» + "/")',
+    [['mobile',7],'/api/parcels/7/'], [['desktop',7],'/api/parcels/7/'], [['mobile',14],'/api/parcels/14/'], [['desktop',2],'/api/parcels/2/']);
+  add(96, 'name, weight', '模拟 Django 表单清洗。去掉收件人首尾空格。收件人非空且重量为正才打印清洗后的名字与重量，否则打印 ERR。',
+    '表单校验要对规范化后的数据作判断，空白字符串不能当成有内容的名字。',
+    '先 strip，再同时检查姓名与重量。', 'clean = «name.strip()»\nif «clean and weight > 0»:\n    print(clean, weight)\nelse:\n    print("ERR")',
+    [[' 黄云 ',2],'黄云 2'], [[' ',4],'ERR'], [['小满',0],'ERR'], [['云雀',3],'云雀 3']);
+  add(97, 'trips', '测试要求同站转运免费，不同站收 3 元。修好函数，让批量回归测试按顺序输出所有费用的列表。',
+    '先写覆盖新需求和旧行为的样本，再实现满足两者的代码，重构时重新跑一遍。',
+    '只有起点与终点相同时，返回 0。', 'def fee(src, dst):\n    return «0 if src == dst else 3»\nprint([fee(a, b) for a, b in trips])',
+    [[['A','A'],['A','B']],'[0, 3]'], [[['B','A']],'[3]'], [[['N','N'],['S','S']],'[0, 0]']);
+  add(98, 'stock, orders', '模拟带库存条件的原子更新。按顺序处理每笔正数订单，库存足够才整单扣减。输出成功单数和剩余库存。',
+    '把检查与扣减放在同一次操作中。失败订单不扣库存，之后较小的订单仍有机会成功。',
+    '库存至少等于本单数量才更新。只跳过失败单，不停止整批。',
+    'ok = 0\nfor qty in orders:\n    if «stock >= qty»:\n        stock -= qty\n        «ok += 1»\nprint(ok, stock)',
+    [[1,[1,1]],'1 0'], [[5,[6,2,1]],'2 2'], [[0,[1]],'0 0']);
+  add(99, 'workers, requests', '模拟反向代理按轮询顺序向 workers 个健康进程发请求，从第 0 个进程开始。按编号输出各进程收到的请求数列表。',
+    '取余能把递增序号映射到一组循环位置。这里假设进程等权且始终可用。',
+    '每次把下标 i % workers 对应的计数加一。', 'load = [0] * workers\nfor i in range(requests):\n    «load[i % workers] += 1»\nprint(load)',
+    [[3,7],'[3, 2, 2]'], [[2,0],'[0, 0]'], [[4,2],'[1, 1, 0, 0]']);
+  add(100, 'used', '核对脚本依赖。已知本批只涉及所列标准库或第三方包。去掉标准库，按字母升序输出不重复的第三方包名，无需安装时打印 OK。',
+    '标准库随相应 Python 发行版提供。项目依赖清单通常只声明额外需要安装的包。',
+    '用 set(used) 减去给出的标准库集合，然后排序。',
+    'stdlib = {"math", "json", "csv", "pathlib"}\nextra = «set(used) - stdlib»\nprint(" ".join(sorted(extra)) if extra else "OK")',
+    [['math','json','pandas'],'pandas'], [['csv','pathlib'],'OK'], [['requests','numpy','requests','math'],'numpy requests']);
+  add(101, 'x, step', '结业数学练习。损失为 x 的平方，梯度是 2x。用百分数 step 作为学习率做一步梯度下降。更新量保证为整数，输出新的 x。',
+    '沿梯度的反方向更新参数。先由当前位置计算梯度，再减去学习率与梯度的乘积。',
+    '更新量为 grad * step // 100，负梯度也按原符号计算。',
+    'grad = «2 * x»\nx = «x - grad * step // 100»\nprint(x)',
+    [[10,10],8], [[-8,25],-4], [[6,50],0]);
+
+  // 番外、公开课与学习资源
+  add(102, 'weight, base', '模拟 Canvas 选区改写。仅修好函数体，让邮资为基础费加每千克 2 元，保留调用方的“合计”输出。',
+    '局部重写时要保持函数签名和返回约定。计算放在函数里，界面文字留给调用方。',
+    '相加时把重量乘 2，再用 return 交回结果。',
+    'def cost(w, fee):\n    «return fee + 2 * w»\nprint("合计", cost(weight, base))',
+    [[3,5],'合计 11'], [[0,4],'合计 4'], [[7,0],'合计 14']);
+  add(103, 'words', '把给定英文单词转换为 PEP 8 常用的函数名格式。全部小写，单词之间用下划线连接。',
+    '描述函数动作的多个单词常用小写加下划线连接。此处输入只含英文字母。',
+    '逐个调用 lower，再用 "_" 连接。', 'print(«"_".join(w.lower() for w in words)»)',
+    [['Sort','Mail'],'sort_mail'], [['GET','Route','ID'],'get_route_id'], [['Run'],'run']);
+  add(104, 'items, limit', '按“可读性很重要”重构运单筛选。把可投递条件命名为 ready，要求重量为正且不超过 limit，输出所有合格重量。',
+    '给业务规则一个名称，调用处就能直接读出筛选目的。函数内集中处理边界。',
+    '条件使用 0 < w <= limit，列表中调用 ready(w)。',
+    'def ready(w):\n    return «0 < w <= limit»\nprint([w for w in items if «ready(w)»])',
+    [[[0,2,5,6],5],'[2, 5]'], [[[-1,8],3],'[]'], [[[2,1],2],'[2, 1]']);
+  add(105, 'books, topic', '给分馆做选书器。每项依次是书号、主题、难度。输出指定主题中难度最低的书号，同难度选先到的书。保证有候选。',
+    '先按学习目标缩小候选范围，再根据当前水平选书。稳定排序可保留同分先后次序。',
+    '过滤第二字段，再按第三字段升序选第一项。',
+    'options = [b for b in books if «b[1] == topic»]\nprint(sorted(options, key=«lambda b: b[2]»)[0][0])',
+    [[[['A','web',1],['B','data',3],['C','data',2]],'data'],'C'], [[[['Z','py',1],['A','py',1]],'py'],'Z'], [[[['X','web',3]],'web'],'X']);
+  add(106, 'sites, counts', '按站点顺序补齐件数。counts 可能比站点短，缺项填 None，真实的 0 要保留。输出与站点等长的件数列表。',
+    '长度不同时，普通 zip 会在较短一端耗尽时结束。按站点下标逐个取值可以显式补空。',
+    '先检查 i 是否仍小于件数列表长度。', 'out = [«counts[i] if i < len(counts) else None» for i in range(len(sites))]\nprint(out)',
+    [[['北','南','西'],[3,0]],'[3, 0, None]'], [[['东'],[]],'[None]'], [[['A','B'],[0,2]],'[0, 2]']);
+  add(107, 'module, sites', '模拟模块入口。只有 module 为 __main__ 且清单包含北站时才打印“发车”，否则打印“待命”。',
+    '实际脚本用 __name__ 区分直接执行和被导入。这里用 module 模拟这个值，避免导入时意外启动业务。',
+    '用 and 连接入口检查和成员检查。',
+    'if «module == "__main__" and "北" in sites»:\n    print("发车")\nelse:\n    print("待命")',
+    [['__main__',['北','西']],'发车'], [['service',['北']],'待命'], [['__main__',[]],'待命'], [['__main__',['南']],'待命']);
+  add(108, 'durations', '协程只需等待 I/O，全部同时启动。忽略调度开销。先输出串行总时长，再输出并发节省的时长。至少有一个任务。',
+    '串行要逐项等待，并发时等待区间可以重叠。一起完成的理想时刻由耗时最长的任务决定。',
+    '串行取 sum，并发取 max，二者相减。',
+    'serial = «sum(durations)»\nprint(serial, «serial - max(durations)»)',
+    [[2,2,2],'6 4'], [[4,1,2],'7 3'], [[5],'5 0']);
+  add(109, 'commands', '预览 Hexo 构建清单，不执行命令。把 g、s、d 分别还原为 generate、server、deploy。按原顺序每行打印一条完整命令，均以 hexo 开头。',
+    '生成静态文件、本地预览和部署有不同作用。用映射表可以把简写转成便于审核的全称。',
+    '按每个简称从表中取出对应动作。',
+    'verbs = {"g": "generate", "s": "server", "d": "deploy"}\nfor key in commands:\n    print("hexo", «verbs[key]»)',
+    [['g'],'hexo generate'], [['g','s'],'hexo generate\nhexo server'], [['g','d'],'hexo generate\nhexo deploy']);
+  add(110, 'plan, done', '学习路线按先后顺序存放。给出已完成清单，输出下一项未完成的任务。全学完打印“毕业”。',
+    '完成记录适合做成员检查，路线本身仍需按既定顺序遍历。',
+    '发现首个不在 done 的任务就 break。',
+    'answer = "毕业"\nfor task in plan:\n    if «task not in done»:\n        answer = task\n        break\nprint(answer)',
+    [[['语法','SQL','API'],['语法']],'SQL'], [[['部署','监控'],[]],'部署'], [[['分析'],['分析']],'毕业']);
+  add(111, 'tags', '模拟 pandas 字符串列清洗。去掉首尾空格，提取首个连字符前的站名，保持原顺序，用空格分隔输出。',
+    '一整列的字符串可以按统一步骤清洗。只拆分一次可避免把后面包含连字符的编号继续拆散。',
+    '先 strip，再 split("-", 1) 取第一段。',
+    'sites = [«s.strip().split("-", 1)[0]» for s in tags]\nprint(" ".join(sites))',
+    [[' 北-007 ','南-8'],'北 南'], [['A-3-Z'],'A'], [['C-1','B-2','C-3'],'C B C']);
+  add(112, 'statuses', '合作接口回放了一批状态码。首次收到 429 就暂停。输出暂停前已成功收到的 200 响应数，其他状态不计。',
+    '遇到限流信号先停止后续请求，遵守平台约定。此练习只读取本地数字，不访问网络。',
+    '碰到 429 立即 break，碰到 200 才计数。',
+    'n = 0\nfor status in statuses:\n    if «status == 429»:\n        break\n    if «status == 200»:\n        n += 1\nprint(n)',
+    [[200,503,429,200],1], [[429,200],0], [[200,200,200],3]);
+  add(113, 'draw', '核验抽签结果。必须正好抽到三个不同的 1 至 10 号柜。合法时打印升序列表，否则打印 ERR。',
+    '抽样结果可以先用固定案例验证，分开检查数量、是否重复和取值范围。',
+    '总长度与集合长度都要等于 3，再检查每个编号。',
+    'ok = «len(draw) == len(set(draw)) == 3»\nif ok and all(«1 <= n <= 10» for n in draw):\n    print(sorted(draw))\nelse:\n    print("ERR")',
+    [[10,2,1],'[1, 2, 10]'], [[4,4,8],'ERR'], [[1,3,11],'ERR'], [[1,2,3,3],'ERR'], [[5,7,6],'[5, 6, 7]']);
+  add(114, 'method, data', '按接口文档预览请求。GET 只输出 /api/agents/?page=页码，POST 只输出请求体中的 name 值。',
+    '本接口用查询参数分页，用请求体携带新对象的字段。两种请求的数据结构不同。',
+    '先判断方法，只读取该方法约定的键。',
+    'if method == "GET":\n    print("/api/agents/?page=" + «str(data["page"])»)\nelse:\n    print(«data["name"]»)',
+    [['GET',{page:2}],'/api/agents/?page=2'], [['POST',{name:'云'}],'云'], [['GET',{page:1}],'/api/agents/?page=1']);
+  add(115, 'free, special, normal', 'free 为 1 时采用优惠价 special，否则用原价 normal。优惠价即使是 0 也要如实打印。',
+    '用 and 和 or 模拟条件表达式会把零价误当成假值。直接根据标志选择分支就能保留零。',
+    '表达式写作 special if free else normal。', 'def price():\n    return «special if free else normal»\nprint(price())',
+    [[1,0,8],0], [[0,0,8],8], [[1,2,9],2]);
+  add(116, 'skills, jobs', '给实习生匹配作业。每项含作业名、所需技能列表。全部技能齐备才可领取，按原顺序输出可领作业名，用空格分隔。无匹配输出“补课”。',
+    '要求的所有技能都应在掌握范围内。用集合的子集关系可以检查是否满足全部先修条件。',
+    '使用 set(need) <= set(skills) 判断是否完全覆盖。',
+    'ready = [name for name, need in jobs if «set(need) <= set(skills)»]\nprint(" ".join(ready) if ready else "补课")',
+    [[['py'],[['脚本',['py']],['报表',['py','sql']]]],'脚本'], [[[],[['接口',['web']]]],'补课'], [[['py','sql'],[['查询',['sql']],['工具',['py']]]],'查询 工具']);
+  add(117, 'n, v', '创建 n 行两列的独立邮筐，初值为零。只把第一行第二格改为 v，打印完整二维列表。n 至少为 1。',
+    '直接重复同一行列表会共享引用。每次循环创建新行，修改时才互相独立。',
+    '用列表推导式逐次创建 [0, 0]。',
+    'grid = «[[0, 0] for _ in range(n)]»\ngrid[0][1] = v\nprint(grid)',
+    [[3,9],'[[0, 9], [0, 0], [0, 0]]'], [[1,4],'[[0, 4]]'], [[2,1],'[[0, 1], [0, 0]]']);
+  add(118, 'n', '给正整数 n 贴标签。3 的倍数贴 Fizz，5 的倍数贴 Buzz，两者都满足拼成 FizzBuzz，都不满足打印原数。',
+    '两个条件分别成立就各追加一段文字，最后统一处理没有标签的情况。',
+    '用两次独立的 if，检查取余是否为零。',
+    'label = ""\nif «n % 3 == 0»:\n    label += "Fizz"\nif «n % 5 == 0»:\n    label += "Buzz"\nprint(label or n)',
+    [3,'Fizz'], [10,'Buzz'], [15,'FizzBuzz'], [7,7]);
+  add(119, 'samples', 'IPython 已记录多轮相同操作的耗时，单位为微秒。为性能报告打印最小值和中位数。测量次数为正奇数。',
+    '排序后正中间的数是奇数个样本的中位数。与单看最快一轮相比，它更能反映一组典型耗时。',
+    '先排序，取首项和下标 len(xs) // 2 对应的项。',
+    'xs = «sorted(samples)»\nprint(xs[0], «xs[len(xs) // 2]»)',
+    [[8,2,4],'2 4'], [[7],'7 7'], [[6,5,99,4,2],'2 5']);
+  add(120, 'total', '只用 2 元和 5 元两种邮票，恰好凑成 total 元。两种票张数都允许为 0，输出不同配法的数量。',
+    '枚举 5 元票张数，剩余金额能被 2 整除时，2 元票的张数也就唯一确定。',
+    '从 0 枚举到 total // 5，包含右端点。',
+    'ways = 0\nfor y in range(«total // 5 + 1»):\n    if «(total - 5 * y) % 2 == 0»:\n        ways += 1\nprint(ways)',
+    [12,2], [1,0], [5,1], [20,3], [0,1]);
+  add(121, 'graph, end', '在给定有向树上从 A 出发。按邻居顺序做深度优先搜索，输出到 end 的首条路径，站名用空格分隔。无路则打印 ERR。',
+    '每次进站把站名压栈。分支走不通时把该站弹出，再试下一个分支。题内无环。',
+    '递归成功时保留路径返回 True，全部失败后调用 path.pop()。',
+    'path = []\ndef visit(node):\n    path.append(node)\n    if node == end:\n        return True\n    for child in graph.get(node, []):\n        if «visit(child)»:\n            return True\n    «path.pop()»\n    return False\nprint(" ".join(path) if visit("A") else "ERR")',
+    [[{A:['B','C'],C:['D']},'D'],'A C D'], [[{A:['B']},'C'],'ERR'], [[{},'A'],'A'], [[{A:['B'],B:['C']},'C'],'A B C']);
+  add(122, 'entries, keyword', '给学习资料清单加搜索。每项含标题和编号，忽略英文字母大小写做标题子串匹配，按原顺序输出命中编号列表。',
+    '把关键词和候选标题统一转为小写后再比较，用户输入不同大小写也能找到对应资源。',
+    '将 keyword.lower() 放在 in 左边，标题也转为小写。',
+    'hits = [i for title, i in entries if «keyword.lower() in title.lower()»]\nprint(hits)',
+    [[[['Python 手册',7],['SQL 练习',1],['PYTHON 示例',2]],'python'],'[7, 2]'], [[[['算法',3]],'图形'],'[]'], [[[['Pandas 入门',6]],'PAN'],'[6]']);
+
+  return labs;
+})();
+
+// Each factory generates one reproducible trace. The caller owns the seed,
+// controls, progress and shuffling. No state is shared between runs.
+const algoLabs = (() => {
+  const labs = {};
+  const line = a => '[' + a.join(' ') + ']';
+  const sum = a => a.reduce((s, x) => s+x, 0);
+  const range = (n, start=0) => Array.from({length:n}, (_,i) => start+i);
+  const asc = a => [...a].sort((x,y)=>x-y);
+  const binary = n => n.toString(2).padStart(8,'0');
+  function lab(id, goal, learn, hint, generate) {
+    labs[id] = rng => {
+      const steps = [];
+      const int = (lo,hi) => lo + Math.floor(rng()*(hi-lo+1));
+      const pick = a => a[int(0,a.length-1)];
+      const draw = (n, source=range(9,1)) => {
+        const pool = [...source];
+        return range(n).map(()=>pool.splice(int(0,pool.length-1),1)[0]);
+      };
+      function ask(state,prompt,correct,others,why) {
+        const options = [...new Set([correct,...others].map(String))];
+        steps.push({state,prompt,options,why});
+      }
+      function num(state,prompt,value,why,alts=[value+1,value-1,value+2]) {
+        ask(state,prompt,value,alts.filter(x=>x>=0),why);
+      }
+      generate({int,pick,draw,ask,num});
+      return {goal,learn,hint,steps};
+    };
+  }
+
+  // 0–5 · Run a tiny procedure by hand.
+  lab(0,'开一条扫描线，按从左到右的次序找件。','数组保存编号，线性查找逐件核对，检查次数衡量工作量。','从最左一格开始计次，命中那格也要计入。',({draw,int,ask,num})=>{
+    const a=draw(5), i=int(2,4), state='信柜 '+line(a)+'\n寻找 '+a[i];
+    ask(state,'第一封要检查哪件？',a[0],a.slice(1),'从队首开始，不能预设编号已经排好。');
+    num(state+'\n已检查 '+a[0],'到命中为止共要检查几次？',i+1,'共经过 '+line(a.slice(0,i+1))+'，包括目标本身。');
+  });
+  lab(1,'跟着两行示例预演取件，再核对剩余清单。','列表的 pop() 会删除并返回最后一项。','把最右一格移交给 x，再读剩下的格子。',({draw,ask})=>{
+    const a=draw(4), state='bag = ['+a.join(', ')+']\nx = bag.pop()';
+    ask(state,'x 收到哪个编号？',a[3],a.slice(0,3),'没有指定位置时，取走尾项。');
+    ask(state+'\nx = '+a[3],'现在 print(bag) 中的编号顺序？',line(a.slice(0,3)),[line(a),line(a.slice(1))],'取出的编号从原列表消失。');
+  });
+  lab(2,'修复首件出库的错误报告。','调试时固定输入，分别记录预期和实际输出，找出最早的差异。','下标从 0 开始，比较被移走的是哪一端。',({draw,ask})=>{
+    const a=draw(4), state='原单 '+line(a)+'\n需求　删除首件';
+    ask(state,'先预测剩余清单。',line(a.slice(1)),[line(a.slice(0,-1)),line(a)],'首件 '+a[0]+' 离开，其余保持顺序。');
+    ask(state+'\n实测 '+line(a.slice(0,-1)),'只改删除语句，换成哪一行？','bag.pop(0)',['bag.pop()','bag.pop(1)'],'实测丢了尾件。指定下标 0 才能删首件。');
+  });
+  lab(3,'把一封插队的信放回已排序的信架。','插入时从右端找位置，比新件大的旧件都右移一格。','碰到比新件小的就停。',({draw,num,ask})=>{
+    const [a,b,c,d,e]=asc(draw(5)), rack=[a,b,d,e], s='信架 '+line(rack)+'\n新件 '+c;
+    ask(s,'从右往左，先移动哪件？',e,[a,b,d],'最右边的 '+e+' 先给左邻让位。');
+    num(s+'\n已移 '+e,'再移动几件就能插入？',1,d+' 右移后，'+b+' 比新件小，到此为止。');
+    ask(s,'插入后的顺序？',line([a,b,c,d,e]),[line([a,c,b,d,e]),line([a,b,d,c,e])],'有序前缀现在多了一件。');
+  });
+  lab(4,'每过一道秤就更新累计重量。','累计值始终等于已经处理的所有包裹之和。','旧总量加本件，未过秤的先不计。',({draw,num})=>{
+    const a=draw(4);
+    a.forEach((x,i)=>num('累计 '+sum(a.slice(0,i))+' kg\n待称 '+line(a.slice(i)),'称完最左件，累计多少千克？',sum(a.slice(0,i+1)),'本次加上 '+x+' kg，余下 '+(3-i)+' 件。'));
+  });
+  lab(5,'同一批件换两种存法，比较查找路径。','二分查找依赖有序性。无序清单从头逐项扫描即可。','奇数长度只有一个正中位置。',({draw,ask,num})=>{
+    const a=draw(5), b=asc(a), s='进站顺序 '+line(a)+'\n查 '+b[2];
+    num(s,'按进站顺序从左逐件查，几次命中？',a.indexOf(b[2])+1,'目标之前每一件都要检查。');
+    ask('已排序 '+line(b)+'\n查 '+b[2],'二分第一次取哪个编号？',b[2],b,'有序表先看中间，这批件一次就命中。');
+  });
+
+  // 6–11 · Complexity and recursion.
+  lab(6,'为逐封扫描估算时间与占用。','耗时取决于总操作数，峰值空间取决于同时占用的格数。','同一个计数器可以反复写入。',({int,num})=>{
+    const n=int(4,12), t=int(2,5), s=n+' 封，每封 '+t+' ms\n复用 1 格计数器';
+    num(s,'串行处理全部邮件用多少毫秒？',n*t,'总时间是件数乘每件耗时。',[n,t,n+t,n*t+1]);
+    num(s,'不计输入，计数器峰值占几格？',1,'写入 '+n+' 次也只需要同一格。',[n,0,t]);
+  });
+  lab(7,'接回递归计数机的返回值。','F(1)=1，F(n)=n+F(n−1)。最后调用的层先返回。','保留上一层的计算结果，再加当前层编号。',({int,num})=>{
+    const n=int(3,6); let f=1;
+    for(let i=2;i<=n;i++){
+      num('等待返回 '+line(range(n-i+1,i).reverse())+'\nF('+(i-1)+') = '+f,'本层 F('+i+') 返回多少？',f+i,f+' + '+i+' = '+(f+i)+'，本层出栈。');
+      f+=i;
+    }
+  });
+  lab(8,'给两台分拣机加倍工作量，预测增幅。','单次扫描做 n 步，两层独立的 n 次循环做 n² 步。','代入加倍后的 n，再和原来的总步数相除。',({int,num})=>{
+    const n=int(3,9), s='邮件 '+n+' → '+2*n+' 封';
+    num(s+'\n甲　每封记一次','甲的新步数？',2*n,'每件恰好处理一次。',[n,n*n,4*n]);
+    num(s+'\n乙　每封都扫全表（含自己）','乙的新步数？',4*n*n,'两层各增长到原来的 2 倍。',[2*n*n,n*n,2*n]);
+    num('乙　'+n*n+' 步 → '+4*n*n+' 步','现在是原来的几倍？',4,'平方增长让两次翻倍相乘。',[2,8,1]);
+  });
+  lab(9,'排查调用栈的峰值内存。','每层递归有独立的局部变量。父调用返回前占用的空间仍在。','把当前未返回层数乘每层占用。',({int,num})=>{
+    const n=int(3,7), m=int(2,5);
+    for(const level of [n,n-2,1]) num('最深 '+n+' 层，每层 '+m+' 格\n已返回 '+(n-level)+' 层','当前共占几格？',level*m,'栈中还有 '+level+' 层，共 '+level*m+' 格。');
+  });
+  lab(10,'为重复查询核算建表成本。','索引要先建立，再用较低的单次成本换取重复查询的收益。','建表费用只收一次。',({int,num,ask})=>{
+    const n=int(5,12), q=int(2,5), s=n+' 封，查询 '+q+' 次\n扫描全表和建表均需 '+n+' 步\n建表后每次查询 1 步';
+    num(s,'每次都扫全表，共几步？',n*q,'每次要看 '+n+' 封。');
+    num(s,'改用索引，连建表共几步？',n+q,'一次建表加上 '+q+' 次查询。');
+    ask(s+'\n若只查一次','哪种步数少？','直接扫描',['建立索引','步数相同'],'一次扫描只花 '+n+' 步，建表再查多一步。');
+  });
+  lab(11,'滚动更新两格斐波那契计数器。','每轮同时赋值 (a,b) ← (b,a+b)，右侧用更新前的值。','先抄旧 b 到左格，再写两格旧值之和。',({int,ask})=>{
+    let a=0,b=1;
+    for(let i=0,n=int(2,6);i<n;i++) [a,b]=[b,a+b];
+    for(let i=0;i<3;i++){
+      ask('a = '+a+'　b = '+b,'前进一轮后的 [a b]？',line([b,a+b]),[line([a,a+b]),line([a+b,b]),line([b,2*b])],'旧值相加得到 '+(a+b)+'，这一项进入右格。');
+      [a,b]=[b,a+b];
+    }
+  });
+
+  // 12–17 · Representation.
+  lab(12,'从分散的仓位恢复排队顺序。','链中每格的 next 决定逻辑次序，相邻地址不一定相连。','从头地址开始，沿箭头查下一格。',({draw,ask})=>{
+    const a=draw(4), s=asc(a).map(v=>v+' → '+(a[a.indexOf(v)+1]??'空')).join('\n');
+    for(const i of [0,1,2]) ask(s+'\n当前 '+a[i],'下一件在哪个地址？',a[i+1],a,'沿 '+a[i]+' 的链接转到 '+a[i+1]+'。');
+  });
+  lab(13,'把分拣结果写进 Java 的基本类型字段。','件数用 int，小数可用 double，开关用 boolean，单个英文字母可用 char。','按表达式的结果类型填，使用 Java 默认数字字面量。',({int,draw,ask})=>{
+    const a=int(2,9), b=int(2,9), types=['int','double','boolean','char'];
+    const examples=[a+' + '+b,a+' / '+b+'.0',a+' > '+b,"'"+draw(1,'SKY')[0]+"'"];
+    for(const i of draw(4,range(4))) ask('字段 = '+examples[i]+';','表达式的结果类型？',types[i],types,['两个 int 相加仍为 int。','除数是 double，执行浮点除法。','比较得到真或假。','单引号括住一个英文字母。'][i]);
+  });
+  lab(14,'给温度探头编码一个负数。','8 位补码取负时，先翻转全部 8 位，再加 1。','只保留低 8 位。',({int,ask})=>{
+    const x=int(2,31), s='目标 −'+x+'\n正值 '+binary(x);
+    ask(s,'逐位取反得到？',binary(255-x),[binary(256-x),binary(x+128)],'每位 0 和 1 互换。');
+    ask(s+'\n取反 '+binary(255-x),'加一后的编码？',binary(256-x),[binary(255-x),binary(254-x)],'编码的无符号值是 256 − '+x+'。');
+  });
+  lab(15,'测试几种 UTF-8 标签能否装入信头。','此处英文字符各占 1 字节，汉字各占 3 字节。','按码点累加，注意不计引号。',({int,num})=>{
+    const a=int(1,4), b=int(1,3), label='POST'.slice(0,a)+'云海岛'.slice(0,b);
+    num('标签 '+label,'标签占多少字节？',a+3*b,a+' 个英文字符加 '+b+' 个汉字。',[a+b,2*(a+b),a+3*b+1]);
+    num('标签 '+label+'　'+(a+3*b)+' 字节\n追加 港','现在占多少字节？',a+3*b+3,'新增一个汉字，再留 3 字节。');
+  });
+  lab(16,'让 8 位有符号计数器越过正数上限，再解释读数。','该计数器只保留低 8 位。补码最高位为 1 时，无符号值减 256。','127 的下一格是 10000000。',({int,num,ask})=>{
+    const n=int(120,127), m=int(9,16), t=n+m;
+    num('读数 '+n+'　增加 '+m,'不考虑位宽，实际和是多少？',t,'和已经超出 127。');
+    ask('低 8 位 '+binary(t)+'\n无符号值 '+t,'按补码解读的读数？',t-256,[t,127,-t],'最高位为 1，因此 '+t+' − 256 = '+(t-256)+'。');
+  });
+  lab(17,'用移位计数器清点标签里的 1。','最低位是除以 2 的余数。整除 2 会移走这一位。','每次只读最右一位，读完再右移。',({int,num})=>{
+    let x=int(8,31), count=0;
+    while(x){
+      const bit=x%2;
+      num('剩余 '+x.toString(2)+'\n已数 '+count+' 个 1','再读一位，累计多少个 1？',count+bit,'最低位是 '+bit+'，将它加进计数器。');
+      x=Math.floor(x/2); count+=bit;
+    }
+  });
+
+  // 18–23 · Arrays and lists.
+  lab(18,'定位连续信柜，再反查下标。','数组从 0 开始编号。地址等于首址加下标乘格宽。','地址之差除以格宽，得到相隔的格数。',({int,pick,num})=>{
+    const base=100*int(1,5), w=pick([2,4,8]), i=int(1,4), j=int(5,9), s='首址 '+base+'　每格 '+w+' 字节';
+    num(s,'下标 '+i+' 的地址？',base+i*w,'跳过 '+i+' 格，共 '+i*w+' 字节。',[base+i,base+(i+1)*w,base+(i-1)*w]);
+    num(s,'地址 '+(base+j*w)+' 对应哪个下标？',j,'地址差 '+j*w+' 除以 '+w+' 得 '+j+'。');
+  });
+  lab(19,'在单链表的中段插入一座新站。','没有临时变量时，先把旧后继记到新站，再改旧链接。','先接后半段，避免断链。',({draw,ask})=>{
+    const [a,b,c,x]=draw(4,'ABCDE'), s=a+' → '+b+' → '+c+'\n把 '+x+' 插到 '+b+' 后面';
+    ask(s,'先让 '+x+'.next 指向哪里？',c,[a,b,'空'],'把 '+b+' 原先的后继保存到 '+x+'。');
+    ask(s+'\n'+x+' → '+c,'再修改谁的 next 指向 '+x+'？',b,[a,c,x],'新链为 '+[a,b,x,c].join(' → ')+'。');
+  });
+  lab(20,'连续追加运单，在必要时扩容。','仅当下一次写入越过容量时扩两倍。','满表本身仍能容纳已有元素。',({pick,num})=>{
+    let c=pick([2,4,8]), n=c-1;
+    for(let i=0;i<3;i++){
+      const next=n===c?2*c:c;
+      num('已用 '+n+' / '+c,'再追加一件后的容量？',next,n===c?'先扩到 '+next+' 格再写入。':'空格足够，无需搬迁。',[c,2*c,c*4,n+1]);
+      n++; c=next;
+    }
+  });
+  lab(21,'追踪只有一块的缓存。','块宽为 4，编号从 0 起按 0–3、4–7 等对齐。换块会挤掉上一块。','把访问编号整除 4，和缓存块号比较。',({int,pick,ask})=>{
+    const a=int(0,3)*4, b=a+4, path=[a+1,a+2,pick([a+3,b]),b+2,a];
+    let cache=-1;
+    for(const x of path){
+      const block=Math.floor(x/4);
+      ask('缓存 '+(cache<0?'空':cache*4+'–'+(cache*4+3))+'\n读取 '+x,'此次访问？',block===cache?'命中':'未命中',['命中','未命中'],'读取后缓存为 '+block*4+'–'+(block*4+3)+'。');
+      cache=block;
+    }
+  });
+  lab(22,'对比删除同一件时两种信架的改动量。','紧凑数组要补齐缺口，单链表若已知前驱只用改一条链接。','只数实际移动或改写，不计查找和释放。',({int,num})=>{
+    const n=int(6,9), i=int(1,3), s=n+' 件，删下标 '+i+'（从 0 起）';
+    num(s,'紧凑数组要左移多少件？',n-i-1,'被删位置后面的邮件全部左移。');
+    num(s+'\n单链表，已知前驱','为跳过该件，要改写几条链接？',1,'令前驱直接指向下一件即可。',[0,2,n-i-1]);
+  });
+  lab(23,'为十进制运单号加一。','一格只能写一个数字，逢十向左进一。','从个位开始，加到 10 就写 0。',({int,ask})=>{
+    const a=[int(1,8),9,9];
+    for(let i=2;i>=0;i--){
+      const d=a[i], digit=(d+1)%10;
+      ask(line(a)+'\n第 '+(i+1)+' 格收到进位 1','写入哪一位数字？',digit,[d,1,0],'本格和为 '+(d+1)+(digit?'，进位结束。':'，再向左进一。'));
+      a[i]=digit;
+    }
+  });
+
+  // 24–33 · Stack, queue and hashing.
+  lab(24,'用撤销栈还原编辑历史。','栈从同一端压入和弹出，最后压入的先弹。','右端为栈顶。',({draw,ask})=>{
+    const [a,b,c,d]=draw(4), stack=[a,b,c];
+    for(const x of [0,d,0,0]){
+      if(x){
+        ask('栈底 '+line(stack)+' 顶\n新操作 '+x,'记录操作后栈的内容？',line([...stack,x]),[line([x,...stack]),line(stack)],'新操作压在栈顶。');
+        stack.push(x);
+      }
+      else {
+        ask('栈底 '+line(stack)+' 顶','下一次撤销移走哪件？',stack.at(-1),[a,b,c,d],'移走最右件，余下 '+line(stack.slice(0,-1))+'。');
+        stack.pop();
+      }
+    }
+  });
+  lab(25,'在环形队列里完成三次出入库。','队尾空位是 (队首+长度) 对容量取余。出队只移动队首。','格号从 0 起，越过末格就从头算。',({int,num})=>{
+    const cap=int(5,8), first=int(cap-2,cap-1), s='容量 '+cap+'　首格 '+first, tail=(first+2)%cap, front=(first+1)%cap;
+    num(s+'　长度 2','新件写到第几号格？',tail,'队首加 2 再取余，写入 '+tail+' 号格。',[0,1,2,first]);
+    num(s+'　长度 3','发走队首后，谁是新首格？',front,'队首前进一格，更新为 '+front+'。',[0,1,first,front+1>=cap?2:front+1]);
+    num('容量 '+cap+'　首格 '+front+'　长度 2','再入一件，写到几号格？',tail+1,'出队没有移动队尾，下一个空位仍在 '+(tail+1)+'。');
+  });
+  lab(26,'从双端传送带按调度令取件。','左为首，右为尾。两端都可插入或删除。','先确认指令操作哪一端。',({draw,pick,ask})=>{
+    const a=draw(5);
+    for(let i=0;i<3;i++){
+      const head=pick([true,false]), x=head?a[0]:a.at(-1);
+      ask('首 '+line(a)+' 尾','从队'+(head?'首':'尾')+'取，得到哪件？',x,a,'从'+(head?'左':'右')+'端移走 '+x+'。');
+      head?a.shift():a.pop();
+    }
+  });
+  lab(27,'用同一批件对照先进先出和后进先出。','队列取最早到的件，栈取最近到的件。','两套容器各自独立出库。',({draw,ask})=>{
+    const a=draw(4), s='依次到达 '+line(a);
+    ask(s,'队列连续取两件，取出顺序？',line(a.slice(0,2)),[line(a.slice(2).reverse()),line(a.slice(0,2).reverse())],'队首向右移动，先到先走。');
+    ask(s,'另用空栈接收，再弹两件，顺序？',line(a.slice(2).reverse()),[line(a.slice(0,2)),line(a.slice(2))],'从最后一件开始，倒着弹。');
+  });
+  lab(28,'用栈补完嵌套封签。','遇到左括号就压栈。右括号要配最近一个未闭合的左括号。','从栈顶往下依次封口。',({pick,ask})=>{
+    const pairs={'(':')','[':']','{':'}'}, a=range(3).map(()=>pick(Object.keys(pairs)));
+    let seq=a.join('');
+    while(a.length){
+      const c=pairs[a.pop()];
+      ask('封签 '+seq+'…','下一枚右括号？',c,Object.values(pairs),'抵消最内层后，待闭合 '+a.length+' 层。');
+      seq+=c;
+    }
+  });
+  lab(29,'更新同号地址，随后撤单。','同键写入覆盖旧值，删除后查这个键会得到缺失标记。','查完整键，忽略其他键的改动。',({draw,ask})=>{
+    const [a,b]=draw(2), [x,y,z]=draw(3,'东南西北'), s=a+' → '+x+'　'+b+' → '+y+'\n写入 '+a+' → '+z, choices=[x,y,z,'缺失'];
+    ask(s,'查 '+a+' 得到？',z,choices,'新地址覆盖同号的旧记录。');
+    ask(s+'\n删除 '+b,'查 '+b+' 得到？','缺失',choices,'键 '+b+' 已移除。');
+    ask(s+'\n删除 '+b,'此时查 '+a+' 呢？',z,choices,'另一个键被删除，'+a+' 不受影响。');
+  });
+  lab(30,'在链式哈希表里找出冲突件。','键除以桶数取余得到桶号。桶内从左向右逐一比较完整键。','相同桶号仍可能对应不同编号。',({int,num})=>{
+    const m=int(3,6), b=int(0,m-1), a=range(4,1).map(x=>b+x*m), i=int(1,3);
+    num('桶数 '+m+'　查找 '+a[i],'打开几号桶？',b,a[i]+' 除以 '+m+' 余 '+b+'。',range(m));
+    num('桶 '+b+'　'+line(a)+'\n查找 '+a[i],'桶内一共比较几次命中？',i+1,'按链顺序比较到 '+a[i]+' 才能确认。',[1,2,3,4]);
+  });
+  lab(31,'逐位滚动计算邮编哈希。','从 h = 0 起，读一位 d 就更新 h = (3h + d) % 7。','每轮要用上一轮取余后的结果。',({int,num})=>{
+    const code=String(int(100,999)); let h=0;
+    for(const d of code){
+      const t=3*h+Number(d);
+      num('邮编 '+code+'\n旧 h = '+h+'　读入 '+d,'更新后的 h？',t%7,t+' 除以 7 余 '+t%7+'。',[(t+1)%7,(t+3)%7,(t+6)%7]);
+      h=t%7;
+    }
+  });
+  lab(32,'把冲突链搬进两倍大的新表。','扩容后每个键按新桶数取余，原先同桶的记录可能分离。','旧桶号也可能恰好仍是新桶号。',({int,num})=>{
+    const m=int(3,6), b=int(0,m-1);
+    for(const k of [b+m,b+m*2,b+m*3]) num('容量 '+m+' → '+2*m+'\n旧桶 '+b+'　键 '+k,'新桶号？',k%(2*m),'用 '+k+' 对 '+2*m+' 取余。',[b,b+m,(b+1)%m]);
+  });
+  lab(33,'用频次表核销乱序印章。','每用掉一个字母就扣减对应计数。扣到负数说明超额。','同一字母多次出现要逐个扣。',({draw,pick,ask})=>{
+    const [a,b]=draw(2,'ACDHK'), n=pick([2,3]), original=a.repeat(n)+b;
+    for(const tag of [b+a.repeat(n),b+b+a.repeat(n-1),a.repeat(n)+pick([a,b])]){
+      const ok=tag.split(b).length===2;
+      ask('原签 '+original+'\n独立副本 '+tag,'忽略顺序，能完全核销吗？',ok?'放行':'退回',['放行','退回'],ok?'每个字母用量都吻合。':b+' 应恰好出现一次。');
+    }
+  });
+
+  // 34–45 · Trees and heaps.
+  lab(34,'在分局树里逆向追溯一封信。','从任意非根节点上行，都有唯一的直属父节点。深度按边数计。','沿箭头反向走，每跳加一。',({draw,num,ask})=>{
+    const [a,b,c,d,e]=draw(5,'ABCDEFG'), s=a+' → '+b+'、'+c+'\n'+b+' → '+d+'、'+e;
+    ask(s,'从 '+e+' 上报，第一站？',b,[a,c,d],'直属上级是 '+b+'，同级 '+d+' 无需转交。');
+    ask(s,'再往上报到哪里？',a,[b,c,d],'到达根节点 '+a+'。');
+    num(s,'出发站 '+e+' 的深度？',2,'路径跨越两条边。');
+  });
+  lab(35,'排好后序交账的站点。','每棵子树内部先左后右，最后访问该子树根。','子树交完账才能向上汇总。',({draw,ask})=>{
+    const v=draw(5,'ABCDEFG'),[a,b,c,d,e]=v, s=a+' 左 '+b+' 右 '+c+'\n'+b+' 左 '+d+' 右 '+e, seq=[d,e,b,c,a];
+    seq.forEach((x,i)=>ask(s+'\n已交 '+line(seq.slice(0,i)),'下一站？',x,v,'第 '+(i+1)+' 站是 '+x+(i===2||i===4?'，两边都已完成。':'，叶子直接交账。')));
+  });
+  lab(36,'沿数组表示的树定位孙节点。','下标从 0 起，左孩子为 2i+1，右孩子为 2i+2。','缺失位置也占一格。',({int,pick,num})=>{
+    let i=int(1,4);
+    for(let j=0;j<2;j++){
+      const side=pick([1,2]), next=2*i+side;
+      num('当前下标 '+i,'进入'+(side===1?'左':'右')+'子树，下标变为？',next,'2 × '+i+' + '+side+' = '+next,[2*i,2*i+1,2*i+2,i+side]);
+      i=next;
+    }
+  });
+  lab(37,'将新键沿搜索树插入首个空位。','键值较小走左，较大走右，无重复键。','每走一层都与当前节点重新比较。',({draw,pick,ask})=>{
+    const a=asc(draw(7)), key=pick([a[0],a[2],a[4],a[6]]), root=a[3], child=key<root?a[1]:a[5];
+    for(const x of [root,child])ask('根 '+root+'　左 '+a[1]+'　右 '+a[5]+'\n插入 '+key+'　当前 '+x,'从这里往哪边？',key<x?'左':'右',['左','右'],key+(key<x?' 小于 ':' 大于 ')+x+(x===root?'，继续比较。':'，对应空位可以挂接。'));
+  });
+  lab(38,'用两次旋转修复折线失衡。','左右型先左旋左孩子再右旋根。右左型方向相反。','先把折线拉直，再让中间大小的键升到根。',({draw,pick,ask})=>{
+    const a=asc(draw(3)), left=pick([true,false]), [x,y,z]=left?[a[2],a[0],a[1]]:[a[0],a[2],a[1]];
+    ask('插入 '+line([x,y,z])+'\n根 '+x+'　孩子 '+y,'先怎样旋转孩子 '+y+'？',left?'左旋':'右旋',['左旋','右旋'],'先提升 '+z+'，把路径变为同向。');
+    ask('根 '+x+' → '+z+' → '+y,'接着怎样旋转根 '+x+'？',left?'右旋':'左旋',['左旋','右旋'],'提升 '+z+'，两边各留一个叶子。');
+    ask('原始序列 '+line([x,y,z]),'最终根键？',z,[x,y],'中间大小的键正好隔开两侧。');
+  });
+  lab(39,'核验搜索树祖先范围。','进入左子树会收紧上界，进入右子树会抬高下界。键不能重复。','同时满足祖先和父节点两道约束。',({draw,ask})=>{
+    const [a,b,c,d,e]=asc(draw(5)), s='根 '+d+'　左孩子 '+b+'\n填 '+b+' 的右孩子';
+    ask(s,'该位置允许哪个键？',c,[a,b,d,e],'必须大于 '+b+' 且小于 '+d+'。');
+    ask(s+'\n若填 '+e,'哪条规则首先排除它？','根的左子树上界',['父节点的右子树下界','重复键'],'虽然大于 '+b+'，它也超过了祖先 '+d+'。');
+  });
+  lab(40,'用中序序列找第 k 小的包裹。','搜索树中序遍历顺序是左子树、根、右子树，所得键递增。','名次从 1 起算。',({draw,int,ask})=>{
+    const a=asc(draw(5)),[u,v,w,x,y]=a, s='根 '+x+' 左 '+v+' 右 '+y+'\n'+v+' 左 '+u+' 右 '+w, k=int(2,4);
+    ask(s,'先访问哪个键？',u,a,'一路向左到最小值 '+u+'。');
+    ask(s+'\n已访问 '+line(a.slice(0,k-1)),'第 '+k+' 小是？',a[k-1],a,'中序次序为 '+line(a)+'。');
+  });
+  lab(41,'从大顶堆取走最大件并下沉。','先将末件移至根，再与更大的孩子交换，直到恢复堆序。','按数组从上到下、从左到右看堆。',({draw,ask})=>{
+    const [a,b,c,d,e]=asc(draw(5)), heap=[e,d,c,b,a];
+    ask('大顶堆 '+line(heap)+'\n发走 '+e,'用哪件暂补根？',a,[b,c,d],'取末件 '+a+' 补位，保持完全二叉树形状。');
+    ask('大顶堆 '+line([a,d,c,b]),'新根先与谁交换？',d,[b,c],'两个孩子里 '+d+' 较大。');
+    ask('大顶堆 '+line([d,a,c,b]),'下沉的 '+a+' 再跟谁交换？',b,[c,d],'唯一孩子 '+b+' 仍更大。最终为 '+line([d,b,c,a])+'。');
+  });
+  lab(42,'从最后一个非叶节点开始建大顶堆。','数组下标从 0 起。最后非叶在 ⌊n/2⌋−1，依次向前处理。','下沉时和最大的孩子交换。',({draw,num,ask})=>{
+    const [a,b,c,d,e]=asc(draw(5)), s=line([a,b,c,d,e]);
+    num(s,'从哪个下标开始下沉？',1,'5 整除 2 后减 1 得 1。');
+    ask(s+'\n处理下标 1','把哪个键提升到这里？',e,[a,b,c,d],'子节点 '+d+' 和 '+e+' 中选择较大的。');
+    ask(line([a,e,c,d,b])+'\n处理下标 0','根完成全部下沉后数组？',line([e,d,c,a,b]),[line([e,a,c,d,b]),line([c,e,a,d,b])],'原根先换 '+e+' 再换 '+d+'，到叶子停止。');
+  });
+  lab(43,'用容量 2 的小顶堆保留最重的两件。','堆顶是入围门槛，比它重的才替换。','每来一件，取三者中最大的两个，较小者放在根。',({draw,ask})=>{
+    const a=draw(6); let heap=asc(a.slice(0,2));
+    for(const x of a.slice(2)){
+      const next=asc([...heap,x]).slice(1);
+      ask('小顶堆 '+line(heap)+'\n新件 '+x,'处理后堆顶是多少？',next[0],[...heap,x],'入围的是 '+line(next)+'，堆顶为较轻的一件。');
+      heap=next;
+    }
+  });
+  lab(44,'沿父子关系排查小顶堆。','父键不能大于孩子，兄弟之间没有大小限制。','依次检查下标 0 的两个孩子，再看下标 1 的孩子。',({draw,pick,ask})=>{
+    const [a,b,c,d,e]=asc(draw(5)), heap=pick([[a,c,b,d,e],[a,d,c,b,e],[b,a,c,d,e]]);
+    for(const i of [0,1]){
+      const kids=heap.slice(2*i+1,2*i+3), bad=kids.filter(v=>v<heap[i]);
+      ask('数组 '+line(heap)+'\n只查父键 '+heap[i],'哪个孩子破坏堆序？',bad[0]??'都没有',[...kids,'都没有'],'孩子是 '+line(kids)+(bad.length?'，'+bad[0]+' 更小。':'，都不小于父键。'));
+    }
+  });
+  lab(45,'重复重量也占名额，跟踪第三大。','保留最大的三件，按从轻到重展示入围名单。','更新后取入围名单最轻的一件。',({draw,ask})=>{
+    const [a,b,c,d,e]=asc(draw(5)); let retained=[a,c,e];
+    for(const x of [e,b,d]){
+      const next=asc([...retained,x]).slice(1);
+      ask('入围 '+line(retained)+'\n新件 '+x,'现在的第三大？',next[0],[a,b,c,d,e],'新名单 '+line(next)+'。重复件分别保留。');
+      retained=next;
+    }
+  });
+
+  // 46–50 · Graphs.
+  lab(46,'盘点单向航线的出入度。','出发一次贡献一个出度，到达一次贡献一个入度。','查看箭头方向，最后按边数复核。',({draw,pick,num})=>{
+    const [a,b,c,d]=draw(4,'ABCDE'), edges=[[a,b],[c,b],[b,d],[d,a]];
+    if(pick([true,false]))edges.push([b,c]);
+    if(pick([true,false]))edges.push([d,b]);
+    const s=edges.map(([x,y])=>x+' → '+y).join('\n');
+    const sources=edges.filter(e=>e[1]===b).map(e=>e[0]), dest=edges.filter(e=>e[0]===b).map(e=>e[1]);
+    num(s,b+' 的入度？',sources.length,'从 '+line(sources)+' 各收到一条航线。');
+    num(s,b+' 的出度？',dest.length,'发往 '+line(dest)+'。');
+    num(s,'全图入度之和？',edges.length,'每条边贡献一次到达，共 '+edges.length+' 条边。');
+  });
+  lab(47,'维护无向航网的邻接矩阵。','双向通航用一对镜像的 1 表示。没有自环，主对角线为 0。','行列都按屏幕给定顺序。',({draw,ask})=>{
+    const nodes=draw(3,'ABCDE'), [a,b,c]=nodes, order=draw(3,nodes);
+    const row=neighbours=>order.map(x=>Number(neighbours.includes(x))).join(' ');
+    const s='行列顺序 '+order.join(' ')+'\n已有 '+a+'—'+b+'、'+b+'—'+c;
+    ask(s+'\n新增 '+a+'—'+c,a+' 行更新为？',row([b,c]),[row([b]),row(nodes),row([a,c])],'把 '+c+' 所在的列也置为 1，保留对角线上的 0。');
+    ask(s+'\n新增 '+a+'—'+c+'，再撤 '+b+'—'+c,c+' 行更新为？',row([a]),[row([a,b]),row([b]),row([c])],'镜像位置同步更新，'+c+' 只连 '+a+'。');
+  });
+  lab(48,'按邻接表顺序进行深度优先巡查。','沿首个未访问邻居深入，走到尽头就退回。到站即标记。','回到旧站不算首次访问。',({draw,ask})=>{
+    const v=draw(5,'ABCDE'), [a,b,c,d,e]=v, graph=a+' → '+b+'、'+c+'\n'+b+' → '+d+'　'+d+' → '+a+'\n'+c+' → '+e, order=[a,b,d,c,e];
+    order.slice(1).forEach((x,i)=>ask(graph+'\n已访 '+line(order.slice(0,i+1)),'下一个首次到达的站？',x,v,i===2?'环路通向已访站。退回 '+a+'，再向 '+c+' 走。':'沿未访问的下一条边到 '+x+'。'));
+  });
+  lab(49,'给稀疏航网计算两套存储规模。','无向图邻接矩阵为 n×n，邻接表中每条边被登记两次。','忽略行头等管理空间，数格子或邻居项。',({int,num})=>{
+    const n=int(5,9), m=int(n-1,n+2), s=n+' 站　'+m+' 条双向边';
+    num(s,'完整邻接矩阵有多少格？',n*n,'行和列各代表全部站点。',[n,2*m,m,n*n-n]);
+    num(s,'邻接表合计多少个邻居项？',2*m,'每条边两端各登记对方。',[n,m,n*n]);
+  });
+  lab(50,'为分散的空岛增设接驳线。','双向相连且彼此可达的站群构成连通分量。连两个不同分量能使总数减一。','孤岛也单独计一个分量。',({draw,int,num})=>{
+    const [a,b,c,d,e,...alone]=draw(int(6,8),'ABCDEFGH'), s=a+'—'+b+'—'+c+'　'+d+'—'+e+'\n孤站 '+line(alone);
+    num(s,'现有几个连通分量？',2+alone.length,'两组航网和 '+alone.length+' 个孤站。');
+    num(s+'\n新增 '+c+'—'+d,'现在从 '+a+' 出发能到几站，含起点？',5,'两群合并，孤站仍然独立。');
+    num(s+'\n已有接驳 '+c+'—'+d,'至少还需几条线使全部互通？',alone.length,'可以把每个孤站各接到已通航区域一次。');
+  });
+
+  // 51–57 · Search. Boundaries use zero-based indices.
+  function bisectTrace({draw,pick,ask}, missing) {
+    const raw=asc(draw(8,range(24,1))), i=pick([0,1,2,4,5,6]);
+    const target=raw[i], a=missing?raw.filter(x=>x!==target):raw.slice(0,7);
+    let l=0, r=a.length-1;
+    const moves=['向左查','向右查','命中'];
+    while(l<=r){
+      const m=Math.floor((l+r)/2), x=a[m], right=x<target, found=x===target;
+      const state=line(a)+'\n查 '+target+'　闭区间 ['+l+', '+r+']';
+      ask(state,'比较中点（下标向下取整）后怎么做？',moves[found?2:right?1:0],moves,
+        '下标 '+m+' 读到 '+x+(found?'，找到目标。':right?'，排除它和左侧。':'，排除它和右侧。'));
+      if(found)return;
+      if(right)l=m+1;
+      else r=m-1;
+    }
+    ask('查 '+target+'　闭区间 ['+l+', '+r+']','下一次调用如何返回？','未找到',['返回下标 '+l,'继续比较'],'左端已经越过右端，没有候选。');
+  }
+  lab(51,'用闭区间二分法查找运单。','按升序排列。中点比目标小就只保留右侧，更大就只保留左侧。','下标从 0 起，m = ⌊(L+R)/2⌋。',ctx=>bisectTrace(ctx,false));
+  lab(52,'将同号件插到已有同号件之前。','插入点等于严格小于新编号的件数。空档下标从 0 起。','相等的编号不能跳过。',({draw,int,num})=>{
+    const [a,b,c,d]=asc(draw(4)), n=int(2,4), rack=[a,...Array(n).fill(b),c,d];
+    for(const x of [b,c,d+1]){
+      const at=rack.filter(v=>v<x).length;
+      num('信架 '+line(rack)+'\n新号 '+x+'　各次独立','最左插入下标？',at,'前面恰有 '+at+' 件编号更小。',[0,1,n+1,n+2,n+3]);
+    }
+  });
+  lab(53,'找出重复运单的完整区间。','下标从 0 起，左端 L 取第一个相同值，右端 U 取第一个更大值，区间为 [L,U)。','右端 U 不计入。',({draw,int,num})=>{
+    const [a,b,c]=asc(draw(3)), left=int(1,3), n=int(2,4), end=left+n;
+    const s=line([...Array(left).fill(a),...Array(n).fill(b),c])+'\n提取 '+b;
+    num(s,'左端 L？',left,'略过开头的 '+left+' 件。');
+    num(s+'　L = '+left,'右端 U？',end,'第一个 '+c+' 的下标是 '+end+'。');
+    num('区间 ['+left+', '+end+')','本次提取几件？',n,'U − L = '+n+'。');
+  });
+  lab(54,'从左到右扫描，找出第一对能拼成目标重量的件。','先用目标减当前重量，在哈希表里查差值。未命中再登记当前件。','不能拿当前这件和自己配对。',({draw,num,ask})=>{
+    const [a,b,c]=asc(draw(3)), target=a+c, bag=[a,b,c], s=line(bag)+'\n目标 '+target;
+    num(s+'\n已存 '+a+'　正读 '+b,'查表应找哪个重量？',target-b,'差值 '+(target-b)+' 不在表中，登记 '+b+'。');
+    num(s+'\n已存 '+a+'、'+b+'　正读 '+c,'现在查哪个重量？',a,target+' − '+c+' = '+a+'，命中。');
+    ask(s,'配对的两个下标（从 0 起）？','0 和 2',['1 和 2','0 和 1','1 和 1'],'选第一件和第三件，各用一次。');
+  });
+  lab(55,'在无权航网里找最少飞行次数。','从起点逐层扩展，首次发现某站时所在的层就是最短距离。','每飞一段加一层。先标记已经访问过的站。',({draw,ask,num})=>{
+    const [a,b,c,d,e]=draw(5,'ABCDE'), s=a+'—'+b+'—'+c+'—'+d+'\n'+a+'—'+e+'—'+d;
+    ask(s,'从 '+a+' 出发，第一层有哪些站？',line([b,e]),[line([b,c]),line([e,d])],'只把直达邻居放到第一层。');
+    ask(s+'\n已访 '+line([a,b,e]),'第二层首次到达的站？',line([c,d]),[line([a,c]),line([c,e])],'排除回到起点的边。');
+    num(s,'从 '+a+' 到 '+d+' 最少飞几段？',2,'走 '+a+'—'+e+'—'+d+' 即可。');
+  });
+  lab(56,'在半开区间中收缩到最左插入点。','初始为 [0,n)。中点值小于目标时 L=m+1，否则 R=m。','相等仍向左试探。下标从 0 起。',({draw,pick,ask,num})=>{
+    const [a,b,c,d,e]=asc(draw(5)), arr=[a,b,b,c,d,d,e], x=pick([b,c,d]);
+    let l=0,r=arr.length;
+    while(l<r){
+      const m=Math.floor((l+r)/2), right=arr[m]<x;
+      ask(line(arr)+'\n找 '+x+'　['+l+', '+r+')　m='+m,'更新哪条边界？',right?'L = '+(m+1):'R = '+m,['L = '+m,'L = '+(m+1),'R = '+m,'R = '+(m+1)],'中点值 '+arr[m]+(right?' 偏小，连中点一起跳过。':' 仍可能是答案，保留为右边界。'));
+      if(right)l=m+1;
+      else r=m;
+    }
+    num('L = R = '+l+'\n'+line(arr),'最终插入下标？',l,'两条边界在第一个不小于 '+x+' 的位置会合。');
+  });
+  lab(57,'同一信架分别查找已到件和未到件。','先求第一个不小于目标的位置，再判断是否相等。下标从 0 起。','相邻两件之间也可能有可插入的编号。',({draw,int,ask})=>{
+    const [a,b,c,d]=asc(draw(4)), rack=[a,...Array(int(2,5)).fill(b),d];
+    for(const x of [b,c,d+1]){
+      const i=rack.filter(z=>z<x).length, found=rack[i]===x;
+      ask(line(rack)+'\n查找 '+x,'报告查找结果或插入点。',(found?'命中 ':'插入 ')+i,['命中 '+i,'命中 '+(i-1),'插入 '+i,'插入 '+(i-1)],found?'最左相等项下标为 '+i+'。':'没有相等项，应在下标 '+i+' 处插入。');
+    }
+  });
+
+  // 58–69 · Sort snapshots.
+  const swap=(a,i,j)=>{ [a[i],a[j]]=[a[j],a[i]]; };
+  lab(58,'让同号信按到件顺序送达。','稳定升序排序只比较数字，同号件原来的相对顺序保留。','先找最小号中到得最早的。',({draw,pick,ask})=>{
+    const [a,b]=asc(draw(2)), [x,y]=pick([['甲','乙'],['乙','甲']]), items=[b+y,a+x,b+x,a+y];
+    const order=[a+x,a+y,b+y,b+x];
+    order.slice(0,3).forEach((x,i)=>ask('原件 '+line(items)+'\n已送 '+line(order.slice(0,i)),'稳定升序下一个发哪件？',x,items,'编号 '+x[0]+' 的件要按到达先后交付。'));
+  });
+  lab(59,'执行三轮选择排序，固定前三格。','在未排序区找最小项，与该区首项交换。','确认已固定前缀的长度，不要重复选。',({draw,ask})=>{
+    const a=draw(5);
+    for(let i=0;i<3;i++){
+      const rest=a.slice(i), min=Math.min(...rest);
+      ask('已定 '+line(a.slice(0,i))+'\n待排 '+line(rest),'下一格固定哪个编号？',min,rest,'将剩余最小值 '+min+' 换到下标 '+i+'。');
+      swap(a,i,a.indexOf(min));
+    }
+  });
+  lab(60,'做完一次从左到右的冒泡扫描。','只交换相邻逆序对。每走一步，把较大的一项送到右侧。','使用上一步更新后的信架。',({draw,ask})=>{
+    const a=draw(5);
+    for(let i=0;i<4;i++){
+      const s=line(a)+'\n比较 '+a[i]+' 和 '+a[i+1], move=a[i]>a[i+1];
+      if(move)swap(a,i,i+1);
+      ask(s,'升序冒泡，这一对怎样处理？',move?'交换':'保留',['保留','交换'],'更新结果 '+line(a)+'。');
+    }
+  });
+  lab(61,'把新件稳定地插到同号件之后。','只右移严格大于新件的元素。遇到同号立即停下。','从最右侧开始。',({draw,int,ask})=>{
+    const [a,b,...tail]=asc(draw(int(3,6))), rack=[a,b+'甲',...tail];
+    for(let i=rack.length-1;i>=1;i--){
+      ask('新件 '+b+'乙\n未查 '+line(rack.slice(0,i+1))+'\n已移 '+line(rack.slice(i+1)),'检查 '+rack[i]+' 后？',i===1?'停下插入':'右移一格',['停下插入','右移一格'],i===1?'同号无需右移，结果 '+line([a,b+'甲',b+'乙',...tail])+'。':rack[i]+' 更大，向右让位。');
+    }
+  });
+  lab(62,'用基准把邮件分成三段。','按小于、等于、大于基准分区，等值段不用继续排序。','只比较本件与基准，无需比较相邻件。',({draw,ask})=>{
+    const [a,b,c,d]=asc(draw(4)), bins=[[],[],[]], labels=['较小区','等值区','较大区'];
+    for(const x of draw(5,[a,b,b,c,d])){
+      const i=x<b?0:x===b?1:2, s='基准 '+b+'　新件 '+x+'\n'+bins.map(line).join(' | ');
+      bins[i].push(x);
+      ask(s,'送到哪一区？',labels[i],labels,'分区后 '+bins.map(line).join(' | ')+'。');
+    }
+  });
+  lab(63,'将两条有序传送带归并。','每次只从两条带子的首件中拿较小的。某带清空后另一带可整体接上。','左端是首件。',({draw,ask})=>{
+    const a=draw(6), left=asc(a.slice(0,3)), right=asc(a.slice(3)), out=[];
+    while(left.length&&right.length){
+      const s='甲 '+line(left)+'\n乙 '+line(right)+'\n已装 '+line(out), x=left[0], y=right[0];
+      out.push((x<y?left:right).shift());
+      ask(s,'下一件装谁？',Math.min(x,y),[x,y],'只比较 '+x+' 与 '+y+'，装好 '+line(out)+'。');
+    }
+    ask('已装 '+line(out)+'\n余件 '+line([...left,...right]),'如何处理余件？','按现有顺序接到尾部',['逆序接到尾部','丢弃余件'],'合并完成 '+line(asc(a))+'。');
+  });
+  lab(64,'把大顶堆逐步转换为升序货架。','每轮先交换根与堆尾，再缩短堆区并重新下沉。','分隔线右边的件已经固定。',({draw,ask})=>{
+    const [a,b,c,d]=asc(draw(4)), heap=[d,b,c,a];
+    for(let n=4;n>=2;n--){
+      const x=heap[0], s=line(heap.slice(0,n))+' | '+line(heap.slice(n));
+      swap(heap,0,n-1);
+      if(n>2){
+        const j=n===4&&heap[2]>heap[1]?2:1;
+        if(heap[0]<heap[j])swap(heap,0,j);
+      }
+      ask(s,'这一轮要把哪个键移到已定区？',x,heap,'调整后 '+line(heap.slice(0,n-1))+' | '+line(heap.slice(n-1))+'。');
+    }
+  });
+  lab(65,'用三只等宽桶分拣不同重量。','区间左闭右开。各自排序后按桶号依次拼接。','重量恰在分界线上时进入下一桶。',({int,draw,ask})=>{
+    const w=int(3,9), bins=range(3).map(i=>'['+i*w+', '+(i+1)*w+')');
+    for(const x of draw(4,[w-1,w,w+1,2*w]))ask('桶宽 '+w+' kg\n当前重量 '+x+' kg','进入哪个区间？',bins[Math.floor(x/w)],bins,x+' 整除 '+w+'，得到桶号 '+Math.floor(x/w)+'。');
+  });
+  lab(66,'计数排序倒序回填同号票。','累计数等于不大于该键的件数。下标从 0 起，先减一再回填。','同号中后到的先放在靠右的格子。',({int,num})=>{
+    const n=int(1,4), input=['2甲',...Array(n).fill(1),'2乙',0], total=n+3;
+    num(line(input),'键 1 的累计数？',n+1,'一个 0 加上 '+n+' 个 1。');
+    num('键 2 累计 '+total+'\n从右向左读到 2乙','2乙 放进哪个下标？',total-1,'数量减 1 才是最后的下标。');
+    num('键 2 累计 '+(total-1)+'\n继续读到 2甲','2甲 的下标？',total-2,'甲在乙左侧，原相对次序保留。');
+  });
+  lab(67,'按个位、十位、百位执行稳定基数排序。','每轮只看指定数位。该位相同就保留上一轮次序。','用每轮开始时的排列处理同位数字。',({draw,ask})=>{
+    const [x,y,z]=asc(draw(3));
+    let a=[100*y+10*x+z,100*x+10*y+z,100*z+10*y+x,100*y+10*z+y];
+    for(const [i,label] of ['个','十','百'].entries()){
+      const digit=v=>Math.floor(v/10**i)%10, b=[...a].sort((x,y)=>digit(x)-digit(y));
+      ask(line(a),'按'+label+'位稳定升序后？',line(b),[line(a),line(asc(a)),line([...b].reverse())],'这一位排序后为 '+line(b.map(digit))+'。');
+      a=b;
+    }
+  });
+  lab(68,'同一批货分别开动两台排序机。','选择排序固定开头最小项，正向冒泡固定末尾最大项。','两次实验都从原始数组开始。',({draw,ask})=>{
+    const [a,b,c,d]=asc(draw(4)), s='原始 '+line([c,d,a,b]), selection=line([a,d,c,b]), bubble=line([c,a,b,d]), all=[selection,bubble,line([a,b,c,d])];
+    ask(s,'一轮升序选择排序后？',selection,all,'最小值 '+a+' 与首件交换。');
+    ask(s,'一轮从左至右升序冒泡后？',bubble,all,'最大件 '+d+' 依次越过 '+a+' 和 '+b+'。');
+  });
+  lab(69,'侦查一次跨位交换对同号顺序的影响。','选择排序的跨位交换可能打乱相等元素。只交换严格逆序对的冒泡可保留次序。','跟踪甲、乙两件相对位置。',({draw,ask})=>{
+    const [a,b]=asc(draw(2)), x=b+'甲', y=b+'乙', s='原始 '+line([x,y,a]), all=[line([a,y,x]),line([a,x,y]),line([x,a,y])];
+    ask(s,'最小项与首件交换后？',all[0],all,'甲直接跨过乙，两件次序翻转。');
+    ask(s,'改为从原始顺序完整冒泡两轮，遇同号不换，结果？',all[1],all,'小件逐格左移，同号件没有彼此越过。');
+  });
+
+  // 70–81 · Divide, combine and backtrack.
+  lab(70,'分头计重，合并两队账单。','把任务等分到单件。父任务把左右的结果相加。','各队只计自己的半段。',({draw,num})=>{
+    const a=draw(4), l=sum(a.slice(0,2)),r=sum(a.slice(2)), s='左 '+line(a.slice(0,2))+'　右 '+line(a.slice(2));
+    num(s,'左队上报多少千克？',l,'左两件合计 '+l+'。');
+    num(s,'右队上报多少千克？',r,'右两件合计 '+r+'。');
+    num('左队 '+l+'　右队 '+r,'合并后总重？',l+r,'两队没有重叠，直接相加。');
+  });
+  lab(71,'让递归二分查找停在正确的返回点。','每次递归只进入一半区间。闭区间的左端越过右端就返回失败。','下标从 0 起，取中点时向下取整。',ctx=>bisectTrace(ctx,true));
+  lab(72,'重建一份丢失的分局树。','前序首项是根。根在中序中的位置决定左右子树的规模。','中序先左再根后右，前序先根再左后右。',({draw,ask,num})=>{
+    const v=draw(5,'ABCDEFG'),[a,b,c,d,e]=v, s='前序 '+line(v)+'\n中序 '+line([c,b,d,a,e]);
+    ask(s,'根节点？',a,v,'前序的第一项是 '+a+'。');
+    num(s+'\n根 '+a,'左子树有多少站？',3,'中序里根前有 '+line([c,b,d])+'。');
+    ask('左子树前序 '+line([b,c,d])+'\n左子树中序 '+line([c,b,d]),b+' 的右孩子？',d,[b,c,a,e],'中序里 '+b+' 之后仅剩 '+d+'。');
+  });
+  lab(73,'以最少步数将两层货塔搬到指定柱。','每次只移顶盘，大盘不能压小盘。先让小盘让路，再搬大盘。','要让目标柱先接住大盘。右端为顶。',({draw,ask})=>{
+    const [a,b,c]=draw(3,'ABC'), towers={[a]:[2,1],[b]:[],[c]:[]};
+    for(const [x,y] of [[a,b],[a,c],[b,c]]){
+      const s='目标 '+c+' 柱\n'+Object.entries(towers).map(([k,v])=>k+' '+line(v)).join('　');
+      const move=x+' → '+y;
+      towers[y].push(towers[x].pop());
+      ask(s,'下一步？',move,[a+' → '+b,a+' → '+c,b+' → '+c,c+' → '+a],'移动后 '+y+' 柱为 '+line(towers[y])+'。');
+    }
+  });
+  lab(74,'合并两份不同规模的均重报告。','两组平均数先按件数还原总重，再除以总件数。','先算每组总重，别直接把均值相加除以 2。',({int,num})=>{
+    const n=int(3,7),w=int(2,6),h=w+n+1, s='甲 '+n+' 件，均重 '+w+'\n乙 1 件，重量 '+h;
+    num(s,'甲队总重？',n*w,'件数和均重相乘。');
+    num(s+'\n总重 '+(n*w+h),'总体均重？',w+1,'总重除以 '+(n+1)+' 件，得到 '+(w+1)+'。');
+  });
+  lab(75,'沿快速幂递归回程恢复计算结果。','指数整除 2 后递归。回程先平方，原指数为奇数还要再乘一次底数。','半次幂只算一次。',({int,num})=>{
+    const x=int(2,5), power=int(4,7), half=Math.floor(power/2);
+    num('底数 '+x+'　指数 '+power,'子问题的指数？',half,'对指数整除 2。');
+    num('已求 '+x+' 的 '+half+' 次方 = '+x**half,'先取平方得到多少？',x**(2*half),'两份相同的幂相乘，指数相加。',[x**half,2*x**half,x**(2*half)+1]);
+    num('底数 '+x+'　指数 '+power+'\n平方结果 '+x**(2*half),'最终结果？',x**power,power%2?'原指数为奇数，再乘一次 '+x+'。':'原指数为偶数，平方后无需再乘。',[x**(power-1),x**(power+1),x**power+1]);
+  });
+  lab(76,'撤销走不通的路径，转向可用航线。','搜索失败后退回分叉点，删除刚才选择的路段。','路径记录的是当前航迹，试过的死路不保留。',({draw,ask})=>{
+    const [a,b,c,d]=draw(4,'ABCDE'), s=a+' → '+b+' → '+c+'（断航）\n'+b+' → '+d+'（可达）';
+    ask(s+'\n路径 '+line([a,b,c]),'撤销一步后路径？',line([a,b]),[line([a]),line([a,c]),line([a,b,c])],'弹出末站 '+c+'，回到分叉。');
+    ask(s+'\n路径 '+line([a,b]),'改走可达分支后？',line([a,b,d]),[line([a,b,c,d]),line([a,d])],'保留共同前缀，再追加 '+d+'。');
+  });
+  lab(77,'枚举三张标签的所有不同排列。','同一深度跳过相同选择。不同深度仍可以用剩下的另一张同号签。','按首字母分组。剩两张相同标签时只有一种次序。',({draw,pick,num})=>{
+    const [a,b,c]=draw(3,'ABCDE'), tags=[a,b,pick([a,b,c])], s='标签 '+tags.join('');
+    let total=0;
+    for(const x of new Set(tags)){
+      const rest=[...tags];rest.splice(rest.indexOf(x),1);
+      const count=new Set(rest).size;
+      num(s,'首张选 '+x+'，剩下能排几种？',count,'余下 '+rest.join(' 和 ')+(count===1?' 同号，只有一种次序。':' 不同，能交换次序。'));
+      total+=count;
+    }
+    num(s,'合计多少种不同顺序？',total,'按首字母分组后相加，得到 '+total+' 种。',[2,3,4,6]);
+  });
+  lab(78,'在不重复用件的条件下，沿升序分支拼出目标。','正重量按升序选取，每件限一次。当前和超过目标就回退。','还差目标减去已选，已经选过的不能再拿。',({draw,num,ask})=>{
+    const [a,b,c,d]=asc(draw(4)), target=a+c, s='库存 '+line([a,b,c,d])+'\n目标 '+target+'　已选 '+a;
+    num(s,'还差多少？',c,'目标减首件得到 '+c+'。');
+    ask(s+'\n试取 '+d+'　合计 '+(a+d),'超重，下一步？','撤销 '+d,['继续选更重的','记录成功'],'所有重量为正，不可能靠增重回到目标。');
+    ask(s,'只补一件，应该拿谁？',c,[b,d],'组合 '+line([a,c])+' 正好达标。');
+  });
+  lab(79,'在四行棋盘上逐行放置皇后。','同列或行差与列差绝对值相等时冲突。每行只放一枚。','行列从 1 开始，检查全部已放位置。',({pick,ask})=>{
+    const cols=pick([[2,4,1,3],[3,1,4,2]]);
+    for(let i=1;i<4;i++){
+      const state=cols.slice(0,i).map((x,j)=>'行 '+(j+1)+'　'+'· '.repeat(x-1)+'Q '+'· '.repeat(4-x)).join('\n');
+      ask(state,'第 '+(i+1)+' 行唯一安全的列号？',cols[i],[1,2,3,4],'列 '+cols[i]+' 避开了前面全部皇后的列和对角线。');
+    }
+  });
+  lab(80,'在升序候选里找到可以停止的位置。','剩余容量小于当前正重量时，后面更重的候选都可剪去。','恰好达到容量允许记录。',({draw,num,ask})=>{
+    const [a,b,c,d]=asc(draw(4)), s='容量 '+(a+b)+'　已选 '+a+'\n候选 '+line([b,c,d]);
+    num(s,'剩余容量？',b,'总容量减已选。');
+    ask(s,'第一件能恰好装满，如何保存答案？','复制当前组合',['保留对可变路径的引用','只存最后一件'],'撤销选择后，答案副本仍保留原组合。');
+    num(s+'\n撤回 '+b+' 后开始检查 '+c,'从当前候选起，可直接剪去几件？',2,c+' 和 '+d+' 都超过余量 '+b+'。');
+  });
+  lab(81,'回溯生成所有送件顺序。','path 中的站对应 used 标记。离开分支要同步弹出路径末站并清掉标记。','只撤销刚进入的那一层。',({draw,ask})=>{
+    const v=draw(3,'ABCDE'), [a,b,c]=v;
+    ask('path '+line(v)+'\nused 1 1 1（顺序同上）','记录答案后，先清掉谁的标记？',c,v,'末站 '+c+' 先退出。');
+    ask('path '+line([a,b])+'\nused 1 1 0','再退一层，used 变成？','1 0 0',['0 1 0','0 0 0','1 1 1'],'保留 '+a+'，清掉 '+b+'。');
+    ask('path '+line([a])+'\n已试过第二站 '+b,'未尝试过的下一分支？',c,[a,b],'恢复后 '+c+' 才能作为第二站重用。');
+  });
+
+  // 82–89 · Dynamic programming.
+  lab(82,'逐格填好台阶走法表。','每次上 1 级或 2 级。原地和第 1 级都各有 1 种走法。','从前一级和前两级到达的方案数相加。',({int,num})=>{
+    const dp=[1,1], n=int(4,7);
+    for(let i=2;i<=n;i++){
+      const a=dp[i-2], b=dp[i-1];
+      num('从第 0 级起 '+line(dp),'到第 '+i+' 级有多少种走法？',a+b,a+' + '+b+' = '+(a+b)+'。');
+      dp.push(a+b);
+    }
+  });
+  lab(83,'保留能影响未来票价的状态。','同一站的两条到达路线，若拥有的优惠不同，未来代价也不同。','先分别算两条路线走到底的费用。',({int,num,ask})=>{
+    const a=int(2,6), b=a+int(1,3), fare=int(5,9), s='甲已花 '+a+'　乙已花 '+b+'\n末程票价 '+fare+'，仅乙可免票';
+    num(s,'走甲到终点共花多少？',a+fare,'没有优惠，末程需另付票价。');
+    num(s,'走乙到终点共花多少？',b,'末程免票，只计已付费用。');
+    ask(s,'按到站花费只留下甲会怎样？','丢失最优路线',['始终最省','两条路线花费相同'],'还需把是否持券计入状态。乙实际少花 '+(a+fare-b)+'。');
+  });
+  lab(84,'沿两行三列的格网计算最低运费。只能向下或向右，起终点均收费。','每格的最小累计费用等于本格费用加可用前驱中的较小值。','最上行只能从左来，最左列只能从上来。',({draw,num})=>{
+    const [a,b,c,d,e,f]=draw(6), s='上 '+line([a,b,c])+'\n下 '+line([d,e,f]), mid=a+Math.min(b,d)+e;
+    num(s,'左下格最低累计费用？',a+d,'从起点直接下行。');
+    num(s+'\n前驱 '+line([a+b,a+d]),'下行中间格最低累计费用？',mid,'前驱取较小值，再加 '+e+'。');
+    num(s+'\n终点前驱 '+line([a+b+c,mid]),'右下格最低累计费用？',Math.min(a+b+c,mid)+f,'比较从上方和左侧来的成本，加终点费 '+f+'。');
+  });
+  lab(85,'装入每种只有一件的邮袋。','0-1 背包比较不选和选。选取时只能利用上一轮的剩余容量答案。','按重量组合，不能把同一袋用两遍。',({int,num,ask})=>{
+    const a=int(3,7), b=int(4,8), c=a+b+int(-2,2), s='每袋限一件　重 / 值\n甲 2 / '+a+'　乙 3 / '+b+'　丙 4 / '+c;
+    ask(s,'一维表处理每件时容量按什么顺序更新？','从大到小',['从小到大','任意顺序'],'避免本轮刚写的值被同一件再次使用。');
+    num(s,'仅考虑甲乙，限重 5 的最高价值？',a+b,'两件恰好装下。',[a,b,2*a+b]);
+    num(s,'再考虑丙，限重 5 的最高价值？',Math.max(c,a+b),'丙只能单放，与甲乙总价比较。',[a,b,c,a+b,a+b+c]);
+  });
+  lab(86,'用两种可重复使用的邮票填出最少张数。','每个金额从能到达的前驱金额里取最少张数再加一。金额 0 用 0 张。','每种面值不限量。按金额递增填表。',({pick,num})=>{
+    const c=pick([3,4,5]), dp=[0],s='面值 1 和 '+c+'，可重复';
+    for(let i=1;i<=c+2;i++){
+      const choices=i<c?[dp[i-1]]:[dp[i-1],dp[i-c]], best=Math.min(...choices)+1;
+      if(i>=c-1)num(s+'\n从 0 起 '+line(dp),'凑出 '+i+' 最少几张？',best,'前驱张数为 '+line(choices)+'，最小值加一。');
+      dp.push(best);
+    }
+  });
+  lab(87,'修正两位站码。每次增、删、替换一个字符花 1 点。','相同末字母沿用左上角。否则取上、左、左上三个代价中的最小值再加一。','空串到长度 n 的串需要 n 次插入。',({draw,num})=>{
+    const [a,b,c]=draw(3,'ABCDE'), from=a+b,to=draw(2,[a,b,c]).join('');
+    const table=[[0,1,2],[1],[2]];
+    for(let i=1;i<3;i++)for(let j=1;j<3;j++){
+      const src=[table[i-1][j],table[i][j-1],table[i-1][j-1]], eq=from[i-1]===to[j-1];
+      const cost=eq?src[2]:1+Math.min(...src);
+      num(from.slice(0,i)+' → '+to.slice(0,j)+'\n上、左、左上 '+line(src),'最小编辑代价？',cost,eq?'末字母相同，沿用左上格。':'末字母不同，最小前驱加一。');
+      table[i].push(cost);
+    }
+  });
+  lab(88,'用两格滚动维护相邻站点的最少费用。','每步跨 1 或 2 站。当前最小累计费用只依赖前两站。','先算新费用，再淘汰较早一格。',({draw,ask})=>{
+    const [a,b,...rest]=draw(5), buf=[a,b];
+    for(const x of rest){
+      const [p,q]=buf, best=Math.min(p,q)+x;
+      ask('前两站累计 '+line(buf)+'\n下一站收费 '+x,'滚动后两格为？',line([q,best]),[line([p,best]),line([q,p+q+x]),line([best,q])],'较近一站移到左格，右格写入 '+best+'。');
+      buf.shift(); buf.push(best);
+    }
+  });
+  lab(89,'切换货源，比较 0-1 背包和完全背包。','只有一箱时，容量再大也只能取一次。无限供应时可反复装到剩余容量不足。','同样的限重分别按两套规则计算。',({int,num})=>{
+    const w=int(2,5), v=int(3,8), k=int(2,4), s='单箱重 '+w+'　值 '+v+'\n总限重 '+(w*k+1);
+    num(s,'只有一箱，最大价值？',v,'装下仅有的一箱后再无库存。',[0,2*v,k*v]);
+    num(s,'无限供应，最多装几箱？',k,'容量整除单箱重量，剩 1 单位。');
+    num(s,'无限供应，最大价值？',k*v,k+' 箱乘单价 '+v+'。',[v,(k+1)*v,k*v+1]);
+  });
+
+  // 90–95 · Greedy algorithms, with counterexamples.
+  lab(90,'审查总取最大面额的找零机。','贪心逐步作出眼前最大选择，是否最优需要单独检查。','比较先拿最大面额和先拿中间面额。',({int,num,ask})=>{
+    const x=int(3,7), s='面额 1、'+x+'、'+(x+1)+'\n目标 '+2*x+'，不限张数';
+    num(s,'按贪心先取走最大面额，剩多少？',x-1,'余额比中间面额小，只能用 1。');
+    num(s,'贪心总共要贴几张？',x,'一张最大面额，加 '+(x-1)+' 张 1。');
+    ask(s,'哪种更省？','两张 '+x,['贪心方案','同样多'],'两张恰好凑齐，且不存在单张面额等于目标。');
+  });
+  lab(91,'将可拆货物按单位重量价值装船。','每种存量有限。先取高单价货，余量由低单价货补齐。','按总值除以重量比较，允许只拿一部分。',({int,num,ask})=>{
+    const x=int(2,5), y=x+int(1,4), cap=int(4,6), s='甲 4 kg 值 '+4*x+'\n乙 3 kg 值 '+3*y+'　限载 '+cap+' kg';
+    ask(s,'先装哪种货？','乙',['甲','单价相同'],'每千克甲值 '+x+'，乙值 '+y+'。');
+    num(s+'\n乙已装完','甲可再装多少千克？',cap-3,'剩余容量为限重减 3。');
+    num(s+'\n甲装 '+(cap-3)+' kg','最终总值？',3*y+(cap-3)*x,'乙全部价值加甲实际重量乘其单价。');
+  });
+  lab(92,'移动双指针，寻找最大蓄水容量。','容量是两墙间距乘较矮墙高度。每轮淘汰较矮的墙。','相邻间距为 1。只看当前范围两端。',({draw,num})=>{
+    const a=draw(5), areas=[];let best=0;
+    while(a.length>1){
+      const left=a[0]<a.at(-1), h=left?a[0]:a.at(-1), area=h*(a.length-1);
+      num('当前范围 '+line(a)+'\n已有最大值 '+best,'两端围成的容量？',area,'短墙高 '+h+'，间距 '+(a.length-1)+'。下一步淘汰'+(left?'左':'右')+'端。');
+      if(left)a.shift();else a.pop();
+      best=Math.max(best,area); areas.push(area);
+    }
+    num('各轮容量 '+line(areas),'最终可达到的最大容量？',best,'每次只淘汰不可能带来更优答案的短墙。', [...areas,best+1,best-1]);
+  });
+  lab(93,'切开彩带，最大化正整数段长的乘积。','长段优先切 3，剩下 4 则用 2×2，避免 3×1。','保留最后 4 个单位单独处理。',({int,num,ask})=>{
+    const q=int(1,3), n=3*q+4;
+    num('总长 '+n+'，末尾留 4','前面能切出几段 3？',q,'先扣除 4，再除以 3。');
+    ask('余长 4','如何切使这部分乘积最大？','2 + 2',['3 + 1','2 + 1 + 1'],'2 × 2 大于 3 × 1。');
+    num('已有 '+q+' 段 3，另有两段 2','总乘积？',3**q*4,'先求 3 的 '+q+' 次方，再乘 4。');
+  });
+  lab(94,'用两件整箱货找出密度贪心的局限。','整箱不可拆时，高密度货可能留下无法利用的容量。','分别计算两种单装价值。',({int,draw,ask,num})=>{
+    const x=int(2,6), [a,b]=draw(2,'甲乙'), s='限重 4　每种 1 箱\n'+a+'重 3 值 '+3*x+'\n'+b+'重 4 值 '+(3*x+1);
+    ask(s,'按密度优先会选谁？',a,[b,'二者密度相同'],a+'密度 '+x+'，'+b+'密度 '+(3*x+1)/4+'。');
+    num(s+'\n'+a+'已上船','整箱规则下还能再装几箱？',0,'只剩 1 单位容量，装不下'+b+'。');
+    ask(s,'重新装船，要使总价值最大应选？','只装'+b,['只装'+a,'两箱一起'],b+'的单箱价值更高，且能独自装下。');
+  });
+  lab(95,'同一批货切换可拆与整件规则。','分数背包按单位重量价值装。整件背包要另看不可分割约束。','先确定能否同时装下两整件。',({int,num})=>{
+    const x=int(2,5), y=x+1, s='限重 5\n甲重 3 值 '+3*y+'　乙重 5 值 '+5*x;
+    num(s,'可拆分，先装完甲，还能装多重的乙？',2,'甲单位价值更高，先用去 3 单位。');
+    num(s,'可拆分时最优总值？',3*y+2*x,'甲全部加上 2 单位的乙。');
+    num(s,'两件都不可拆时最优总值？',5*x,'两件不能同时装，选总价更高的乙。',[3*y,3*y+2*x,3*y+5*x]);
+  });
+
+  // 96–99 · Tooling and everyday structures.
+  lab(96,'在模拟终端中运行一次 Python 排序样例。','编辑器保存脚本，解释器运行它。sorted 返回升序的新列表。','解释器已命名为 python3，当前目录就是脚本所在目录。',({draw,pick,ask})=>{
+    const name=pick(['post.py','isle.py','bag.py']), a=draw(4), s='已保存 '+name+'\nprint(sorted(['+a.join(',')+']))';
+    ask(s,'应在终端输入哪条命令？','python3 '+name,['python3 --version','python3','python3 empty.py'],'在解释器后写脚本文件名。');
+    ask(s,'输出里的编号顺序？',line(asc(a)),[line(asc(a).reverse()),line(a.slice(1))],'sorted 把这些编号从小到大排列。');
+  });
+  lab(97,'模拟把排序样例的一处修复交给上游审阅。','先把工作区改动纳入下一次提交，在本地提交后推送到个人副本，再创建拉取请求。','这里只操作模拟仓库，origin 指向个人副本。',({pick,ask})=>{
+    const file=pick(['sort.py','heap.py','queue.py']), branch='fix-'+file.split('.')[0], s='分支 '+branch+'　文件 '+file;
+    ask(s+'\n已修改，尚未暂存','只暂存该文件的改动。','git add '+file,['git push','git status'],'暂存区已包含修复。');
+    ask(s+'\n修复已暂存','建立本地提交。','git commit -m "fix"',['git push','git status'],'修复保存在当前本地分支。');
+    ask(s+'\n本地领先一次提交','发送到个人副本同名分支。','git push origin '+branch,['git push origin main','git fetch origin'],'个人副本已更新，可以从该分支向上游发起拉取请求。');
+  });
+  lab(98,'读懂英文调度指令，比较三种取件次序。','Stack 后进先出，Queue 先进先出。这里 Priority Queue 先取数值最大的件。','三套容器各放入同一批邮件，取件相互独立。',({draw,ask})=>{
+    const [a,b,c]=asc(draw(3)), s='入库顺序 '+line([a,c,b]);
+    for(const [label,value,why] of [['Queue',a,'最早入库'],['Stack',b,'最后入库'],['Priority Queue',c,'优先值最大']])ask(s+'\n'+label,'第一件发谁？',value,[a,b,c],value+' '+why+'。');
+  });
+  lab(99,'同一组站点分别模拟隶属上报和直达通航。','隶属树每个非根节点只有一个上级，航线图可以增加跨级捷径。','上报只能找直属上级。通航可走所有开放边。',({draw,num,ask})=>{
+    const [a,b,c,d]=draw(4,'ABCDE'), s='隶属 '+a+' → '+b+' → '+c+' → '+d;
+    ask(s,d+' 的直属上级？',c,[a,b,d],'直属上级是树中父节点。');
+    num(s,d+' 逐级上报到 '+a+' 经几条边？',3,'上报路径是 '+[d,c,b,a].join(' → ')+'。');
+    num('航线 '+a+'—'+b+'—'+c+'—'+d+'\n新增 '+d+'—'+a,'从 '+d+' 飞到 '+a+' 最少几段？',1,'通信图里可走直航边，隶属树不变。');
+  });
+  return labs;
+})();
+
+// Experiments use the stable zero-based chapter IDs from check_lessons.load().
+// Shared models recur in related lessons. The lab never reads or sends real data.
+const dataLabs = (() => {
+  const labs = {ai:{}, park:{}};
+  function bind(ai, park, model) {
+    for (const [book, ids] of Object.entries({ai,park})) {
+      for (const i of ids) {
+        if (labs[book][i]) throw Error('重复实验 '+book+'-'+i);
+        labs[book][i] = rng => model((lo,hi) => lo + Math.floor(rng()*(hi-lo+1)));
+      }
+    }
+  }
+  const fmt = v => typeof v === 'number' ? String(+v.toFixed(5)) : String(v);
+  const vec = (...v) => '(' + v.map(fmt).join(', ') + ')';
+  function fraction(n,d) {
+    const gcd=(a,b)=> b ? gcd(b,a%b) : a;
+    const g=gcd(n,d);
+    return g===d ? String(n/d) : (n/g)+'/'+(d/g);
+  }
+  // The next decision sees the value computed in the previous step.
+  function lab(goal,learn,hint,board,...actions) {
+    const steps=actions.map(([prompt,value,why,...other],i)=>{
+      const state=i ? board+'\n上步结果  '+fmt(actions[i-1][1]) : board;
+      const options=Array.from(new Set([value,...other].map(fmt)));
+      return {state,prompt,options,why};
+    });
+    return {goal,learn,hint,steps};
+  }
+
+  // Optimization, probabilistic models and neural networks
+  bind([1773,61,1377,1918],[],r=>{
+    const g=r(2,6)*2, m=g/2;
+    return lab('校准 Adam 的第一笔更新。','一阶矩从零起步。第 t 轮将一阶矩除以 1−β₁ᵗ，补偿初值带来的偏差。','首轮只有新梯度贡献一半。',
+      't = 1   β₁ = 0.5\n旧一阶矩 0   梯度 '+g,
+      ['写入新一阶矩',m,'新值 = 0.5 × 0 + 0.5 × '+g+'。',g,2*g],
+      ['传给更新器的校正值',g,'除以 1−0.5，恢复为首轮梯度。',m,m/2]);
+  });
+  bind([1774],[],r=>{
+    const a=r(2,10),d=r(1,4),m=a+d;
+    return lab('为 BatchNorm 切换训练与推理通道。','训练时在当前批次上求均值。启用运行统计后，推理使用保存的均值。','观察面板标出的运行阶段。',
+      '训练批次 ['+a+', '+(m+d)+']\n保存的运行均值 '+(m+2)+'\n推理输入 '+(m+4),
+      ['训练时减去哪一个均值？',m,'把两个观测相加再除以 2。',m+2,m-d],
+      ['改为推理，只做中心化后的输出',2,'推理输入减去已存均值，未除以标准差。',4,m+2]);
+  });
+  bind([1775,105,107],[],r=>{
+    const p=r(2,8),n=r(2,5);
+    return lab('裁剪翻译候选，为下一轮留出通道。','本轮先按累计对数概率取前两名。最后按长度归一化，平均分越高越好。','负数中更接近 0 的分更高。',
+      '候选 A  −'+(p*n)+'，长度 '+n+'\n候选 B  −'+(p*n+3)+'，长度 '+n+'\n候选 C  −'+(p*n+1)+'，长度 '+(n+1),
+      ['束宽为 2，保留哪些？','A、C','A 和 C 的累计得分最高。','A、B','B、C'],
+      ['将留下的两条视为已结束，按平均分投递哪条？','C','A 均分为 −'+p+'，C 总分高于 −'+p+' × '+(n+1)+'，所以 C 的均分更高。','A','同分']);
+  });
+  bind([1776,1640,700,519],[],r=>{
+    const a=r(2,6),b=r(2,4),n=a*b;
+    return lab('调试 BM25 对重复词的奖励。','文档等长且都等于平均长度。固定 IDF 为 1 后，本例的单词贡献为 f(k+1)/(f+k)。','先算分母。词频翻倍时，分母也在增长。',
+      '词频 f = '+n+'\nk = '+a+'   IDF = 1',
+      ['第一次计分的分母',n+a,'本例的长度校正系数为 1，分母是 f+k。',n*a,n+1],
+      ['词频翻倍后，单词贡献变为多少？',fraction(2*n*(a+1),2*n+a),'代入 2f，得到 '+(2*n*(a+1))+'/'+(2*n+a)+'。',fraction(2*n*(a+1),n+a),a+1]);
+  });
+  bind([1777,97,115,186,187,484,1336,1959],[],r=>{
+    const n=r(3,9),m=r(1,4);
+    return lab('给分词器合并一对高频符号。','同一个词出现多次时，词内的相邻对按词频累计。合并只在词内发生。','ABAB 有两处互不重叠的 AB。',
+      '词库  ABAB × '+n+'\n      CAB × '+m,
+      ['统计 AB 出现次数',2*n+m,'第一组贡献 '+(2*n)+' 对，第二组再加 '+m+' 对。',n+m,2*n],
+      ['把 AB 合成 X，语料共剩多少个符号？',2*(n+m),'ABAB 变 XX，CAB 变 CX，各剩两个符号。',2*n+m,4*n+3*m]);
+  });
+  bind([1778,85,86,172,228,516,1945],[],r=>{
+    const n=r(3,8);
+    return lab('核对图文对比训练中的正负配对。','每张图只与同序号文本匹配，所有跨序号组合视为负例。转置得分表可反向检索。','整张表有 n 行 n 列，正例只在对角线。',
+      n+' 张图，与 '+n+' 段文本一一配对',
+      ['单张完整得分表有几格？',n*n,'每张图都要和所有文本比较。',2*n,n],
+      ['其中多少格是负例？',n*(n-1),'减去 '+n+' 格正确配对。',n,n*n,2*n*n]);
+  });
+  bind([1779,88,99,118,213,250,458,774,1642,1868,1979],[106],r=>{
+    const a=r(1,6),b=r(2,12),s=r(0,1),p=vec(3*a,4*a),q=vec(0,b);
+    return lab('用余弦相似度寻找配图。','向量先除以自己的长度，再算点积。查询朝向横轴时，只需比较归一化后的横坐标。','使用 3、4、5 这组直角三角形的边长比。',
+      '查询 (1, 0)\n图 A '+(s?p:q)+'\n图 B '+(s?q:p),
+      ['两个坐标都为正的向量，长度为多少？',5*a,'平方和是 '+25*a*a+'，取平方根。',7*a,25*a*a],
+      ['把最相似的图排第一',s?'A':'B','该向量与查询的余弦为 3/5，另一向量与查询垂直。',s?'B':'A','并列']);
+  });
+  bind([1780,78,164,165,1864],[139],r=>{
+    const x=r(2,7)*5,e=r(1,4)*5;
+    return lab('把一格像素送到指定噪声时刻。','前向样本 = √保留率 × 原值 + √(1−保留率) × 噪声。本例使用单个连续数值。','√0.36 = 0.6，√0.64 = 0.8。',
+      '累计保留率 0.36\n原值 '+x+'   噪声样本 '+e,
+      ['先保留多少原信号？',0.6*x,'先乘保留率的平方根。',0.36*x,0.8*x],
+      ['合入噪声后的数值',0.6*x+0.8*e,'在保留部分上加 '+(0.8*e)+'。',0.6*x+e,0.6*x]);
+  });
+  bind([1781,174,176,185,1935],[29],r=>{
+    const a=r(1,8),b=r(2,9)*2,c=r(1,4)*4;
+    return lab('为邮车结算一段三步路线。','后一步回报乘折扣系数，再加当前奖励。遇到终点就停止累计。','从最右边倒推，后一局的奖励不计入。',
+      '本局 '+a+' → '+b+' → '+c+'（终点）\n下一局 80   折扣 0.5',
+      ['第二步起的回报',b+c/2,'末步奖励只折扣一次。',b+c,b+c/2+20],
+      ['本局起点的回报',a+b/2+c/4,'起点奖励加上一步结果的一半。',a+b+c,a+b/2+c/2]);
+  });
+  bind([1782,193,494,1840,1939],[],r=>{
+    const a=r(3,7),b=r(1,2),d=a-b;
+    return lab('比较偏好训练中两条回答的相对改进。','每条的改进等于策略对数概率减参考对数概率。DPO 的对比得分还要乘 β。','先做偏好项减普通项，再乘系数。',
+      '偏好项  策略 −2  参考 −'+(2+a)+'\n普通项  策略 −3  参考 −'+(3+b)+'\nβ = 0.5',
+      ['两项改进之差',d,'偏好项提升 '+a+'，普通项提升 '+b+'。',a+b,-d],
+      ['送给 sigmoid 的对比得分',d/2,'β 缩放的是改进之差。',d,d*2]);
+  });
+  bind([1783,1759,1769],[],r=>{
+    const m=r(2,9),d=r(1,5),v=2*r(1,4);
+    return lab('合并分块注意力的指数和。','新最大值出现后，旧指数和应乘 exp(旧最大−新最大)，再与新块相加。','本例新块只有一个分数，减去新最大值后指数为 1。',
+      '旧最大 '+m+'   旧指数和 '+v+'\n新块仅有 '+(m+d),
+      ['把旧和的缩放因子写成 exp(x)，x 是多少？',-d,'旧最大减新最大得到负数。',d,0],
+      ['更新后的指数和',v+' × exp(−'+d+') + 1','只缩放之前的累加项。',v+' + 1','('+v+' + 1) × exp(−'+d+')']);
+  });
+  bind([1784,51],[],r=>{
+    const p=r(5,9)/10;
+    return lab('调整分类器对容易样本的关注度。','焦点损失在交叉熵上乘 (1−p)ᵞ。p 是模型分给正确类别的概率，这里忽略 α。','先算没分给正确类别的概率，再平方。',
+      '正确类别概率 '+p+'   γ = 2',
+      ['计算 1−p',1-p,'概率总和是 1。',p+1,p/2],
+      ['把交叉熵乘以多少？',(1-p)**2,'对上一步结果取平方，容易样本的权重变小。',1-p,p*p]);
+  });
+  bind([1785,180],[],r=>{
+    const v=r(2,7),a=r(1,4),b=r(2,8);
+    return lab('在真正终止的回合边界截断 GAE。','终止步的价值残差等于奖励减预测。倒推一步时，优势 = 本步残差 + γλ × 下一步优势。','本局结束后的价值不应混入训练。',
+      '上一步残差 '+b+'   γλ = 0.5\n终点奖励 '+(v+a)+'   终点动作前估值 '+v+'\n下局起点估值 20',
+      ['本局终止步优势',a,'无后续回报，直接用终点奖励减动作前估值。',v+a,20+a],
+      ['上一步优势',b+a/2,'加上终点优势的一半。',b+a,b]);
+  });
+  bind([1786,38],[171,172],r=>{
+    const n=r(2,9);
+    return lab('在决策树里选择分拣节点。','基尼不纯度为 1 减去各类别占比的平方和。分裂后按子节点样本量加权。','两类各占 1/2 时基尼值为 1/2。',
+      '父节点 红 '+(2*n)+' 蓝 '+(2*n)+'\n甲按颜色分，乙分两箱各红 '+n+' 蓝 '+n,
+      ['写入父节点的基尼值',0.5,'1−(1/2)²−(1/2)² = 1/2。',1,0.25],
+      ['选出基尼下降量最大的分法','甲，下降 0.5','纯色箱的不纯度为零，乙保持原比例。','乙，下降 0.5','甲，下降 1']);
+  });
+  bind([1787,16,30,36,1849],[180,184],r=>{
+    const x=r(2,5),w=r(1,4),e=r(1,4),y=x*w+e;
+    return lab('让线性邮费预测器迈出一次梯度下降。','预测为 wx，损失为 (wx−y)²，权重梯度为 2(wx−y)x。每次从旧权重减去学习率乘梯度。','当前预测偏小，梯度应为负。',
+      'x = '+x+'   y = '+y+'   w = '+w+'\n学习率 0.1，无偏置',
+      ['计算权重梯度',-2*e*x,'误差是 −'+e+'，乘 2 再乘输入。',2*e*x,-e*x],
+      ['更新权重',w+0.2*e*x,'减去负数，权重增加 '+fmt(0.2*e*x)+'。',w-0.2*e*x,w+0.1*e*x]);
+  });
+  bind([1788,1441,1760,1843],[],r=>{
+    const g=r(1,3)*2,h=g*r(2,5);
+    return lab('把查询头接到分组键值缓存。','每一组查询共享一个 K 头和一个 V 头。固定头宽和序列长度，缓存大小与组数成正比。','均分时用查询头数除以组数。',
+      '查询头 '+h+'   键值组 '+g+'\n原来每个查询头独占 K、V',
+      ['每个键值组服务几个查询头？',h/g,'把全部查询均分到 '+g+' 个组。',h,g*h],
+      ['缓存变为原来的几分之一？','1/'+(h/g),'两份缓存都按 '+g+'/'+h+' 缩小。','1/'+h,'不变']);
+  });
+  bind([1789],[],r=>{
+    const m=r(4,10),d=r(2,4),n=r(0,1);
+    return lab('在同一个提示的回答组内标准化奖励。','组内优势 = (奖励−均值)/总体标准差。这里没有稳定项。','两个奖励与中点的距离就是总体标准差。',
+      '甲奖励 '+(m-d)+'   乙奖励 '+(m+d),
+      ['计算组内平均奖励',m,'两个奖励的中点为 '+m+'。',d,m*2],
+      [(n?'乙':'甲')+' 的标准化优势',n?1:-1,'总体标准差为 '+d+'，偏差除以它后只剩方向。',n?-1:1,0]);
+  });
+  bind([1790,196,406,1219,1931],[],r=>{
+    const s=r(2,6),x=r(5,26);
+    return lab('把小数权重表压进对称 int8。','采用 −127 至 127 的对称范围。缩放步长 = 最大绝对值 / 127，整数码 = 权重 / 步长后取整。','这里的权重恰好落在刻度上。',
+      '最大绝对值 '+s*127+'\n待编码权重 −'+x*s,
+      ['选定相邻码之间的步长',s,'把最大绝对值映射到 127。',s*2,s+1],
+      ['写入带符号的整数码',-x,'正数步长保留了权重原来的符号。',x,-x*s]);
+  });
+  bind([1791,62,1339,1381,1770],[],r=>{
+    const x=r(1,12),q=r(2,4);
+    return lab('让随机丢弃层在训练和推理间切换。','反向缩放 dropout 在训练时把保留值除以保留概率，以保持期望。推理时原样通过。','给出的概率是保留率，训练样本没有被丢弃。',
+      '输入 '+x+'   保留率 1/'+q,
+      ['训练时该项被保留，输出多少？',x*q,'保留下来的值放大 '+q+' 倍。',x,0],
+      ['切换到推理并重新输入原值',x,'推理不再重复缩放。',x*q,0]);
+  });
+  bind([1792,41,1965,2009],[9],r=>{
+    const a=r(1,6),d=r(1,4)*2;
+    return lab('更新一条邮路上的 K-means 分拣中心。','先按到旧中心的距离分配全部点，再取各簇均值。平局给 A。','先固定中心，分配完所有点才可移动。',
+      'A 在 '+a+'   B 在 '+(a+2*d)+'\n样本 '+[a,a+d,a+2*d+1].join('、'),
+      ['把样本 '+(a+d)+' 放到哪个簇？','A','样本到两边距离都是 '+d+'，按平局规则给 A。','B','新建一个簇'],
+      ['移动 A 到新位置',a+d/2,'A 收到前两个样本，取两者平均。',a,a+d]);
+  });
+  bind([1793,154,401,415,1342,1464,1887],[],r=>{
+    const c=8*r(2,6),n=r(3,10),a=r(2,5);
+    return lab('往定长 KV 缓存追加词元。','槽位从 0 开始连续使用。剩余容量等于总容量减已用数，写满时必须停止追加。','已用 n 个时，下一个写入下标是 n。',
+      '总槽位 '+c+'   已用 '+n+'\n本次追加 '+a+' 个',
+      ['最后一个新词元写到哪个下标？',n+a-1,'从 '+n+' 开始，最后是 '+(n+a-1)+'。',n+a,n-1],
+      ['还可以写入几个词元？',c-n-a,'已用数比最后一个下标多 1。',c-n-a+1,c-n]);
+  });
+  bind([1794,44,1907],[],r=>{
+    const a=r(4,12),b=r(1,3),d=r(2,4);
+    return lab('对同一个样本分开核算偏差和方差。','偏差是预测均值与真值之差，预测方差按总体定义除以预测次数。','先找两个预测的中点，再看它们偏离中点多远。',
+      '真值 '+a+'   预测 '+(a+b-d)+'、'+(a+b+d),
+      ['写入有符号偏差',b,'预测均值 '+(a+b)+' 减真值 '+a+'。',-b,a+b],
+      ['记录预测方差',d*d,'两个预测离均值都差 '+d+'，平方后再取平均。',2*d*d,d]);
+  });
+  bind([1795,46,68,1344,1389,1915],[158,168],r=>{
+    const a=r(1,7),j=r(0,2),rows=['0.001','0.01','0.1'],v=[a+2,a+3,a+4];
+    v[j]=a;
+    return lab('用验证集挑选学习率。','固定其他训练条件。损失更低更好，只有验证集用来选档，测试集保留到最后。','先定位验证损失，再对齐学习率列。',
+      '学习率  '+rows.join(' / ')+'\n验证损失  '+v.join(' / ')+'\n旧版损失  '+(a+5),
+      ['选定验证损失最小的学习率',rows[j],'验证损失最低为 '+a+'。',...rows],
+      ['最低验证损失较旧版减少多少？',5,'旧版减新版为 '+(a+5)+'−'+a+'。',-5,a+5]);
+  });
+  bind([1796,404,409,1867],[125],r=>{
+    const n=r(2,9)*2,b=r(1,2)*4;
+    return lab('核算权重位宽和裸存储量。','对称有符号整数最大正码为 2^(位宽−1)−1。假定权重紧密打包，忽略尺度、缓存和运行开销。','每 8 位占 1 字节。这里 GB 采用十进制。',
+      '参数 '+n+' 十亿个   每个 '+b+' 位',
+      ['每个权重可用的最大正码',2**(b-1)-1,'最高位用于符号。',2**b-1,2**(b-1)],
+      ['仅权重占用多少 GB？',n*b/8,'总位数除以 8，再按十进制换算。',n*b,n*b/4]);
+  });
+  bind([1797,112,1351],[],r=>{
+    const a=r(2,6),d=r(1,5)*2;
+    return lab('给采样分布调温。','温度为正时，所有分数先除以温度，再经过 softmax。两项概率之比等于分数差的指数。','提高温度会缩小相对分差。',
+      '分数 '+(a+d)+' 与 '+a+'\n温度从 1 调到 2',
+      ['调温后的分数差',d/2,'原始分差除以 2。',2*d,d],
+      ['最高概率与最低概率之比变成多少？','exp('+(d/2)+')','softmax 的归一化项在求比时抵消。','exp('+d+')','1']);
+  });
+  bind([1798,419,1458,1948,2010],[],r=>{
+    const v=r(3,12)*10,n=r(1,3);
+    return lab('挑出刚好够用的推理并发档。','本次约定并发翻倍后吞吐增幅不足 5% 时，保留翻倍前的一档。数据为模拟测量。','增量除以前一档吞吐，注意严格小于。',
+      '并发 1 / 2 / 4\n吞吐 '+v+' / '+2*v+' / '+(2*v+n)+' 词元每秒',
+      ['从 2 增到 4，每秒多了多少词元？',n,'新增量只需相减。',2*v+n,2*v],
+      ['按规则保留哪一档？',n*100<v*10?'并发 2':'测到 4 仍未饱和','并发 2 时吞吐的 5% 是 '+fmt(v/10)+'，对照增量。','并发 1',n*100<v*10?'测到 4 仍未饱和':'并发 2']);
+  });
+  bind([1799,488],[],r=>{
+    const a=r(2,8);
+    return lab('让同一向量通过两种归一化层。','LayerNorm 先减均值，RMSNorm 直接按均方根缩放。本例不加稳定项和仿射参数。','先算出原向量的均值。RMS 则先平方再求均值。',
+      '输入 ['+3*a+', '+4*a+']',
+      ['LayerNorm 中心化后的第一项',-a/2,'3 × '+a+' 减去均值 '+3.5*a+'。',a/2,3*a],
+      ['RMSNorm 开平方前的均方值',25*a*a/2,'把两个原始值的平方和除以 2。',25*a*a,a*a/4]);
+  });
+  bind([1800,37,1491,2002],[175,176],r=>{
+    const x=r(1,8)*2,y=r(0,1),g=x*(0.5-y);
+    return lab('用一个样本训练逻辑回归。','无偏置时，分数为 wx。sigmoid(0)=0.5。单样本二元交叉熵的权重梯度为 (预测概率−标签)x。','初始权重为 0，更新时注意减号。',
+      '输入 '+x+'   标签 '+y+'   初始 w = 0\n学习率 0.1',
+      ['求权重梯度',g,'用 (0.5−'+y+') 乘以输入。',-g,x],
+      ['写回下一轮权重',-0.1*g,'从 0 减去 0.1 倍梯度。',0.1*g,-g]);
+  });
+  bind([1801,166,217,1256,1462,1557,1896],[142],r=>{
+    const m=r(4,10)*2,n=r(5,12)*2,k=r(1,3);
+    return lab('为一层线性变换分配 LoRA 参数。','冻结原矩阵，新增两个小矩阵。这里不含偏置，也不把冻结参数计入训练量。','两个矩阵各自的行列相乘，再相加。',
+      '原矩阵 '+m+' × '+n+'   秩 '+k+'\n左矩阵 '+m+' × '+k+'   右矩阵 '+k+' × '+n,
+      ['左矩阵需要几个参数？',m*k,'左矩阵每行 '+k+' 个参数，共 '+m+' 行。',m*n,m+k],
+      ['新增的可训练参数合计',k*(m+n),'左侧 '+m*k+' 加右侧 '+n*k+'。',m*n,m*n+k*(m+n)]);
+  });
+  bind([1802,153,205,1910],[],r=>{
+    const a=r(5,9),b=r(2,4);
+    return lab('给一个词元选择两名专家。','按门控权重取前两名，再将保留权重除以它们的总和。这里使用归一化前的相对权重。','权重最小的专家不参与分母。',
+      '相对权重  A '+a+'   B 1   C '+b,
+      ['送往哪组专家？','A 和 C','B 的权重最小。','A 和 B','B 和 C'],
+      ['重新归一化后 A 的权重',fraction(a,a+b),'保留的权重总和为 '+(a+b)+'。',fraction(a,a+b+1),fraction(b,a+b)]);
+  });
+  bind([1803,17,58,65,66,67,1914,1930],[5,8,157,185,344],r=>{
+    const x=r(2,6),w=r(2,6),g=r(1,5),h=r(1,5);
+    return lab('沿两层线性网络传回梯度。','中间值 u = ax，输出 y = wu。把损失对 y 的梯度沿乘法链反向传递。','每通过一个乘法节点，就乘以另一个输入。',
+      'x = '+x+'   a = '+h+'   w = '+w+'\n损失对 y 的梯度 '+g,
+      ['回传到 u 的梯度',g*w,'对 u 求导时，y = wu 的局部导数是 w。',-g*w,g],
+      ['累积到 a 的梯度',g*w*x,'u = ax，所以上一步还要乘 x。',g*w,g*x]);
+  });
+  bind([1804,24,145,156,487,1345,1750,1962],[7],r=>{
+    const b=r(2,5),s=r(3,8),n=r(2,5),d=r(2,6)*2;
+    return lab('把特征张量分配给多个注意力头。','输入顺序是批量、长度、总宽。拆分后把头数放在第二个维度，合并后恢复原形状。','拆头只重新排列元素，总数保持不变。',
+      '输入 '+vec(b,s,n*d)+'   头数 '+n,
+      ['每个头的通道宽度',d,'总宽除以头数。',n*d,n*d+n],
+      ['送进注意力核的四维形状',vec(b,n,s,d),'把每个头的所有词元排在一起。',vec(b,s,n,d),vec(b,n,s,n*d),vec(n,b,s,n*d)]);
+  });
+  bind([1805,26,720],[],r=>{
+    const x=r(1,9),y=r(1,8),a=r(1,5);
+    return lab('用两种距离检查分拣站位置。','横、纵位移的绝对值相加为曼哈顿距离。平方和开根号为欧氏距离。','两轴位移之比是 3∶4。',
+      'A '+vec(x,y)+'   B '+vec(x+3*a,y+4*a),
+      ['沿网格走的最短路程',7*a,'两轴分别前进 '+(3*a)+' 和 '+(4*a)+'。',5*a,25*a*a],
+      ['改走直线的路程',5*a,'平方和是 '+(25*a*a)+'，再开根号。',7*a,25*a*a]);
+  });
+  bind([1806,15,22,1890],[],r=>{
+    const n=r(3,7),m=r(1,2),k=r(2,6);
+    return lab('用幂迭代检查一个特征方向。','每次先乘矩阵，再除以结果的二范数。输入恰在主特征方向上时，单位向量保持不变。','对角矩阵只缩放对应坐标。',
+      '对角矩阵 diag('+n+', '+m+')\n初始向量 '+vec(k,0),
+      ['先执行矩阵乘法',vec(n*k,0),'横坐标乘 '+n+'，纵坐标仍为零。',vec(m*k,0),vec(n,k)],
+      ['归一化后回写',vec(1,0),'除以向量长度 '+(n*k)+'。',vec(0,1),vec(n,0)]);
+  });
+  bind([1807,181,192],[],r=>{
+    const a=r(1,5)*5*(r(0,1)?1:-1);
+    return lab('替 PPO 选择保守的目标值。','将概率比裁到 [1−ε,1+ε]，原比值和裁剪比值分别乘优势，再取二者较小值。','优势为负时，较大的比值会产生更小的乘积。',
+      '概率比 1.5   ε = 0.2\n优势 '+a,
+      ['裁剪后的概率比',1.2,'超过上边界，取 1+0.2。',1.5,0.8],
+      ['该样本的目标值，尚未取负',Math.min(1.2*a,1.5*a),'两项分别是 '+fmt(1.5*a)+' 和 '+fmt(1.2*a)+'，比较带符号数值。',Math.max(1.2*a,1.5*a),a]);
+  });
+  bind([1808,177,178,1966],[],r=>{
+    const q=r(1,7),a=r(1,3)*2,b=a+2*r(1,5),rew=r(2,7);
+    return lab('对比同一段转移的两种价值目标。','非终止步中，Q-learning 查看下一状态的最大 Q，SARSA 使用实际选择动作的 Q。目标均为奖励加折扣后的下一项。','先确定用最大值还是实选值。',
+      '奖励 '+rew+'   折扣 0.5   当前 Q '+q+'\n下一状态 A='+a+'、B='+b+'，实际走 A',
+      ['为 Q-learning 算目标值',rew+b/2,'选择较大的 B，折半后加奖励。',rew+a/2,rew+b],
+      ['改用 SARSA，算目标值',rew+a/2,'使用实际动作 A，保留本步奖励。',rew+b/2,rew+a]);
+  });
+  bind([1809,216],[],r=>{
+    const c=r(1,6),a=r(1,4),k=c+a;
+    return lab('合并关键词榜和向量榜。','倒数排名融合给每个已上榜文档累加 1/(常量+名次)。未上榜不加分。','按榜单逐个累加，不对名次求平均。',
+      '常量 '+c+'   名次从 1 开始\n甲两榜均第 '+a+'，乙仅在第一榜第 1',
+      ['甲在单榜的贡献',fraction(1,k),'分母为 '+c+' + '+a+'。',fraction(1,a),fraction(1,k+1)],
+      ['两份榜合并后甲得分',fraction(2,k),'重复出现两次，各计一次贡献。',fraction(1,2*k),fraction(1,k)]);
+  });
+  bind([1810,91,171,1885],[],r=>{
+    const a=r(1,7),b=r(2,5)*4;
+    return lab('沿直线流场运行一次欧拉采样。','从 t=0 到 t=1 以恒速从起点到终点。欧拉法每步增加速度乘时间间隔。','直线流场的速度等于终点减起点。',
+      '起点 '+a+'   终点 '+(a+b)+'\n初始时间 0   步长 0.25',
+      ['设置恒定速度',b,'总位移除以总时间 1。',a+b,-b],
+      ['执行一步后的坐标',a+b/4,'从起点走完全程的四分之一。',b/4,a+b]);
+  });
+  bind([1811,31,146,1921],[],r=>{
+    const x=r(2,8),y=r(1,6);
+    return lab('让一对位置坐标连续旋转。','本例按标准平面直角坐标系逆时针旋转。每转 90°，横坐标变为旧纵坐标的相反数，纵坐标变为旧横坐标。','两次四分之一圈等于半圈。',
+      '初始向量 '+vec(x,y)+'\n每一步转 90°',
+      ['第一步的位置',vec(-y,x),'坐标变为 (−y,x)。',vec(y,-x),vec(x,-y)],
+      ['再逆时针转 90°',vec(-x,-y),'累计旋转 180°，两个坐标均取反。',vec(x,y),vec(y,x)]);
+  });
+  bind([1812,106,144,147,157,515,1347,1772],[6],r=>{
+    const d=r(2,5),x=r(1,8);
+    return lab('给注意力矩阵的一行做缩放和遮罩。','每个点积先除以键维度的平方根。被完全遮挡的位置在 softmax 前设为负无穷。','这里只有第一个键可见。',
+      '键维度 '+d*d+'   点积 ['+x*d+', '+(x*d+3)+']\n第二个键被遮挡',
+      ['第一个键缩放后的得分',x,'点积除以 '+d+'。',x/d,x*d],
+      ['归一化后分配给两个键的权重',vec(1,0),'被遮挡的键权重为零，剩余权重全部给第一个键。',vec(0,1),vec(0.5,0.5)]);
+  });
+  bind([1813,20,1493],[],r=>{
+    const v=r(1,4)*2,g=r(2,8),x=r(8,14),s=g+v/2;
+    return lab('给带动量的 SGD 写回速度和权重。','约定新速度 = 动量系数 × 旧速度 + 梯度。权重减去学习率乘新速度。','先更新速度，再使用学习率。',
+      '旧速度 '+v+'   梯度 '+g+'   动量系数 0.5\n旧权重 '+x+'   学习率 0.1',
+      ['更新速度',s,'旧速度保留一半，再累加梯度。',v+g,g],
+      ['写回权重',x-0.1*s,'沿负方向移动 '+fmt(0.1*s)+'。',x+0.1*s,x-s]);
+  });
+  bind([1814,486],[],r=>{
+    const a=r(0,3),v=[vec(0,1),vec(1,0),vec(0,-1),vec(-1,0)];
+    return lab('为一对通道填入正弦位置编码。','偶数通道填 sin(θ)，奇数通道填 cos(θ)。这里直接给出角度，使用弧度制。','θ = 0 时，顺序为 0、1。',
+      '当前角度 '+['0','π/2','π','3π/2'][a]+'\n随后增加 π/2',
+      ['先写当前的编码对',v[a],'按正弦在前、余弦在后的顺序写入。',...v],
+      ['角度增加后更新两通道',v[(a+1)%4],'新正弦等于旧余弦，新余弦等于旧正弦的相反数。',...v]);
+  });
+  bind([1815,25,60,1349,1888],[],r=>{
+    const n=r(2,6),a=r(950,1100);
+    return lab('修复分数太大导致的指数溢出。','softmax 所有输入同时减去最大值，归一化概率保持不变。交叉熵对正确类别的概率取负自然对数。','所有类别同分，平移后每一项指数都是 1。',
+      n+' 个类别，每个分数都是 '+a,
+      ['减去最大值后，指数和为多少？',n,'exp(0) = 1，累加 '+n+' 次。',0,n*a],
+      ['单个正确标签对应的交叉熵','ln('+n+')','目标概率为 1/'+n+'，取负对数得到 ln('+n+')。','0','−ln('+n+')']);
+  });
+  bind([1816,158,200,208,402,470,1220,1280,1459,1740,1951],[],r=>{
+    const a=r(1,4),u=r(0,9)/10,p=a/5;
+    return lab('在推测解码中检查一枚草稿词元。','按目标概率与草稿概率的比值验收，接受概率最大为 1。本实验约定随机数严格小于该概率才通过。','被拒绝时，应从修正后的剩余分布重新采样。',
+      '草稿概率 0.5   目标概率 '+a/10+'\n随机数 '+u,
+      ['为草稿词元设置接受概率',p,'目标概率除以 0.5。',a/10,1],
+      ['执行这次验收',u<p?'接收':'拒绝并重采样','比较 '+u+' 与 '+p+'，按严格小于判断。',u<p?'拒绝并重采样':'接收','强行保留草稿']);
+  });
+  bind([1817,116,212,218,252,253,255,256,279,302,475,477,743,895,903,1953,1960],[],r=>{
+    const x=r(1,9),limit=r(2,7),ok=x<=limit;
+    return lab('在离线工具台验收一张领取单。','只允许 count 和 tag 两个字段。count 为正整数，tag 为字符串。不自动转型，结构合格后再核对库存。','引号会把整数变成文本。两项检查都要通过。',
+      '库存 '+limit+' 枚邮票\n请求 {"tag":"A","count":"'+x+'"}',
+      ['保留请求含义，修复字段类型','count 改成 '+x,'去掉数字外面的引号，仍然传相同数量。','把 tag 改成数字','再加一个 amount 字段'],
+      ['按修复后的数量执行，库存不足时整单拒绝',ok?'发出 '+x+' 枚':'整单拒绝','请求数量 '+x+'，实际库存为 '+limit+'。',ok?'整单拒绝':'发出 '+x+' 枚','追加未声明字段后发出']);
+  });
+  bind([1818,1147],[],r=>{
+    const a=r(5,6),b=9-a,p=r(6,10);
+    return lab('把两种截断采样分别接到同一概率表。','top-k 按数量截断。top-p 从高到低累加，保留累计概率首次达到或超过阈值的最短前缀。并列保持原顺序。','两种方法都从原始概率表重新开始。',
+      'A '+a*10+'%   B '+b*10+'%   C 10%\ntop-k 取 2   top-p 阈值 '+p*10+'%',
+      ['top-k 保留集合的原始概率合计','90%','A 与 B 合计 90%。','100%',a*10+'%'],
+      ['改用 top-p，保留几个词？',p<=a?1:p<=9?2:3,'累加依次为 '+a*10+'%、90%、100%。',1,2,3]);
+  });
+  bind([1819,915,916,1940],[],r=>{
+    const n=r(2,5),m=r(1,3);
+    return lab('训练一个只看前一个字符的预测器。','滑动一格记录所有相邻字符对，不加起止符和额外平滑。用 AB 的频数除以 A 有后继的次数。','末尾的 A 没有后继，不能贡献一次转移。',
+      '语料  '+'AB'.repeat(n)+'AC'.repeat(m)+'A',
+      ['A 发出的转移共几次？',n+m,'每个 AB 和 AC 都贡献一次。',n+m+1,n],
+      ['A 后出现 B 的条件概率',fraction(n,n+m),'其中 AB 有 '+n+' 次，除以上一步的转移总数。',fraction(n,n+m+1),fraction(n,2*(n+m))]);
+  });
+  bind([1820,57],[],r=>{
+    const n=r(4,14);
+    return lab('给正弦曲线拟合网络搭建两层参数。','全连接层每个输出单元有一组输入权重和一个偏置。tanh 激活本身不增加参数。','把每层参数写成 (输入数 + 1) × 输出数。',
+      '输入 1 → 隐藏 '+n+' → 输出 1\n两层都有偏置',
+      ['先装配隐藏层，需要几个参数？',2*n,'每个隐藏单元有一个权重和一个偏置。',n,n+1],
+      ['接上输出层，累计参数数',3*n+1,'再加入 '+n+' 个权重与一个输出偏置。',3*n,2*n+1]);
+  });
+  bind([1821,72,492],[],r=>{
+    const n=r(3,7),d=r(2,6),b=r(2,6);
+    return lab('替分类器安装新的 softmax 输出头。','每类要从全部特征计算一个分数，额外有一个偏置。同一批样本共用这组参数。','参数数目与批大小无关，输出元素数与批大小有关。',
+      '特征宽 '+d+'   类别数 '+n+'   批量 '+b,
+      ['输出层需要多少参数？',(d+1)*n,'先算权重 '+d*n+'，再加每类一个偏置。',d*n,(d+1)*n*b],
+      ['单批输出共有多少个概率值？',b*n,'每个样本都输出 '+n+' 个概率值。',b*n*d,n]);
+  });
+  bind([1822],[],r=>{
+    const n=r(3,12);
+    return lab('核算双螺旋分类网络的权重开销。','相邻两层全连接，权重个数为层宽的乘积。本例关闭所有偏置。','两层隐藏层之间是一个方阵。',
+      '输入 2 → '+n+' → '+n+' → 输出 1',
+      ['隐藏层间的矩阵元素数',n*n,'每个隐藏单元都连到下一层的所有单元。',2*n,n],
+      ['总权重数',n*n+3*n,'另加输入侧 '+2*n+' 和输出侧 '+n+'。',n*n+2*n,n*n+3*n+1]);
+  });
+  bind([1823],[],r=>{
+    const a=r(0,1),b=r(0,1),x=a^b;
+    return lab('测试异或网络能否识别一次开关变化。','两枚开关恰好有一个亮时输出 1。每翻转一枚，异或结果也会翻转。','先比较两位是否相同。',
+      '左开关 '+a+'   右开关 '+b,
+      ['登记当前标签',x,a===b?'两位相同，标签为零。':'两位不同，标签为一。',1-x],
+      ['只翻转左开关，登记新标签',1-x,'现在输入为 '+vec(1-a,b)+'。',x]);
+  });
+
+  // Small supervised models and data analysis
+  bind([13,14,29],[322],r=>{
+    const a=r(1,6),b=r(1,6),x=r(1,4),y=r(2,5),z=a*x+b*y;
+    return lab('把两类包裹计数变成仓储与配送费用。','矩阵每行给出一项收费规则。行内按类别相乘再相加，得到对应的费用。','第一行管仓储，第二行管配送。',
+      '轻、重件数 '+vec(x,y)+'\n仓储单价 '+vec(a,b)+'\n配送单价 '+vec(2,3),
+      ['写入仓储费用',z,a+' × '+x+' 加 '+b+' × '+y+'。',z+1,z-a],
+      ['两项费用同时输出',vec(z,2*x+3*y),'第二行算出 '+(2*x+3*y)+'，保持行的顺序。',vec(z,2*x+3*y+1),vec(z+2*x+3*y,0)]);
+  });
+  bind([18,19,48,1923],[173,174],r=>{
+    const a=r(2,7),b=r(2,6),k=2*a+3*b;
+    return lab('用一枚关键词判断来信类别。','先验乘关键词出现率给出联合概率，除以两类联合概率之和得到后验概率。这里类别互斥且完备。','同一关键词在两类信件中的出现率不同。',
+      '甲占 40%   乙占 60%\n关键词出现率 甲 '+a*10+'% 乙 '+b*10+'%',
+      ['在全部来信中，“甲且含词”占多少？',4*a+'%','0.4 乘以 '+a/10+'。',10*a+'%',40+'%'],
+      ['已知含词，属于甲的概率是多少？',fraction(2*a,k),'甲和乙的联合概率之比为 '+2*a+'∶'+3*b+'。',fraction(2*a,50),fraction(2*a,2*a+2*b)]);
+  });
+  bind([21,1922],[],r=>{
+    const n=r(1,5),p=2**n,m=r(2,6);
+    return lab('估算均匀符号源的平均编码长度。','等概率的 N 种符号，单个符号的熵为 log₂N 位。独立符号的熵可以相加。','先把类别数写成 2 的幂。',
+      '等概率符号 '+p+' 种\n独立抽取 '+m+' 次',
+      ['单个符号的信息量（位）',n,'2 的 '+n+' 次方等于 '+p+'。',p,n+1],
+      ['整串的熵（位）',m*n,'独立抽取 '+m+' 次，乘以单个符号的熵。',p*m,n]);
+  });
+  bind([27,50,648],[104],r=>{
+    const a=r(1,9)*10,d=r(2,7)*10,b=3*d+a;
+    return lab('向样本加入一个高值，比较两种摘要。','中位数看排好序后居中的观测，均值把总和除以样本数。','两个相同低值把中位数固定住了。',
+      '模拟月积分  '+a+'、'+b+'、'+a,
+      ['填入中位数',a,'排序后第二个数仍为 '+a+'。',b,a+d],
+      ['填入算术平均数',a+d,'三项总和 '+3*(a+d)+'，除以 3。',a,b]);
+  });
+  bind([39],[177],r=>{
+    const k=r(2,7),x=k+r(0,1)*2-1,z=2*x-2*k;
+    return lab('按线性 SVM 的符号投递样本。','本例决策函数为 wx+b，严格大于零归入正类，小于零归入负类。','先代入 x，再判断结果符号。',
+      'w = 2   b = −'+2*k+'   x = '+x,
+      ['计算决策函数值',z,'两倍输入减 '+2*k+'。',-z,2*x],
+      ['将该样本送往哪一类？',z>0?'正类':'负类',z>0?'得分大于零。':'得分小于零。','正类','负类','恰好在分界线上']);
+  });
+  bind([],[178],r=>{
+    const a=r(1,5),b=r(1,5),t=r(2,5),v=a*a+b*b;
+    return lab('为同心圆样本增加一个非线性特征。','用到原点距离的平方作为新特征。超过半径平方才归为外圈。','只比较平方值，不用求根。',
+      '坐标 '+vec(a,b)+'   半径阈值 '+t,
+      ['生成新特征 x²+y²',v,'先各自平方，再相加。',v+1,(a+b)**2],
+      ['在新特征上执行线性切分',v>t*t?'外圈':'内圈','比较 '+v+' 与 '+t*t+'，边界并入内圈。','内圈','外圈']);
+  });
+  bind([40,1850],[170],r=>{
+    const a=r(10,30),c=r(0,1)?'红':'蓝',d=c==='红'?'蓝':'红';
+    return lab('让最近的三座邮站等权投票。','一维距离取差的绝对值。K=3 时先截取最近三个点，再按标签多数决定。','最接近的一座邮站只占一票。',
+      '查询 '+a+'\n'+(a-4)+c+'   '+(a-1)+d+'   '+(a+2)+c+'   '+(a+7)+d,
+      ['排除最远的邮站',a+7,'距离依次为 4、1、2、7。',a-4,a-1,a+2],
+      ['输出投票结果',c,'剩余三个标签中，'+c+' 得两票。',d,'平票']);
+  });
+  bind([45],[179],r=>{
+    const n=r(2,9),m=r(1,5);
+    return lab('调整 AdaBoost 的下一轮样本分布。','本轮只有一类错分组，题设给定错分权重乘 2，正确权重乘 1/2，最后统一归一化。','每个样本初始权重相同，可用相对数计算。',
+      '错分 '+n+' 个   正确 '+4*n+' 个\n起始每个 '+m+' 份权重',
+      ['错分组更新后共有多少份？',2*n*m,'整组初始权重乘 2。',n*m,4*n*m],
+      ['归一化后错分组共占多少？','1/2','正确组降到 '+2*n*m+' 份，恰与错分组相等。','1/5','4/5']);
+  });
+  bind([42,1873],[181],r=>{
+    const a=r(2,9),b=r(2,6),d=r(1,4);
+    return lab('给积木估值模型编码两个特征。','先统一件数单位，再用二元变量表示缺盒。线性模型把各特征贡献和基础分相加。','缺盒时指示变量取 1。',
+      '积木 '+a*100+' 块，缺盒\n基础 20 分，每百块加 '+b+' 分，缺盒扣 '+d+' 分',
+      ['生成特征向量（百块数，缺盒）',vec(a,1),'块数除以 100，缺盒记为 1。',vec(a,0),vec(a*100,1)],
+      ['输出模拟积分',20+a*b-d,'基础分加 '+a*b+'，再扣 '+d+'。',20+a*b,20+a*b+d]);
+  });
+  bind([1908],[182],r=>{
+    const a=r(2,6),b=r(9,13);
+    return lab('为回归树的两个叶子填写数值。','每个叶子取其中标签的均值，以此最小化该叶的平方误差和。','逐叶计算，不要取所有样本的平均数。',
+      '左叶 ['+a+', '+(a+2)+']\n右叶 ['+b+', '+(b+2)+']',
+      ['左叶写入什么预测？',a+1,'左边两个标签的均值。',a,b+1],
+      ['两叶分别用均值预测，平方误差合计',4,'每个样本与所在叶均值相差 1，四项平方和为 4。',2,0,8]);
+  });
+  bind([56,59],[183],r=>{
+    const a=r(1,4),b=r(1,5),z=2*a-b-2;
+    return lab('运行一次感知器前向计算。','先计算加权和与偏置，再与阈值比较。约定净输入严格大于 0 才点亮输出。','负权重负责扣分，偏置也需要加上。',
+      '输入 '+vec(a,b)+'\n权重 (2, −1)   偏置 −2',
+      ['净输入值',z,'第一项 '+2*a+' 减第二项 '+b+' 再减 2。',z+2,z+4],
+      ['应用阶跃函数',Number(z>0),z>0?'净输入为正。':'零和负值均不触发。',Number(z<=0)]);
+  });
+  bind([143],[187],r=>{
+    const a=r(1,4),b=r(1,6),c=r(1,7),h=2*a+b;
+    return lab('用一个带记忆的线性单元读取邮编。','每一步取两倍旧状态，再加当前输入。初始状态是 0。','每读一个数字，只更新一次状态。',
+      '序列 '+[a,b,c].join(' → ')+'\nhₜ = 2hₜ₋₁ + xₜ',
+      ['读完前两项的状态',h,'第一步得到 '+a+'，第二步乘 2 后加 '+b+'。',a+b,a+2*b],
+      ['第三步回写状态',2*h+c,'将上一步结果乘 2，再加 '+c+'。',h+c,2*h]);
+  });
+  bind([],[188],r=>{
+    const a=r(2,9)*2,b=r(1,5),c=r(1,4);
+    return lab('更新 LSTM 的记忆单元。','新记忆等于遗忘门乘旧记忆，加输入门乘候选值。这里直接给定各门输出，暂不计算隐藏输出。','两个门分别控制旧值与候选值。',
+      '旧记忆 '+a+'   遗忘门 0.5\n候选 '+b/10+'   输入门 '+c/10,
+      ['旧记忆保留多少？',a/2,'只对旧记忆乘遗忘门。',a,a*c/10],
+      ['合入新信息后的记忆值',a/2+b*c/100,'再加候选值乘输入门得到的 '+fmt(b*c/100)+'。',a/2+b/10,a/2]);
+  });
+  bind([],[189],r=>{
+    const a=r(1,5),b=r(2,7),c=r(1,6),v=2*a+b;
+    return lab('沿句法树递归合并三个词的表示。','简化为标量组合函数，左孩子权重 2，右孩子权重 1。从最深的子树开始。','先合并括号里的前两个词，再与第三个合并。',
+      '树形 ((云, 海), 邮局)\n云 '+a+'   海 '+b+'   邮局 '+c,
+      ['计算“云海”的表示',v,'两倍左孩子加右孩子。',a+b,2*a],
+      ['计算整棵树的根表示',2*v+c,'“云海”是根节点的左孩子，因此它的表示还要乘 2。',v+c,a+b+c]);
+  });
+  bind([64,498,1379,1395],[],r=>{
+    const t=r(3,9),p=r(1,t-1);
+    return lab('控制训练最初几步的线性预热。','从第 0 步的零学习率线性增加，到预热终点刚好触及峰值。这里用整数刻度显示。','先算每一步增加几个刻度。',
+      '预热 '+t+' 步   峰值 '+3*t+' 格\n当前第 '+p+' 步',
+      ['当前学习率刻度',3*p,'峰值除以步数，每步增加 3 格。',3*t,p],
+      ['离触及峰值还有几步？',t-p,'第 '+t+' 步才达到峰值。',t,t-p+1]);
+  });
+  bind([188,189,190,490,500,502,531,535,1860,1865,1961],[192],r=>{
+    const b=2**r(1,5),n=r(2,5),a=r(2,8);
+    return lab('在多卡数据并行训练里凑齐一次更新。','各卡读取不重复的样本。累计多个微批次的梯度后，优化器才写回一次参数。','先合并卡数，再合并累积次数。',
+      '每卡每次 '+b+' 条   '+n+' 张卡\n每 '+a+' 次前后向更新一次',
+      ['单次前后向全局读取几条？',b*n,'每张卡处理不同样本。',b,b*n+n],
+      ['一次参数更新的有效批量',b*n*a,'全局微批量再乘 '+a+'。',b*n,b*a]);
+  });
+  bind([499],[],r=>{
+    const k=r(2,6);
+    return lab('在优化器写回前裁剪全局梯度。','二范数超过上限时，两个分量同时按上限与当前范数的比值缩小，保持方向。忽略稳定项。','识别 3、4、5 的等比关系。',
+      '梯度 '+vec(3*k,4*k)+'   范数上限 5',
+      ['裁剪前的二范数',5*k,'平方和开根号。',7*k,25*k*k],
+      ['裁剪后的梯度',vec(3,4),'每一项都除以 '+k+'。',vec(5,5),vec(4,3)]);
+  });
+
+  // Vision, audio and temporal signals
+  bind([69,633],[213,235],r=>{
+    const w=r(2,8)*10,h=r(2,7)*10;
+    return lab('给未压缩的 RGB 明信片预留空间。','一张图由宽乘高个像素组成。每个像素有红绿蓝三个通道，每个通道 1 字节。忽略文件头与元数据。','先数像素，再乘通道数。',
+      '尺寸 '+w+' × '+h+'   RGB 8 位/通道',
+      ['总像素数',w*h,'每行 '+w+' 个像素，共 '+h+' 行。',w+h,3*w*h],
+      ['像素数据占几字节？',3*w*h,'每个像素占 3 字节。',w*h,24*w*h]);
+  });
+  bind([70,71,1851],[186],r=>{
+    const n=r(5,11),k=r(2,4),s=n-k+1,c=r(2,5);
+    return lab('滑动卷积窗口，确认特征图尺寸。','不补边，步幅为 1。卷积核只在能完全覆盖输入的位置停留。每个卷积核产生一个输出通道。','一行窗口的起点可以从 0 走到输入宽减核宽。',
+      '输入 '+n+' × '+n+'，单通道\n卷积核 '+k+' × '+k+'，共 '+c+' 个',
+      ['单行有效位置数',s,'起点包含零，所以要加 1。',s-1,n],
+      ['所有输出通道共几个元素？',s*s*c,'输出高宽相同，每个通道有 '+s*s+' 格。',s*s,c*n*n]);
+  });
+  bind([74,75,76,92,1862],[10,191],r=>{
+    const a=r(4,9),b=r(3,7),d=r(1,3),u=2*a*b-d*b;
+    return lab('检查检测框与标注区域的交并比。','IoU 等于交集面积除以并集面积。两块区域相加时，重叠部分被统计了两次。','先从总面积里减掉一次交集。',
+      '两块各 '+a+' × '+b+' 像素\n交集宽 '+d+'，高 '+b,
+      ['合并后的面积',u,'两块面积之和减去 '+d*b+'。',2*a*b,u-d*b],
+      ['该交并比应填多少？',fraction(d*b,u),'交集 '+d*b+' 除以上一步得到的并集。',fraction(d*b,2*a*b),fraction(d,a)]);
+  });
+  bind([167,1884],[16,22,23,24,27,35,63,72],r=>{
+    const a=r(1,3),f=r(30,60)*4,b=r(2,25)*4;
+    return lab('给合成画面处理半透明边缘。','按单个灰度通道线性混合，输出 = α × 前景 + (1−α) × 背景。α 越大，前景贡献越多。','前景和背景使用的系数加起来是 1。',
+      '前景 '+f+'   背景 '+b+'\n不透明度 α = '+a/4,
+      ['保留多少前景贡献？',f*a/4,'前景强度乘不透明度。',f,(4-a)*f/4,0],
+      ['加入背景后的灰度',f*a/4+(4-a)*b/4,'背景贡献为 '+(4-a)*b/4+'。',f*a/4+b,f*a/4]);
+  });
+  bind([],[15,20,50,103,119],r=>{
+    const a=r(4,14)*10,d=r(1,8);
+    return lab('检查降采样丢失了什么信息。','把两个像素替换成均值，会有多种原图得到同一个结果。插值或生成结果并不能唯一确认原图。','另一种可能是两个像素都取均值。',
+      '原灰度 ['+(a-d)+', '+(a+d)+']',
+      ['压成一个像素',a,'两项之和除以 2。',a-d,a+d],
+      ['找另一对压缩后完全相同的像素',vec(a,a),'两组的和都为 '+2*a+'，因此只看压缩结果无法区分。',vec(a,a+d),vec(a-d,a)]);
+  });
+  bind([82,93,151,227,232,512,513,1971,1974,1975],[80],r=>{
+    const p=r(1,3)*8,w=r(2,8),h=r(2,8);
+    return lab('把一张邮票切成视觉词元。','用不重叠的正方形补丁完整覆盖图像。每块对应一个视觉词元，另加一个分类词元。','宽和高先分别除以边长，最后只加一次分类词元。',
+      '图像 '+p*w+' × '+p*h+'   补丁边长 '+p,
+      ['每行有几块？',w,'把宽度除以单块宽度。',w+1,p*w],
+      ['输入编码器的总序列长度',w*h+1,'共 '+h+' 行，一共 '+w*h+' 块，另加 1。',w*h,(w+1)*(h+1)]);
+  });
+  bind([80,96,168,234,235,243,244,468,1967,1969],[18,61,62,102,201],r=>{
+    const s=r(2,9),f=4*r(3,8),k=r(2,4);
+    return lab('给视频推理队列挑选关键帧。','长度乘帧率得到帧数。抽样从第 0 帧开始，之后每隔固定步长取一帧，终点不额外补帧。','每四帧选一帧，再按每帧消耗估算词元数。',
+      s+' 秒   每秒 '+f+' 帧\n抽样步长 4   每个采样帧 '+k+' 个词元',
+      ['抽取多少帧？',s*f/4,'视频总帧数 '+s*f+' 恰好能被 4 整除。',s*f,s*f/4+1],
+      ['视觉词元合计',s*f*k/4,'每张采样帧占 '+k+' 个词元。',s*f*k,s*f/4]);
+  });
+  bind([89],[21,28,48,58,214],r=>{
+    const k=r(2,4),x=r(3,12),y=r(3,8),a=r(1,5);
+    return lab('把骨架点对齐到更大的画布。','图像以左上角为原点，向下为正。先按原点等比放大，再沿纵轴向上平移。','放大两个坐标，最后只改纵坐标。',
+      '关键点 '+vec(x,y)+'   放大 '+k+' 倍\n随后上移 '+a+' 像素',
+      ['缩放后的坐标',vec(k*x,k*y),'横纵都乘 '+k+'。',vec(k*x,y),vec(x,k*y)],
+      ['完成平移后写入',vec(k*x,k*y-a),'向上移动要减小纵坐标。',vec(k*x,k*y+a),vec(k*x-a,k*y)]);
+  });
+  bind([126,127,132,138,919,1963],[40,76,94,203,204,208],r=>{
+    const f=r(1,3)*8000,s=r(2,8);
+    return lab('为一段获准使用的录音核对采样时钟。','采样率表示每秒每通道的采样点数。16 位单声道 PCM 每个采样点占 2 字节。本例不含文件头。','先算采样点，再换算字节。',
+      '单声道 '+f+' Hz   时长 '+s+' 秒\n16 位 PCM',
+      ['这段录音有多少采样点？',f*s,'采样率乘时长。',f*s*2,f+s],
+      ['原始采样数据占几字节？',f*s*2,'16 位除以 8 得到 2 字节。',f*s*16,f*s]);
+  });
+  bind([129,130,142,1841,1844],[],r=>{
+    const n=r(4,12)*5,a=r(1,3),b=r(1,4),c=r(1,3),sum=a+b+c;
+    return lab('核算语音转写的词错误率。','WER 将替换、删除、插入次数相加，再除以参考文本的词数。这里已给出最优对齐。','插入也算错误，分母保持为参考词数。',
+      '参考 '+n+' 词\n替换 '+a+'   删除 '+b+'   插入 '+c,
+      ['累计编辑次数',sum,'三类错误都需要计入。',a+b,a+c],
+      ['得到的 WER',fraction(sum,n),'总编辑次数除以 '+n+'。',fraction(sum-c,n),fraction(sum,n+1)]);
+  });
+  bind([134,1845],[207],r=>{
+    const bpm=60*r(1,3),bar=r(2,9),beat=r(3,4);
+    return lab('给原创片头配置乐句长度。','节拍器以每分钟拍数计时。每小节的拍数固定，乐句恰好在末小节结束。','拍数除以每秒拍数就是总秒数。',
+      bpm+' 拍/分钟   每小节 '+beat+' 拍\n总计 '+bar+' 小节',
+      ['需要排几拍？',beat*bar,'每节拍数乘小节数。',bar,beat+bar],
+      ['播放时长（秒）',fraction(beat*bar*60,bpm),'每秒 '+bpm/60+' 拍，拍数除以该值。',fraction(beat*bar,bpm),beat*bar*2]);
+  });
+  bind([],[155,156],r=>{
+    const b=r(2,4),n=8*r(2,6),c=r(2,6);
+    return lab('给分割模型检查输出与标签形状。','按 NCHW 排列，模型为每个像素输出各类得分。类别索引标签只需要每个像素一个整数。','输入通道为 3，输出通道取类别数。',
+      '批次 '+b+'   图像边长 '+n+'\nRGB 输入   类别数 '+c,
+      ['分割模型输出形状',vec(b,c,n,n),'把类别轴放在批次之后。',vec(b,n,n,c),vec(b,1,n,n)],
+      ['按类别索引训练时的标签形状',vec(b,n,n),'标签每个像素只保留一个类别编号。',vec(b,c,n,n),vec(n,n)]);
+  });
+
+  // Retrieval, serving, measurement and deployment
+  bind([98,840,1956],[],r=>{
+    const n=2**r(3,6),k=2**r(1,2),f=r(2,7),idf=Math.log2(n/k);
+    return lab('计算一枚检索词的 TF-IDF 权重。','本实验使用原始出现次数作为 TF，IDF 采用 log₂(文档总数/包含该词的文档数)，不加平滑。','先看语料中的稀有度，再乘本篇词频。',
+      '文档总数 '+n+'，其中 '+k+' 篇含词\n本篇出现 '+f+' 次',
+      ['逆文档频率 IDF',idf,'以 2 为底，计算 '+n/k+' 的对数。',idf+1,n/k],
+      ['本篇的 TF-IDF',f*idf,'把出现次数 '+f+' 乘稀有度。',f*n/k,f*idf+1]);
+  });
+  bind([119,215,485,518,523,702,1933],[126],r=>{
+    const w=10*r(4,9),o=10*r(1,3),s=w-o,n=r(3,7),total=w+s*(n-1);
+    return lab('按固定重叠量切分一份长文档。','每一块与上一块共享指定数量的词元。第一块填满整个窗口，之后只增加一个步长的新内容。','先计算窗口长度减重叠量。最后一块恰好填满。',
+      '文档 '+total+' 词元\n窗口 '+w+'   重叠 '+o,
+      ['相邻块的起点相距多少词元？',s,'重叠部分不额外前进。',w,w+o],
+      ['覆盖全文共需几块？',n,'第一块之外还剩 '+(total-w)+' 词元，每步新增 '+s+' 个。',n-1,n+1]);
+  });
+  bind([43,110,123,522,525,787,810,820,842,1892,1913],[59,159],r=>{
+    const h=r(2,7),k=h+r(1,4),t=k+r(1,3);
+    return lab('给检索器检查查准率和查全率。','精确率看已返回的结果中有多少正确。召回率看全部相关项中有多少被找回。','命中数不变，两次的分母不同。',
+      '返回 '+k+' 项   命中 '+h+' 项\n全部相关项 '+t+' 个',
+      ['精确率',fraction(h,k),'命中 '+h+' 项，分母是返回的 '+k+' 项。',fraction(h,t),fraction(k-h,k)],
+      ['召回率',fraction(h,t),'相关的 '+t+' 项里找回 '+h+' 项。',fraction(h,k),fraction(k,t)]);
+  });
+  bind([520,821,1646],[],r=>{
+    const n=r(2,8),d=r(1,4);
+    return lab('重排搜索结果后复查首个命中。','单次查询的倒数排名为首个相关结果名次的倒数。若相关项仍在前 k 名，位置变化可能不影响召回率。','唯一相关项没有离开前 k 名。',
+      '相关项只有 1 个   k = '+(n+d+2)+'\n原名次 '+(n+d)+'   新名次 '+n,
+      ['重排后的倒数排名',fraction(1,n),'新名次为 '+n+'，取倒数。',fraction(1,n+d),n],
+      ['前 k 召回率变化','保持 100%','两次都找回了全部相关项。','下降','上升']);
+  });
+  bind([195,219,278,315,316,326,396,467,481,495,503,517,529,634,730,756,801,802,818,1826,1871],[32,44,47,90,143,148],r=>{
+    const n=r(3,9)*10,a=r(1,6),b=r(1,4);
+    return lab('给固定测试集汇总端到端通过率。','每个样本只计一次，超时与答错都记失败。本例使用全部预定样本作为分母。','答错与超时这两组编号互不重叠。',
+      '共 '+n+' 个样本\n答错 '+a+' 个   超时 '+b+' 个\n其余均通过',
+      ['实际通过多少个？',n-a-b,'先扣除全部失败样本。',n-a,n-b],
+      ['本次通过率',fraction(n-a-b,n),'没有返回答案的样本同样占用了一次测试机会。',fraction(n-a-b,n-b),fraction(n-a,n)]);
+  });
+  bind([527,757],[153],r=>{
+    const n=r(1,4)*10,a=r(4,9),v=r(1,3);
+    return lab('校准一组相同置信度的预报。','本练习的校准差定义为平均信心减实际正确率。正差表示这组预报过度自信。','只在同一个置信区间汇总，注意百分点单位。',
+      n+' 次预报，每次置信度 '+a*10+'%\n实际正确 '+n*(a-v)/10+' 次',
+      ['实际正确率',(a-v)*10+'%','正确数除以预报总数。',a*10+'%',(a-v+1)*10+'%'],
+      ['校准差（百分点）',v*10,'用 '+a*10+' 减 '+(a-v)*10+'。',-v*10,0]);
+  });
+  bind([124,210,214,303,304,479,764,870,1855,1928],[131],r=>{
+    const w=r(9,16)*100,h=r(1,3)*100,t=r(1,4)*100,s=w-h-t;
+    return lab('给长对话留足回答空间。','上下文窗口同时容纳指令、资料和生成的回答。题设按词元精确计量，不另计额外标记。','先扣除指令和预留输出，再按整份资料计算。',
+      '窗口 '+w+'   指令 '+h+'\n回答预留 '+t+'   每份资料 150 词元',
+      ['资料还能使用多少词元？',s,'窗口减去两项固定占用。',w-h,w-t],
+      ['最多放入几份完整资料？',Math.floor(s/150),'只计完整份数，剩下 '+s%150+' 个词元。',Math.floor(s/150)+1,Math.floor(s/150)-1]);
+  });
+  bind([220,399,424,609,1891],[81],r=>{
+    const a=r(4,10)*10,b=r(1,4)*10,p=r(1,4),q=r(5,9);
+    return lab('给一份模型调用申请核算预算上限。','输入与输出分别按词元计费。上限使用最大输出词元数，题设单价以每个词元的整数积分表示。','分别计算两项，最后相加。',
+      '输入 '+a+' 个，每个 '+p+' 点\n最多输出 '+b+' 个，每个 '+q+' 点',
+      ['输入费用',a*p,'输入数量乘输入单价。',a*q,a*p+q],
+      ['本笔最多占用多少点？',a*p+b*q,'再加上 '+b*q+' 点的输出预留。',(a+b)*p,(a+b)*q]);
+  });
+  bind([224,403,411,892,893,2008],[],r=>{
+    const n=r(5,10)*10,c=r(1,4)*10,o=r(1,6)*10,v=(n-c)*3+c+o*5;
+    return lab('为命中前缀缓存的请求结算账单。','总输入含缓存命中部分。未命中每个 3 点，命中每个 1 点，输出每个 5 点。均为模拟单价。','先把缓存词元从总输入中拆出来。',
+      '总输入 '+n+'   缓存命中 '+c+'\n输出 '+o+'   单位为词元',
+      ['全价输入数量',n-c,'缓存命中部分按低价另计。',n,n+c],
+      ['合计积分',v,'全价 '+(n-c)*3+'，缓存 '+c+'，输出 '+o*5+'。',v+c*3,v-c]);
+  });
+  bind([363,610,611,612,786,829,890,894],[],r=>{
+    const n=r(6,10)*10,p=r(1,3)*10,a=r(2,3)*10,c=r(1,9);
+    return lab('给待执行任务冻结额度并在完工后结算。','可用余额等于限额扣除已付和冻结。结算时改为扣实际支出，释放未用部分。','同一笔任务不能既冻结又收取全款。',
+      '限额 '+n+'   先前已付 '+p+'\n本次冻结 '+a+'   最终实付 '+c,
+      ['刚冻结时可用多少？',n-p-a,'扣除先前已付和本次冻结。',n-p,n-a],
+      ['该任务结算后可用多少？',n-p-c,'释放未用的 '+(a-c)+' 点。',n-p-a-c,n-p]);
+  });
+  bind([254,298,308,377,381,1919],[],r=>{
+    const a=r(2,7),b=a+r(1,5),c=r(1,6);
+    return lab('调度两条独立工具链和一个汇总节点。','有两个空闲执行槽。A 和 B 可以同时开始，汇总节点必须等待它们全部返回。不计算调度开销。','并行阶段需要等最慢的任务。',
+      'A '+a+' 秒   B '+b+' 秒\n收到两份结果后汇总 '+c+' 秒',
+      ['最早第几秒可以开始汇总？',b,'同时启动 A 和 B，后者最后完成。',a,a+b],
+      ['从启动到交付共多少秒？',b+c,'汇总必须串行接在并行阶段之后。',a+b+c,b]);
+  });
+  bind([271,319,482,615,616,636,844,1876],[],r=>{
+    const a=r(1,6),b=a+r(2,4),c=b+r(2,5),d=c+r(1,6);
+    return lab('合并时间线上重叠的任务。','两个任务时间有交集时，重合部分在总占用中只记一次。区间包含起点，不含终点。','先算重叠长度，再从两段时长之和扣除它。',
+      '任务 A ['+a+', '+c+')\n任务 B ['+b+', '+d+')   单位分钟',
+      ['重叠分钟数',c-b,'较早的终点减较晚的起点。',c-a,d-b],
+      ['合计占用多少分钟？',d-a,'两段连续覆盖从 '+a+' 到 '+d+' 的时间。',c-a+d-b,d-a+1]);
+  });
+  bind([325,394,400,698,1881,1925],[64,284],r=>{
+    const n=r(3,8),m=r(2,6),s=r(2,7),q=n*m-r(1,n-1);
+    return lab('给离线任务队列安排并发执行槽。','初始任务全部就绪，每个槽一次只处理一个任务，每件耗时相同。最后不满一批也需要整轮时间。','用任务数除以槽位数，向上取整。',
+      '队列 '+q+' 件   空闲槽 '+n+' 个\n每件 '+s+' 秒',
+      ['至少安排几轮？',m,'前 '+(m-1)+' 轮满载，最后还有 '+(q-n*(m-1))+' 件。',m-1,m+1],
+      ['全部完成至少用时几秒？',m*s,'每轮并发处理，耗时 '+s+' 秒。',q*s,(m-1)*s]);
+  });
+  bind([405,758,1727,1886],[],r=>{
+    const n=r(2,6),a=20*n,b=r(1,4),c=r(1,6);
+    return lab('从总吞吐里拆出达标请求。','有效吞吐只计成功且按时完成的请求。失败和成功但超时两类不重叠。','先求有效数量，再除以观测秒数。',
+      '在 '+n+' 秒内收到 '+a+' 个请求\n失败 '+b+' 个，成功但超时 '+c+' 个',
+      ['有效请求数',a-b-c,'排除失败和超时。',a-b,a-c],
+      ['有效吞吐（请求/秒）',fraction(a-b-c,n),'按完整观测时段求平均。',20,fraction(a-b,n)]);
+  });
+  bind([83,136,137,140,318,459,1970,1977],[],r=>{
+    const a=r(1,8)*5,b=r(2,10)*5,c=r(1,7)*5,t=r(3,10)*10;
+    return lab('为实时处理链核对延迟预算。','本轮采集、推理与输出完全串行，忽略排队时间。总延迟小于等于目标就达标。','先将三段延迟相加再对照截止时间。',
+      '采集 '+a+' ms   推理 '+b+' ms\n输出 '+c+' ms   目标 '+t+' ms',
+      ['端到端延迟（毫秒）',a+b+c,'流程有依赖，要加上每一段的时间。',a+b,Math.max(a,b,c)],
+      ['是否达标？',a+b+c<=t?'达标':'超时','合计 '+(a+b+c)+' 毫秒，目标 '+t+' 毫秒。','达标','超时']);
+  });
+  bind([417,418,1927],[71,302],r=>{
+    const a=r(2,8),b=r(1,4)*2+1;
+    return lab('对两组不同规模的试验做描述性对比。','转化率是成功次数除以曝光次数。这里只比较样本率，不判断差异是否显著。','甲组和乙组的分母相差一倍。',
+      '甲 100 次中成功 '+a+' 次\n乙 200 次中成功 '+b+' 次',
+      ['乙组样本转化率',b/2+'%','每 100 次对应 '+b/2+' 次成功。',b+'%',b*2+'%'],
+      ['本批样本哪组转化率更高？',a>b/2?'甲':'乙','比较 '+a+'% 和 '+b/2+'%。','甲','乙','持平']);
+  });
+  bind([2,1880],[4,87,137,200],r=>{
+    const a=r(4,8),b=r(2,6)*5,c=r(1,14),d=r(2,5)*10,t=a*d+b+c;
+    return lab('为有限的机器时段排训练计划。','先扣除固定准备和验收时间。只有完整跑完的轮次才算一次实验。','不能把不足一轮的剩余时间向上取整。',
+      '总时长 '+t+' 分钟   固定预留 '+b+' 分钟\n一整轮 '+d+' 分钟',
+      ['最多安排几轮？',a,'可以训练 '+(t-b)+' 分钟，整除每轮时长。',a+1,a-1],
+      ['扣除预留和完整轮次，剩余几分钟？',c,'已分配 '+(a*d+b)+' 分钟。',c+b,c+d]);
+  });
+  bind([425,1246,1455,1897],[99,202],r=>{
+    const a=r(4,10),b=r(1,4)*2,c=r(1,3),v=a+b+c-r(0,4);
+    return lab('给单卡模型检查显存余量。','用题中测量值相加。假设缓存精度切换可将缓存减半，其他开销不变，不跨卡分片。','只有缓存会减少。此处只比较容量，不对性能作结论。',
+      '可用显存 '+v+' GB\n权重 '+a+'   缓存 '+b+'   其他 '+c+' GB',
+      ['原始显存需求（GB）',a+b+c,'三项同时驻留。',a+b,a+c],
+      ['将缓存减半后能装下吗？',a+b/2+c<=v?'容量足够':'容量不足','新需求 '+(a+b/2+c)+' GB，对照可用容量。','容量足够','容量不足']);
+  });
+  bind([280,653,754,824,825],[],r=>{
+    const d=r(1,6),n=r(2,4),t=d*(2**n-1);
+    return lab('模拟一次有上限的指数退避。','只在可重试错误后继续。第一个等待期为基础值，每次等待加倍，没有抖动。请求本身耗时忽略。','总尝试次数包含最初的一次，不要在最后一次之后继续等待。',
+      '最多尝试 '+(n+1)+' 次，每次都返回暂时错误\n首次等待 '+d+' 秒',
+      ['实际等待几次？',n,'相邻两次尝试之间才有等待。',n+1,n-1],
+      ['总等待秒数',t,'各次等待 '+Array.from({length:n},(_,i)=>d*2**i).join('、')+' 秒。',d*n,d*2**n]);
+  });
+
+  // PythonPark archives, local fixtures and project notebooks
+  bind([],[0,162],r=>{
+    const a=r(2,8),b=r(10,16),c=r(20,25);
+    return lab('为本地章节包修复排序键。','文件名是字符串，默认按字符比较。提取数字并按数值排序才能得到章节顺序。','首字符 1 排在 2 至 8 前面。',
+      '文件  '+a+'.txt  '+b+'.txt  '+c+'.txt',
+      ['字符串升序排在首位的是哪一章？',b,'首字符 1 最小。',a,c],
+      ['按整数重排后，排第二的文件编号',b,'新的顺序为 '+[a,b,c].join('、')+'。',a,c]);
+  });
+  bind([33,1882],[1],r=>{
+    const a=r(2,5),d=r(2,4);
+    return lab('在无环邮路图上做一次广度优先遍历。','从总站出发，每次按层展开，只把未访问站点放入队尾。本题各分站的下属站点互不重复。','第二层站点数是第一层站点数乘分支数。',
+      '总站直达 '+a+' 个分站\n每个分站又直达 '+d+' 个独立末站',
+      ['访问总站后，先进入队列的站点数',a,'只有与总站直接相连的分站先入队。',a+1,a*d],
+      ['两层展开后，连总站在内共找到多少站？',1+a+a*d,'一座总站、'+a+' 个分站和 '+a*d+' 个末站。',a*d,a+a*d]);
+  });
+  bind([],[2],r=>{
+    const n=r(2,6),a=r(1,4),d=r(2,5),arr=Array.from({length:2*n+1},(_,i)=>a+i*d);
+    return lab('在递增邮编表中二分定位。','下标从 0 开始，闭区间的中点向下取整。中点值比目标小就把左边界移到中点后一位。','本次目标落在中点的右半边。',
+      '邮编 '+arr.join(' ')+'\n目标 '+arr[n+1],
+      ['第一轮比较哪个邮编？',arr[n],'初始下标范围为 0 到 '+2*n+'，中点下标是 '+n+'。',arr[n+1],arr[n-1]],
+      ['新的左边界下标',n+1,'中点和它左边都可以排除。',n,n-1]);
+  });
+  bind([496],[161,163,164],r=>{
+    const pages=r(3,8),n=r(6,8),repeat=r(1,3);
+    return lab('为已授权的本地素材页建立采集清单。','本练习只读取模拟快照。相邻两页共享末尾和开头的若干条目，没有其他重复，按内容编号去重。','第一页全部保留，之后每一页只扣掉与前页重复的条目。',
+      '本地快照 '+pages+' 页   每页 '+n+' 条\n每两张相邻页重叠 '+repeat+' 条',
+      ['去重前累计解析多少条？',pages*n,'每页均解析完整记录。',pages+n,pages*(n-repeat)],
+      ['写入归档的唯一记录数',pages*n-(pages-1)*repeat,'共有 '+(pages-1)+' 个相邻边界需要扣除重复。',pages*(n-repeat),pages*n]);
+  });
+  bind([677,717,853,928],[110,194,223,256,293],r=>{
+    const x=r(3,9),d=r(2,6),z=r(1,4);
+    return lab('对同一回执的多次送达做去重检查。','相同流水号只计一次，同时保留所有原始行供复核。题设其余流水号均不重复。','重复组有一条也要保留，不能整组删掉。',
+      x+' 个独立流水号各出现一次\n另有 '+z+' 个流水号各出现 '+d+' 次',
+      ['原始表共有几行？',x+z*d,'每组同号记录均按原始次数计。',x+z,x+z*(d-1)],
+      ['若按流水号只处理一次，共执行几次？',x+z,'每个重复组只执行一次。',x,x+z*d]);
+  });
+  bind([],[166],r=>{
+    const a=r(2,5),b=r(1,4),s=a*10+b*8;
+    return lab('在离线购物车快照中重算一条促销规则。','先按数量累计模拟积分，再对合计值应用一次门槛。满 50 点减 5 点。','检查是否刚好达到门槛。',
+      '甲 '+a+' 件，每件 10 点\n乙 '+b+' 件，每件 8 点',
+      ['优惠前合计',s,'两组分别贡献 '+a*10+' 和 '+b*8+' 点。',a+b,18],
+      ['按规则结算',s>=50?s-5:s,s>=50?'达到门槛，只扣一次。':'未达到 50 点，保留原积分。',s,s-5,s-10]);
+  });
+  bind([879],[167],r=>{
+    const a=r(1,6)*10,b=r(1,9);
+    return lab('把原创短片上的评论归入时间窗口。','窗口从第零秒开始，每段 10 秒。起点属于本段，终点属于下一段。','用秒数整除 10 得出从零开始的段号。',
+      '评论甲 '+(a-b)+' 秒   评论乙 '+a+' 秒',
+      ['甲属于哪一段？',a/10-1,'甲在分界点之前。',a/10,a/10+1],
+      ['乙的段号',a/10,'乙恰在新段的起点。',a/10-1,a/10+1]);
+  });
+  bind([],[169],r=>{
+    const n=r(3,6),b=r(2,6);
+    return lab('搭建离线手绘数字分类头。','每张自绘卡片包含多个独立数字。每个位置需要十个类别分数，各自做分类。','先算单张输出大小，再乘批量。',
+      '每张 '+n+' 位数字   本批 '+b+' 张\n各位置单独预测 0 到 9',
+      ['一张卡需要几个分数？',10*n,'每位分配 10 个分数。',n,10**n],
+      ['整批分数总量',10*n*b,'所有卡片沿批量维度堆叠。',10*n,n*b]);
+  });
+  bind([684],[56,247,307],r=>{
+    const a=r(2,5),b=r(6,9),n=r(1,4);
+    return lab('给两组来源不同的评分做加权汇总。','每组均分乘本组权重，合计后再除以总权重。不能直接平均两组均分。','总权重固定为 5 份。',
+      '甲均分 '+a+'   权重 '+n+' 份\n乙均分 '+b+'   权重 '+(5-n)+' 份',
+      ['未归一化的总分',a*n+b*(5-n),'两项贡献分别是 '+a*n+' 和 '+b*(5-n)+'。',a+b,5*b],
+      ['写入加权平均分',(a*n+b*(5-n))/5,'总分除以 5。',(a+b)/2,a,b]);
+  });
+  bind([49,1958],[68,211,248,330],r=>{
+    const a=r(2,9),b=r(2,6)*2,c=r(1,3)*2;
+    return lab('沿时间线做一次滚动预测。','本例使用前两个已知观测的算术平均值预测下一天，预测时不读取当天及后续记录。','窗口每次前移一天，最老的数值离开窗口。',
+      '第 1、2、3 天读数 '+[a,a+b,a+b+c].join('、'),
+      ['回测时，第 3 天的预测值',a+b/2,'只能使用第 1、2 天的数据。',a+b+c,a+b+c/2],
+      ['第 3 天真实值公布后，预测第 4 天',a+b+c/2,'改用第 2、3 天的数据。',a+b/2,a+b+c]);
+  });
+  bind([],[36,89,127,236,324],r=>{
+    const a=r(2,10)*100,p=r(1,5)*10,b=a+a*p/100;
+    return lab('为一段增长记录标注基准值。','绝对增量等于新值减原值，相对增幅用增量除以原值。这里使用模拟计数。','把原值作为 100%。',
+      '原计数 '+a+'   新计数 '+b,
+      ['写入增加量',b-a,'期末计数减期初计数。',b,a+b],
+      ['相对原值的增幅',p+'%','新增 '+(b-a)+'，除以 '+a+'。',(100+p)+'%',(p/2)+'%']);
+  });
+  bind([],[75,294],r=>{
+    const n=r(2,12),a=r(2,8)*2;
+    return lab('给两次同批任务统计节省的时间。','处理速度翻倍，单件时间减半。这里所有任务串行完成，忽略其他耗时。','先按新速度算时长，再对比旧版整批时间。',
+      '旧版每件 '+a+' 秒   新版速度翻倍\n同一批共 '+n+' 件',
+      ['新版单件耗时（秒）',a/2,'单件耗时与速度成反比。',a*2,a],
+      ['整批节省多少秒？',n*a/2,'旧版总计 '+n*a+' 秒，新版只用一半。',n*a,n*a*2]);
+  });
+  bind([],[92,144,313],r=>{
+    const a=100,b=r(4,9)*10,c=r(1,6)*5;
+    return lab('给两道审核工序汇总转化率。','第二轮通过率只考虑进入第二轮的人或记录。全程通过率要把起始总量作为分母。','同一批最终通过项，两种分母。',
+      '起始 '+a+' 份   首轮通过 '+b+' 份\n其中最终通过 '+c+' 份',
+      ['第二轮通过率',fraction(c,b),'第二轮只处理了 '+b+' 份。',fraction(c,a),fraction(c,b+1)],
+      ['全程通过率',fraction(c,a),'最终通过的份数除以最初 '+a+' 份。',fraction(c,b),fraction(c,a+1)]);
+  });
+  bind([],[95,245,321],r=>{
+    const a=r(7,10),b=r(17,21),h=r(1,3),d=r(4,6),s=b-a-h;
+    return lab('把虚构排班表换算成实际工时。','在同一天内，结束时刻减开始时刻得到跨度，然后扣除全部休息时间。本周每天安排相同。','先算每天的实际工时，再乘工作日数。',
+      '每天 '+a+' 时到 '+b+' 时   休息 '+h+' 小时\n本周排班 '+d+' 天',
+      ['一天实际工作多少小时？',s,'总跨度 '+(b-a)+' 小时，扣除休息。',b-a,b-a+h],
+      ['合计工时（小时）',s*d,'每天 '+s+' 小时，共 '+d+' 天。',(b-a)*d,s+d]);
+  });
+  bind([],[234,260,263,278,329,333],r=>{
+    const n=r(8,20)*10,a=r(1,8)*10,b=r(2,9)*5,c=r(1,4)*5;
+    return lab('核对一份虚构活动积分账本。','活动净变化等于活动所得减消耗。额外转入的积分会增加余额，但不算活动所得。','先核对余额，再剔除额外转入。',
+      '初始 '+n+'   活动所得 '+a+'\n消耗 '+b+'   另转入 '+c,
+      ['期末余额',n+a-b+c,'逐笔加上所得和转入，扣除消耗。',n+a-b,n+a+c],
+      ['只看活动本身的净变化',a-b,'期末余额减初始再减转入。',a-b+c,a+b]);
+  });
+  bind([],[337],r=>{
+    const n=r(4,9),a=r(1,n-1);
+    return lab('调试循环歌单的边界跳转。','从 0 编号到曲数减一。向后跳若干首时，使用新下标对曲数取余。','从末尾走一步就会回到 0。',
+      '共 '+n+' 首   当前下标 '+(n-1)+'\n先向后跳 '+a+' 首',
+      ['跳转后的下标',a-1,'('+ (n-1)+' + '+a+') 对 '+n+' 取余。',a,n-1+a],
+      ['再向后跳整整 '+n+' 首，回到几号？',a-1,'走完一整轮，下标保持不变。',a,a+n-1]);
+  });
+  bind([],[338],r=>{
+    const n=r(3,7),a=2**n;
+    return lab('核算同级水果合成需要的操作。','两个同级水果合为一枚高一级水果。每次合成只减少一枚，总数为二次幂时可恰好合到一枚。','先合并所有一级水果，再根据总数下降量算操作数。',
+      '初始 '+a+' 枚一级水果',
+      ['第一轮合成多少枚二级水果？',a/2,'每两枚换一枚。',a,2*a],
+      ['从初始到仅剩一枚，累计合成几次？',a-1,'总数从 '+a+' 到 1，每次恰好减少 1。',n,a/2]);
+  });
+  return labs;
+})();
+
+// The lesson ID determines which task is offered. Inventories and saves
+// count chapters, never the number of examples or generated variants.
+const labSets={py:pyLabs,algo:algoLabs,...dataLabs};
+const hasLab=(k,i)=>Object.hasOwn(labSets[k]||{},i);
+function labFor(k,i){
+ const entry=labSets[k][i];
+ return typeof entry==='function'?entry(Math.random):entry
+}
+function mountLab(el,exercise,api){
+ // A failed attempt or a hint costs one star. A worked example costs two.
+ let stars=3;
+ const assist=n=>{stars=Math.min(stars,n);api.attempt()};
+ const clue=()=>{
+  assist(2);api.note(exercise.hint+'　本轮最高 '+stars+' 星。','tip');
+  $('#feed').scrollIntoView({block:'nearest'})
+ };
+ const win=(message,log)=>api.finish(stars,message,log);
+ if(exercise.cases)return pythonBench(el,exercise,{...api,assist,clue,win});
+ return traceBench(el,exercise,{...api,assist,clue,win})
+}
+
+function pythonBench(el,exercise,api){
+ const {cases,starter,solution}=exercise;
+ const blob=new Blob([$('#python-engine').textContent],{type:'text/javascript'});
+ const url=URL.createObjectURL(blob);
+ let which=0,results=[],worker,timer,dead=false;
+ el.innerHTML=`<section class="samples"><div class="sampleTabs"></div><div class="sampleCase"></div></section>
+ <div class="py-ide"><div class="py-head"><span><i></i> delivery.py</span><button id="fillGap">下个空位</button></div>
+ <textarea class="py-text" aria-label="编辑 Python 代码" maxlength="3000" autocapitalize="off" autocomplete="off" spellcheck="false" rows="${Math.max(4,Math.min(11,starter.split('\n').length+1))}"></textarea></div>
+ <p class="muted">每组输入已自动赋值。把 <code>___</code> 换成代码，或重写整个程序。按 Ctrl / ⌘ + Enter 运行。</p>
+ <div class="actions runBar"><button class="sub" id="labHint">${ic('bulb')}提示</button>
+ <button class="sub" id="solution">参考解法</button>
+ <button class="primary" id="testCode">运行 ${cases.length} 组 ${ic('next')}</button></div>
+ <pre class="exampleCode" hidden></pre>`;
+ const editor=el.querySelector('textarea'),run=$('#testCode'),example=$('.exampleCode');
+ editor.value=starter;
+ const good=i=>results[i]&&!results[i].error&&results[i].value===cases[i][1];
+ const visible=x=>x===''?'（空）':x;
+ function samples(){
+  $('.sampleTabs').innerHTML=cases.map((_,i)=>`<button data-sample="${i}" aria-pressed="${i===which}">样例 ${i+1}${results[i]?(good(i)?' ✓':' ×'):''}</button>`).join('');
+  const [input,output]=cases[which],r=results[which];
+  $('.sampleCase').innerHTML=`<div><small>自动输入</small><pre>${esc(input)}</pre></div><div><small>目标输出</small><pre>${esc(visible(output))}</pre></div>
+   ${r?`<div class="${good(which)?'rightAnswer':'wrongAnswer'}"><small>${r.error?'运行错误':'实际输出'}</small><pre>${esc(r.error||visible(r.value))}</pre></div>`:''}`;
+ }
+ $('.sampleTabs').onclick=e=>{
+  if(e.target.dataset.sample===undefined)return;
+  which=Number(e.target.dataset.sample);samples();
+  el.querySelector('[data-sample="'+which+'"]').focus({preventScroll:true})
+ };
+ const focusGap=()=>{
+  let start=editor.value.indexOf('___',editor.selectionEnd);
+  if(start<0)start=editor.value.indexOf('___');
+  editor.focus();
+  if(start>=0)editor.setSelectionRange(start,start+3);
+ };
+ $('#fillGap').onclick=focusGap;
+ $('#labHint').onclick=api.clue;
+ $('#solution').onclick=()=>{
+  example.hidden=!example.hidden;
+  $('#solution').textContent=example.hidden?'参考解法':'收起解法';
+  if(!example.hidden){
+   api.assist(1);example.textContent=solution;
+   api.note('读完可以收起解法，试着自己写一遍。本轮最高 1 星。','tip');
+   example.scrollIntoView({block:'nearest'})
+  }
+ };
+ const stop=()=>{
+  clearTimeout(timer);worker?.terminate();worker=null;
+  run.disabled=editor.readOnly=false;
+ };
+ const fail=text=>{stop();if(!dead)api.note(text,'bad')};
+ const execute=()=>{
+  if(dead||worker)return;
+  const code=editor.value;
+  if(!code.trim()||code.includes('___')){
+   focusGap();api.note('还没填写完。先替换所有 ___，然后运行。','tip');return
+  }
+  results=[];samples();run.disabled=editor.readOnly=true;
+  api.note('正在用同一份程序逐组试投…');
+  try{
+   const active=worker=new Worker(url);
+   timer=setTimeout(()=>fail('运行超时。先检查循环和递归有没有终点。'),4500);
+   active.onerror=()=>{if(worker===active)fail('无法启动 Python 工作线程。请下载 HTML，用新版浏览器重新打开。')};
+   active.onmessage=({data:out})=>{
+    if(dead||worker!==active)return;
+    stop();results=out;
+    const miss=cases.findIndex((_,i)=>!good(i));
+    if(miss>=0)which=miss;
+    samples();
+    if(miss<0){
+     api.win(cases.length+' 组输出全部符合目标。',cases.map(([input,value])=>input+'\n→ '+visible(value)).concat('你的程序\n'+code));
+    }else{
+     const bad=results[miss];
+     if(/Content Security Policy|unsafe-eval|EvalError/i.test(bad?.error||''))return fail('预览限制了 Python 运行。请下载 HTML 后用浏览器打开。');
+     api.assist(2);
+     api.note('样例 '+(miss+1)+' 未通过。'+(bad?.error||'实际输出「'+visible(bad?.value||'').slice(0,140)+'」，目标「'+visible(cases[miss][1])+'」。')+'　修改后可再次运行。','bad');
+     $('#feed').scrollIntoView({block:'nearest'})
+    }
+   };
+   active.postMessage({inputs:cases.map((_,i)=>i),key:'_case',preludes:cases.map(c=>c[0]),code});
+  }catch{fail('浏览器无法创建工作线程，请重新打开离线版。')}
+ };
+ editor.oninput=()=>{if(results.length){results=[];samples();api.note('程序有改动，重新运行可更新结果。')}};
+ editor.onkeydown=e=>{
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();execute()}
+  if(e.key==='Escape')e.stopPropagation()
+ };
+ run.onclick=execute;samples();
+ api.note('运行全部样例。独立一次通过得 3 星，使用提示或试投出错最高 2 星，查看解法最高 1 星。');
+ return ()=>{dead=true;stop();URL.revokeObjectURL(url)}
+}
+
+function traceBench(el,exercise,api){
+ const {steps}=exercise;
+ let turn=0,done=false;
+ const log=[];
+ el.innerHTML=`<div class="flight"></div><div class="simBoard"><div class="simCap"><b>现场数据</b>
+ <button class="sub" id="labHint">${ic('bulb')}提示</button></div><pre></pre></div>
+ <h3 class="decision"></h3><div class="cards"></div>
+ <details class="trail"><summary>推演记录</summary><ol></ol></details>`;
+ $('#labHint').onclick=api.clue;
+ const draw=()=>{
+  const s=steps[turn];
+  $('.flight').innerHTML=`<span>第 ${turn+1} / ${steps.length} 步</span>`+steps.map((_,i)=>`<i class="${i<turn?'filled':''}"></i>`).join('');
+  $('.simBoard pre').textContent=s.state;
+  $('.decision').textContent=s.prompt;
+  $('.cards').innerHTML=shuffle(s.options).map(x=>'<button class="parcel" data-choice>'+esc(x)+'</button>').join('');
+  $('.trail ol').innerHTML=log.map(line=>'<li>'+esc(line)+'</li>').join('')
+ };
+ el.onclick=e=>{
+  const b=e.target.closest('[data-choice]');
+  if(!b||done)return;
+  const s=steps[turn];
+  if(b.textContent!==s.options[0]){
+   api.assist(2);b.classList.add('miss');b.disabled=true;
+   api.note('这一步还没通过，现场数据保持不变。'+exercise.hint,'bad');tone([311,247]);
+   $('#feed').scrollIntoView({block:'nearest'});return
+  }
+  log.push(s.state+'\n'+s.prompt+' → '+s.options[0]+'\n'+s.why);
+  if(++turn===steps.length){done=true;api.win(s.why,log);return}
+  tone([554,698]);draw();
+  api.note('上一步 · '+s.why);
+  if(el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'})
+ };
+ draw();api.note('按现场数据逐步推演。独立一次完成得 3 星，出错或查看提示最高 2 星。重开可换一组数据。')
+}
+
 // The classic game and chapter flags keep their M6 identities. A medal is
 // a personal best: 0 is an attempted run, 1–3 are completed runs.
-const extraModes={scan:'错件稽查'};
-const extraOffers=(mode,k,i)=>mode==='scan'&&!!LESSONS[k]?.[i];
+const extraModes={scan:'错件稽查',lab:'实操工坊'};
+const extraOffers=(mode,k,i)=>mode==='lab'?hasLab(k,i):mode==='scan'&&!!LESSONS[k]?.[i];
 let bookMode='base';
 function readMedals(raw,d){
  for(const mode of Object.keys(extraModes)){
@@ -3095,7 +5433,8 @@ function launchExtra(mode,id){
  }
  cleanup();now='@'+id;
  const stamp=runner,[group,title,url]=CATALOG[k][i],lv=LESSONS[k][i];
- const exercise=lv;
+ const exercise=mode==='lab'?labFor(k,i):lv;
+ const heading=mode==='scan'?extraModes.scan:({py:'Python 实写',algo:'算法推演',park:'货港实验',ai:'数据实验'})[k];
  const control=(label,attr,icon)=>`<button class="sub" ${attr}>${ic(icon)}${label}</button>`;
  const starText=()=>ic('star')+((data.chap[id]&4)?' 已收藏':' 收藏');
  app.innerHTML=`<main class="stage chapter extraStage" style="--ink:${I[k][2]}">${top()}<div class="sheet">
@@ -3104,7 +5443,7 @@ function launchExtra(mode,id){
  <div class="kicker">${esc(group)}</div><h1>${esc(title)}</h1><p class="goal">${esc(exercise.goal)}</p>
  <details class="readmore"><summary>随身手册 · 学习规则</summary><p>${esc(exercise.learn)}</p></details>
  <a class="booklink" href="${esc(url)}" rel="noreferrer noopener" target="_blank">${ic('ext')} ${k==='park'?'作者目录':'查看教材'}</a></aside>
- <section class="boardbox"><div class="boardhead"><h2>${extraModes[mode]}</h2><div class="actions">${control('重开','data-extra="retry"','reset')}</div></div>
+ <section class="boardbox"><div class="boardhead"><h2>${heading}</h2><div class="actions">${control('重开','data-extra="retry"','reset')}</div></div>
  <div id="arena"></div><div class="notice" role="status" id="feed"></div></section></div></div></main>`;
  let finished=false;
  const note=(text,style='')=>{
@@ -3146,7 +5485,8 @@ function launchExtra(mode,id){
   bind()
  };
  bind();
- dispose=mountInspection($('#arena'),exercise,{note,finish,attempt:()=>recordRun(mode,id,0)});
+ const mount=mode==='lab'?mountLab:mountInspection;
+ dispose=mount($('#arena'),exercise,{note,finish,attempt:()=>recordRun(mode,id,0)});
  scrollTo(0,0)
 }
 
@@ -3313,6 +5653,7 @@ function about(){
  <p>点击「开始投递」，把 <b>print</b> 和 <b>name</b> 依次放进两个空位，再按「运行投递」。想看看变量和文字的区别，可以先试一试带引号的 "name"。</p>
  <p>建议从起风邮局出发，再去齿轮钟楼、青叶货港和星轨天文台。点击地图上的岛可以自由选关。四条航线交汇在「联合夜航」，所有任务都可以反复练习。</p>
  <h3>怎么收集邮票？</h3><p>每关首次完成得一枚邮票。可以随时求助或重试，遇到困难的关卡会进入「邮票册 → 待复习」。重新独立通关可清除复习标记。邮票记录的是操作完成情况，建议再用自己的数据验证一遍。</p>
+ <h3>实操工坊</h3><p>在「逐篇闯关」切到「实操工坊」。起风邮局可以手写 Python、逐组比较输出。齿轮钟楼和其余两岛的部分关卡可以用新数据推演同一条规则。查阅手册免费，答错或请求提示最高得两星，查看完整解法最高得一星。重开后可以重新挑战三星。记录每篇最高星数，代码草稿只在本次挑战中保留。</p>
  <h3>错件稽查</h3><p>点「逐篇闯关 → 错件稽查」。每张运单都有错误，配对和排序可以交换两张标签，分流和修复可以替换标签。误交一次或请领班帮忙一次各扣一枚封签。通关时每枚剩余封签换一星，按篇保留最高成绩。目录「补星」能找到尚未满星的尝试。中途退出会重开当篇。</p>
  <h3>学习范围与存档</h3><p>本作面向中文初学者，含 56 个精选任务、一次综合投递，另有 ${bookCount()} 个逐篇关卡。逐篇闯关可在目录筛选未过关、复习与收藏，邮戳和主线邮票分开记录。教材页含 ${Object.values(CATALOG).reduce((n,l)=>n+l.length,0)} 条学习索引，原文归各位作者所有，需联网查阅。游戏、代码运行和存档均在本机完成。请用浏览器打开下载的 HTML。移动文件或更换设备前可从邮票册导出进度。</p>
  <p>Python 工作台用 Skulpt 1.2.0 在浏览器运行内置语法子集。支持手写，也可以反复拼装积木。每道程序用三组样例检验，未覆盖全部输入，不支持文件、外部库或网络访问。其他关卡使用离线小数据和简化模型。</p>

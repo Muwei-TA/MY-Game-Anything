@@ -26,7 +26,7 @@ ai:['AI 工程','星轨天文台','#6143a2','99% 21%','AI Engineering from Scrat
 final:['联合夜航','云海总局','#254a71','50% 42%','四岛联合任务','让最后一班飞艇带着正确的信件起飞。','']};
 const islands=['py','algo','park','ai'],routes=[...islands,...(C.final?['final']:[])],ids=routes.flatMap(k=>C[k].map((_,i)=>k+'-'+i)),count=ids.length;
 const num=i=>String(i).padStart(2,'0'),get=id=>{let [k,i]=id.split('-');return C[k][+i]},idOf=(k,i)=>k+'-'+i;
-const KEY='skypost.cn.1',blank=()=>({v:1,won:{},retry:{},notes:{},current:'py-0',audio:false,bookmarks:{},stars:{},chap:{},medals:{scan:{}},last:''});
+const KEY='skypost.cn.1',blank=()=>({v:1,won:{},retry:{},notes:{},current:'py-0',audio:false,bookmarks:{},stars:{},chap:{},medals:{scan:{},lab:{}},last:''});
 let data=blank(),temporary=false,now='',dispose,ctx,readIsland='py',filterKey='',query='',reviewOnly=false,winLock=false,runner=0,toastTimer;
 function clean(raw){
  if(raw?.v!==1||!raw.won||!raw.notes)throw Error('文件格式不符');
@@ -127,6 +127,7 @@ function about(){
  <p>点击「开始投递」，把 <b>print</b> 和 <b>name</b> 依次放进两个空位，再按「运行投递」。想看看变量和文字的区别，可以先试一试带引号的 "name"。</p>
  <p>建议从起风邮局出发，再去齿轮钟楼、青叶货港和星轨天文台。点击地图上的岛可以自由选关。四条航线交汇在「联合夜航」，所有任务都可以反复练习。</p>
  <h3>怎么收集邮票？</h3><p>每关首次完成得一枚邮票。可以随时求助或重试，遇到困难的关卡会进入「邮票册 → 待复习」。重新独立通关可清除复习标记。邮票记录的是操作完成情况，建议再用自己的数据验证一遍。</p>
+ <h3>实操工坊</h3><p>在「逐篇闯关」切到「实操工坊」。起风邮局可以手写 Python、逐组比较输出。齿轮钟楼和其余两岛的部分关卡可以用新数据推演同一条规则。查阅手册免费，答错或请求提示最高得两星，查看完整解法最高得一星。重开后可以重新挑战三星。记录每篇最高星数，代码草稿只在本次挑战中保留。</p>
  <h3>错件稽查</h3><p>点「逐篇闯关 → 错件稽查」。每张运单都有错误，配对和排序可以交换两张标签，分流和修复可以替换标签。误交一次或请领班帮忙一次各扣一枚封签。通关时每枚剩余封签换一星，按篇保留最高成绩。目录「补星」能找到尚未满星的尝试。中途退出会重开当篇。</p>
  <h3>学习范围与存档</h3><p>本作面向中文初学者，含 56 个精选任务、一次综合投递，另有 ${bookCount()} 个逐篇关卡。逐篇闯关可在目录筛选未过关、复习与收藏，邮戳和主线邮票分开记录。教材页含 ${Object.values(CATALOG).reduce((n,l)=>n+l.length,0)} 条学习索引，原文归各位作者所有，需联网查阅。游戏、代码运行和存档均在本机完成。请用浏览器打开下载的 HTML。移动文件或更换设备前可从邮票册导出进度。</p>
  <p>Python 工作台用 Skulpt 1.2.0 在浏览器运行内置语法子集。支持手写，也可以反复拼装积木。每道程序用三组样例检验，未覆盖全部输入，不支持文件、外部库或网络访问。其他关卡使用离线小数据和简化模型。</p>

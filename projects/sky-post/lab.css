@@ -1,0 +1,26 @@
+.samples{background:#eef7f8;border:1px solid #bad0d9;border-radius:15px;overflow:hidden}
+.sampleTabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid #ccdfe3}
+.sampleTabs button{flex:auto;padding:7px 10px;border-radius:9px;font-weight:750;font-size:14px;min-height:38px;color:#33556d}
+.sampleTabs button[aria-pressed=true]{color:white;background:#136e69;box-shadow:0 2px #14544e}
+.sampleTabs button:hover{outline:1px solid #458ea2}
+.sampleCase{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));padding:14px;gap:14px}
+.sampleCase small{font-weight:800;color:#466984;display:block;margin-bottom:7px}
+.sampleCase pre,.simBoard pre,.exampleCode{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font:600 15px/1.6 "SFMono-Regular",Consolas,monospace}
+.sampleCase .rightAnswer pre{color:#116957}
+.sampleCase .wrongAnswer pre{color:#ab4025}
+.simBoard,.exampleCode{background:#1b3954;color:white;border-radius:15px;overflow:hidden}
+.exampleCode{padding:15px 19px;margin-top:15px}
+.simCap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;color:#ffdf82;font-size:14px;background:#254969}
+.simCap .sub{min-height:36px;padding:4px 10px;border:1px solid #7693a5;color:white;background:#254969;box-shadow:none;font-size:14px}
+.simCap .ic{width:17px}.simBoard pre{padding:17px 19px;line-height:1.8;font-size:17px}
+.decision{font-size:17px;line-height:1.6;margin:17px 0 10px;white-space:pre-wrap}
+.runBar{margin:14px 0 0;flex-wrap:wrap}
+.runBar .primary{margin-left:auto}.runBar .ic{width:16px}
+.extraStage .py-text{min-height:116px;max-height:410px;font-size:16px}
+.extraStage .py-text:focus{outline:2px solid #f8ce6c;outline-offset:-3px}
+@media(max-width:600px){
+ .runBar{gap:6px}.runBar .sub,.runBar .primary{font-size:13px;padding:8px 10px;gap:3px}.runBar .ic{display:none}
+ .simBoard pre,.decision{font-size:15px}.sampleCase pre,.exampleCode{font-size:14px}
+ .sampleCase{padding:11px;gap:9px}.sampleTabs{gap:4px;padding:5px}.sampleTabs button{font-size:13px;padding:6px}
+ .extraStage .py-text{font-size:14px;max-height:285px}
+}

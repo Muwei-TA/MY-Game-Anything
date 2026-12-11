@@ -36,12 +36,13 @@ function shelf(k='py',keep=false){
  const advanced=bookMode!=='base';
  const available=(i)=>!advanced||extraOffers(bookMode,k,i);
  const entries=CATALOG[k],sections=Array.from(new Set(entries.filter((_,i)=>available(i)).map(r=>r[0])));
+ if(!sections.includes(filterKey))filterKey='';
  const reviewCount=advanced?entries.filter((_,i)=>available(i)&&data.medals[bookMode][k+'-'+i]<3).length:chapterCount(k,2);
  const starCount=entries.filter((_,i)=>available(i)&&(data.chap[k+'-'+i]&4)).length;
  dialog('逐篇闯关 · 教材与回信',`<div class="tabs">${islands.map(a=>tab('track:'+bookMode+':'+a,k===a,I[a][0])).join('')}</div>
  <a class="bookTitle" href="https://github.com/${I[k][6]}" target="_blank" rel="noreferrer noopener">${I[k][4]} ${ic('ext')}</a>
  ${extraMenu(k,bookMode)}
- ${advanced?'<p class="muted">找出错件再盖章。每篇保留最高星数。</p>':entryCard(k)}
+ ${advanced?`<p class="muted">${bookMode==='scan'?'找出错件再盖章。':k==='py'?'手写 Python，核对每组输入的运行结果。':'根据现场数据推演，重开可以换一组数据。'}每篇保留最高星数。</p>`:entryCard(k)}
  <p class="muted">${k==='park'?'关卡根据专栏主题设计，链接定位到作者目录。':k==='ai'?'主课在前，扩展材料在后。部分案例保留原文英语。':''}点击标题联网阅读，写回信可记录自己的例子。</p>
  <div class="resources"><input type="search" id="find" aria-label="搜索本书" placeholder="${k==='ai'?'搜索标题、中文要点或回信…':'标题、章节或回信…'}" value="${esc(query)}"><select id="group" aria-label="按章节筛选"><option value="">全部章节</option>${sections.map(t=>`<option value="${esc(t)}" ${t===filterKey?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
  <div class="tabs bookTabs">${tab('filter:all',viewMode==='all','全部')}${tab('filter:open',viewMode==='open','未过关')}${tab('filter:review',viewMode==='review',(advanced?'补星 ':'复习 ')+reviewCount)}${tab('filter:star',viewMode==='star','收藏 '+starCount)}${tab('letters',reviewOnly,'我的回信')}</div>
@@ -143,7 +144,7 @@ function launchChapter(id,fromBook=false){
   <div class="recap"><b>本篇要点</b><br>${esc(recapText)}</div>
   <details class="trail"><summary>回顾这 ${n} 步</summary><ol>${trail.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
   <p class="muted">${assisted?'已加入逐篇复习。重新独立完成即可移出。':next!==undefined?'下一篇 · '+esc(CATALOG[k][next][1]):'本组任务完成，可以回到目录继续选关。'}</p>
-  <div class="actions"><button class="sub" data-go="backbook">回目录</button><button class="sub" data-go="extra:scan:${id}">错件稽查</button><button class="sub" data-go="restart">重练</button>
+  <div class="actions"><button class="sub" data-go="backbook">回目录</button><button class="sub" data-go="extra:scan:${id}">错件稽查</button>${hasLab(k,i)?`<button class="sub" data-go="extra:lab:${id}">实操工坊</button>`:''}<button class="sub" data-go="restart">重练</button>
   <button class="primary" data-go="${next!==undefined?'advance:'+k+'-'+next:'home'}">${next!==undefined?'下一篇':'回地图'} ${ic('next')}</button></div>`,'success')
  }
  function choose(key,text,on=false,done=false){
