@@ -28,6 +28,8 @@ def source_class(key, path):
             return 'book'
     if key == 'ai' and '_template' not in path.split('/'):
         for kind, pattern in {
+            'incident': r'interviews/scenarios/[^/]+/README\.md',
+            'field': r'(?:learning-paths/CAREER-PRACTICE|interviews/loops/inference-engineer)\.md',
             'phase': r'phases/[^/]+/[^/]+/docs/en\.md',
             'cert': r'certifications/[^/]+/lessons/[^/]+/docs/en\.md',
             'project': r'projects/[^/]+/stages/[^/]+/docs/en\.md',
@@ -51,6 +53,13 @@ def freeze(py, algo, park, ai):
             continue
         listing = subprocess.check_output(['git', '-C', root, 'ls-tree', '-rz', '--name-only', PINS[key][1]])
         for path in sorted(listing.decode().strip('\0').split('\0')):
+            # Each top-level entry is a standalone FAQ page, with an
+            # anchor in the pinned version of the upstream JSON.
+            if key == 'ai' and path == 'glossary/pages.json':
+                page = subprocess.check_output(['git', '-C', root, 'show', PINS[key][1] + ':' + path])
+                for n, line in enumerate(page.decode().splitlines(), 1):
+                    if re.match(r'^  "[^"]+": \{', line):
+                        yield key, 'faq', f'{path}#L{n}'
             kind = source_class(key, path)
             if kind:
                 yield key, kind, path

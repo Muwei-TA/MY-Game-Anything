@@ -1,5 +1,6 @@
 """Join every playable lesson to a unique, independently inventoried article."""
 import argparse
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -8,7 +9,17 @@ from urllib.parse import unquote
 from inventory import base_url, inventory
 
 BASE = dict(py=102, algo=99, park=196, ai=542)
-PACKS = ['py', 'algo', 'park', 'ai', 'cert', 'project', 'manual', 'interview', 'practice', 'sheet', 'compare', 'glossary']
+PACKS = ['py', 'algo', 'park', 'ai', 'cert', 'project', 'manual', 'interview', 'practice', 'sheet', 'compare', 'glossary', 'incident', 'field']
+
+
+# M8 saves address chapters by position. Only append, never reorder or
+# silently reassign an existing article to a different source URL.
+PINNED_ORDER = {
+    'py': (123, '5b21177ac394e464c49614107c922eed696b771e6ee460eeac3c9b1c81b8965a'),
+    'algo': (100, 'e3de9eb0cdad969e06b7d7ee3ef300e036b65fcb7a23ede3e982c89b3c31f873'),
+    'park': (347, 'e1a3da10d161c5aa44a33d34a1d764a87adfd43f05b96646d7cbfba677890b22'),
+    'ai': (2090, '9f257d8ddecc6b9543169c6b0d9238e04338768f4ea70aee3e5bab9a21319d0f'),
+}
 
 
 def require(condition, message):
@@ -75,6 +86,9 @@ def load(complete=False):
             if i < len(lessons[k]):
                 covered.add(src)
     if complete:
+        for k, (size, digest) in PINNED_ORDER.items():
+            urls = '\n'.join(ref[2] for ref in catalog[k][:size])
+            require(hashlib.sha256(urls.encode()).hexdigest() == digest, f'{k} changed an existing chapter ID')
         require(covered == expected.keys(), 'missing ' + str(len(expected.keys()-covered)) + ' articles')
     total = Counter(name for _, name, _ in directory)
     done = Counter(expected[url][1] for url in covered)
