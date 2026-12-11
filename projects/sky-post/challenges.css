@@ -1,0 +1,39 @@
+.tracks{display:flex;gap:6px;margin:12px 0;padding:5px;border:1px solid #b9d8d7;background:#e7f2f0;border-radius:15px}
+.tracks button{flex:1;min-height:43px;border-radius:11px;font-size:14px;font-weight:800;padding:6px 2px;color:#275360;line-height:1.5}
+.tracks small{display:block;font:650 12px/1.4 system-ui;font-variant-numeric:tabular-nums}
+.tracks button:hover{background:#fff}
+.tracks [aria-pressed=true],.tracks [aria-pressed=true]:hover{background:#116f68;color:white;box-shadow:0 2px 3px #19475733}
+.islecard~.tracks button{border:1px solid #b1ced1;background:white}
+.extraStage .mission h1{color:#193a54}
+.extraStage .boardhead{margin-bottom:6px}
+.extraStage .boardhead h2{color:#173552}
+.extraStage #arena{color:#193a54;margin-top:12px}
+.rating{font:900 40px/1.55 system-ui;color:#f6ad1e;-webkit-text-stroke:1.4px #8c5117;letter-spacing:5px}
+.ledger{background:#f7f4e9;border:1px solid #ddceb1;border-radius:16px;overflow:hidden}
+.ledgerTop,.ledgerTop span,.ledgerTop b{display:flex;align-items:center}
+.ledgerTop{justify-content:space-between;background:#20445e;color:#fff9e9;padding:12px 16px;font-size:15px}
+.ledgerTop span{font-size:13px;gap:5px;font-weight:750}
+.ledgerTop i{display:inline-block;width:20px;height:21px;background:#142f48;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.ledgerTop i.live{background:#ffcf61}
+.ledger p{font-size:14px;line-height:1.55;color:#52606a;margin:13px 16px 3px}
+.manifest{padding:4px 16px 8px;font-size:15px;line-height:1.5}
+.bundle{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:12px;align-items:center;padding:10px 0;border-top:1px dashed #cdbfa7;white-space:pre-wrap}
+.bundle:first-child{border:0}
+.sequence .bundle{grid-template-columns:76px minmax(0,1fr)}
+.bundle>div:first-child{font-weight:650}
+.bundle button{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:11px 13px;text-align:left;background:white;border-radius:11px;color:#175976;box-shadow:0 2px #c4d8db;border:1.5px solid #a6c7cd;font-weight:650;overflow-wrap:anywhere;min-height:46px}
+.bundle button:hover{background:#effcff;border-color:#168a83}
+.bundle button .ic{width:15px}
+.bundle.editing>button{background:#ffdf83;box-shadow:0 2px #c99242;border-color:#ba842b;color:#593d19}
+.alternates{display:grid;grid-column:1/-1;gap:8px;padding:11px;background:#dfebeb;border-radius:14px}
+.alternates button{font-weight:550}
+.alternates button:disabled{background:#dde9ea;opacity:.8;box-shadow:none}
+.scanControls{margin:15px 0 3px;justify-content:flex-end;flex-wrap:wrap}
+.scanControls #undoTag{margin-right:auto}
+@media(max-width:570px){
+.tracks button{font-size:13px}.ledgerTop{padding:10px 12px}.ledger p{font-size:13px;margin:10px 11px 3px}
+.manifest{padding:4px 10px 7px;font-size:14px}.bundle{grid-template-columns:minmax(0,1fr);gap:7px}.bundle button{padding:9px 10px}
+.sequence .bundle{grid-template-columns:57px minmax(0,1fr)}
+.scanControls{gap:6px}.scanControls .sub,.scanControls .primary{font-size:13px;padding:8px 11px;gap:4px}
+.scanControls .primary .ic{display:none}.extraStage .notice{font-size:13px}
+}

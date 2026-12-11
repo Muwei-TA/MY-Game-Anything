@@ -78,6 +78,46 @@ dialog{background:var(--paper);border:2px solid #234462;border-radius:24px;box-s
 @media(max-width:550px){.cards{grid-template-columns:1fr}.pairs .parcel{font-size:13px;padding:9px}.chapter .notetext{font-size:13px}}
 @media(max-width:365px){.tools .pill.bookPill span{font-size:12px}.bar .brand .crest{display:none}}
 @media(prefers-reduced-motion:reduce){.flight i.filled{animation:none}}
+
+.tracks{display:flex;gap:6px;margin:12px 0;padding:5px;border:1px solid #b9d8d7;background:#e7f2f0;border-radius:15px}
+.tracks button{flex:1;min-height:43px;border-radius:11px;font-size:14px;font-weight:800;padding:6px 2px;color:#275360;line-height:1.5}
+.tracks small{display:block;font:650 12px/1.4 system-ui;font-variant-numeric:tabular-nums}
+.tracks button:hover{background:#fff}
+.tracks [aria-pressed=true],.tracks [aria-pressed=true]:hover{background:#116f68;color:white;box-shadow:0 2px 3px #19475733}
+.islecard~.tracks button{border:1px solid #b1ced1;background:white}
+.extraStage .mission h1{color:#193a54}
+.extraStage .boardhead{margin-bottom:6px}
+.extraStage .boardhead h2{color:#173552}
+.extraStage #arena{color:#193a54;margin-top:12px}
+.rating{font:900 40px/1.55 system-ui;color:#f6ad1e;-webkit-text-stroke:1.4px #8c5117;letter-spacing:5px}
+.ledger{background:#f7f4e9;border:1px solid #ddceb1;border-radius:16px;overflow:hidden}
+.ledgerTop,.ledgerTop span,.ledgerTop b{display:flex;align-items:center}
+.ledgerTop{justify-content:space-between;background:#20445e;color:#fff9e9;padding:12px 16px;font-size:15px}
+.ledgerTop span{font-size:13px;gap:5px;font-weight:750}
+.ledgerTop i{display:inline-block;width:20px;height:21px;background:#142f48;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.ledgerTop i.live{background:#ffcf61}
+.ledger p{font-size:14px;line-height:1.55;color:#52606a;margin:13px 16px 3px}
+.manifest{padding:4px 16px 8px;font-size:15px;line-height:1.5}
+.bundle{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:12px;align-items:center;padding:10px 0;border-top:1px dashed #cdbfa7;white-space:pre-wrap}
+.bundle:first-child{border:0}
+.sequence .bundle{grid-template-columns:76px minmax(0,1fr)}
+.bundle>div:first-child{font-weight:650}
+.bundle button{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:11px 13px;text-align:left;background:white;border-radius:11px;color:#175976;box-shadow:0 2px #c4d8db;border:1.5px solid #a6c7cd;font-weight:650;overflow-wrap:anywhere;min-height:46px}
+.bundle button:hover{background:#effcff;border-color:#168a83}
+.bundle button .ic{width:15px}
+.bundle.editing>button{background:#ffdf83;box-shadow:0 2px #c99242;border-color:#ba842b;color:#593d19}
+.alternates{display:grid;grid-column:1/-1;gap:8px;padding:11px;background:#dfebeb;border-radius:14px}
+.alternates button{font-weight:550}
+.alternates button:disabled{background:#dde9ea;opacity:.8;box-shadow:none}
+.scanControls{margin:15px 0 3px;justify-content:flex-end;flex-wrap:wrap}
+.scanControls #undoTag{margin-right:auto}
+@media(max-width:570px){
+.tracks button{font-size:13px}.ledgerTop{padding:10px 12px}.ledger p{font-size:13px;margin:10px 11px 3px}
+.manifest{padding:4px 10px 7px;font-size:14px}.bundle{grid-template-columns:minmax(0,1fr);gap:7px}.bundle button{padding:9px 10px}
+.sequence .bundle{grid-template-columns:57px minmax(0,1fr)}
+.scanControls{gap:6px}.scanControls .sub,.scanControls .primary{font-size:13px;padding:8px 11px;gap:4px}
+.scanControls .primary .ic{display:none}.extraStage .notice{font-size:13px}
+}
 </style></head><body>
 <div id="app"></div><dialog id="modal"></dialog><div role="status" id="toast"></div>
 <script type="text/plain" id="python-engine">(function(){'use strict';var $jscomp=$jscomp||{};$jscomp.scope={};$jscomp.ASSUME_ES5=!1;$jscomp.ASSUME_NO_NATIVE_MAP=!1;$jscomp.ASSUME_NO_NATIVE_SET=!1;$jscomp.SIMPLE_FROUND_POLYFILL=!1;$jscomp.defineProperty=$jscomp.ASSUME_ES5||"function"==typeof Object.defineProperties?Object.defineProperty:function(m,q,a){m!=Array.prototype&&m!=Object.prototype&&(m[q]=a.value)};$jscomp.getGlobal=function(m){return"undefined"!=typeof window&&window===m?m:"undefined"!=typeof global&&null!=global?global:m};$jscomp.global=$jscomp.getGlobal(this);
@@ -2791,7 +2831,7 @@ ai:['AI 工程','星轨天文台','#6143a2','99% 21%','AI Engineering from Scrat
 final:['联合夜航','云海总局','#254a71','50% 42%','四岛联合任务','让最后一班飞艇带着正确的信件起飞。','']};
 const islands=['py','algo','park','ai'],routes=[...islands,...(C.final?['final']:[])],ids=routes.flatMap(k=>C[k].map((_,i)=>k+'-'+i)),count=ids.length;
 const num=i=>String(i).padStart(2,'0'),get=id=>{let [k,i]=id.split('-');return C[k][+i]},idOf=(k,i)=>k+'-'+i;
-const KEY='skypost.cn.1',blank=()=>({v:1,won:{},retry:{},notes:{},current:'py-0',audio:false,bookmarks:{},stars:{},chap:{},last:''});
+const KEY='skypost.cn.1',blank=()=>({v:1,won:{},retry:{},notes:{},current:'py-0',audio:false,bookmarks:{},stars:{},chap:{},medals:{scan:{}},last:''});
 let data=blank(),temporary=false,now='',dispose,ctx,readIsland='py',filterKey='',query='',reviewOnly=false,winLock=false,runner=0,toastTimer;
 function clean(raw){
  if(raw?.v!==1||!raw.won||!raw.notes)throw Error('文件格式不符');
@@ -2801,7 +2841,7 @@ function clean(raw){
  if(Number.isFinite(raw.won[id])&&raw.won[id]>0)d.won[id]=raw.won[id];
  for(const p of ['retry','stars','bookmarks'])if(raw[p]?.[id]===true)d[p][id]=true
  }
- for(let [id,s] of Object.entries(raw.notes)){let [k,n]=id.split(':');if(islands.includes(k)&&/^\d+$/.test(n)&&CATALOG[k][+n]&&typeof s==='string')d.notes[id]=s.slice(0,1600)}validProgress(raw,d);return d
+ for(let [id,s] of Object.entries(raw.notes)){let [k,n]=id.split(':');if(islands.includes(k)&&/^\d+$/.test(n)&&CATALOG[k][+n]&&typeof s==='string')d.notes[id]=s.slice(0,1600)}validProgress(raw,d);readMedals(raw,d);return d
 }
 // Included inside game.js at build time. Core stamps keep their original IDs.
 const modes={order:'航线编排',match:'信件配对',sort:'货物分流',patch:'修复工作台'};
@@ -2836,27 +2876,34 @@ function entryCard(k){
 }
 function shelf(k='py',keep=false){
  if(!islands.includes(k))k='py';
- if(!keep||k!==readIsland){filterKey='';query='';reviewOnly=false;viewMode='all';pageNo=bookScroll=dialogScroll=0}
+ if(!keep||k!==readIsland){bookMode='base';filterKey='';query='';reviewOnly=false;viewMode='all';pageNo=bookScroll=dialogScroll=0}
  readIsland=k;
- const entries=CATALOG[k],sections=Array.from(new Set(entries.map(r=>r[0])));
- dialog('逐篇闯关 · 教材与回信',`<div class="tabs">${islands.map(a=>tab('shelf:'+a,k===a,I[a][0])).join('')}</div>
+ const advanced=bookMode!=='base';
+ const available=(i)=>!advanced||extraOffers(bookMode,k,i);
+ const entries=CATALOG[k],sections=Array.from(new Set(entries.filter((_,i)=>available(i)).map(r=>r[0])));
+ const reviewCount=advanced?entries.filter((_,i)=>available(i)&&data.medals[bookMode][k+'-'+i]<3).length:chapterCount(k,2);
+ const starCount=entries.filter((_,i)=>available(i)&&(data.chap[k+'-'+i]&4)).length;
+ dialog('逐篇闯关 · 教材与回信',`<div class="tabs">${islands.map(a=>tab('track:'+bookMode+':'+a,k===a,I[a][0])).join('')}</div>
  <a class="bookTitle" href="https://github.com/${I[k][6]}" target="_blank" rel="noreferrer noopener">${I[k][4]} ${ic('ext')}</a>
- ${entryCard(k)}
+ ${extraMenu(k,bookMode)}
+ ${advanced?'<p class="muted">找出错件再盖章。每篇保留最高星数。</p>':entryCard(k)}
  <p class="muted">${k==='park'?'关卡根据专栏主题设计，链接定位到作者目录。':k==='ai'?'主课在前，扩展材料在后。部分案例保留原文英语。':''}点击标题联网阅读，写回信可记录自己的例子。</p>
  <div class="resources"><input type="search" id="find" aria-label="搜索本书" placeholder="${k==='ai'?'搜索标题、中文要点或回信…':'标题、章节或回信…'}" value="${esc(query)}"><select id="group" aria-label="按章节筛选"><option value="">全部章节</option>${sections.map(t=>`<option value="${esc(t)}" ${t===filterKey?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
- <div class="tabs bookTabs">${tab('filter:all',viewMode==='all','全部')}${tab('filter:open',viewMode==='open','未过关')}${tab('filter:review',viewMode==='review','复习 '+chapterCount(k,2))}${tab('filter:star',viewMode==='star','收藏 '+chapterCount(k,4))}${tab('letters',reviewOnly,'我的回信')}</div>
+ <div class="tabs bookTabs">${tab('filter:all',viewMode==='all','全部')}${tab('filter:open',viewMode==='open','未过关')}${tab('filter:review',viewMode==='review',(advanced?'补星 ':'复习 ')+reviewCount)}${tab('filter:star',viewMode==='star','收藏 '+starCount)}${tab('letters',reviewOnly,'我的回信')}</div>
  <div class="line"><strong id="found"></strong><div class="line right" id="pages"></div></div><div class="reading"></div>`);
  $('#find').oninput=e=>{query=e.target.value;pageNo=0;renderRows()};
  $('#group').onchange=e=>{filterKey=e.target.value;pageNo=0;renderRows()};
  const offset=bookScroll;renderRows();if(keep){$('.reading').scrollTop=offset;modal.scrollTop=dialogScroll}
 }
 function renderRows(){
- const k=readIsland,needle=query.trim().toLowerCase();
+ const k=readIsland,advanced=bookMode!=='base',needle=query.trim().toLowerCase();
  selection=[];
  CATALOG[k].forEach(([g,title],i)=>{
   const memo=data.notes[k+':'+i]||'',flags=data.chap[k+'-'+i]||0;
   if((filterKey&&filterKey!==g)||(reviewOnly&&!memo)||!(g+title+memo+(k==='ai'?LESSONS[k][i]?.goal||'':'')).toLowerCase().includes(needle))return;
-  if((viewMode==='review'&&!(flags&2))||(viewMode==='star'&&!(flags&4))||(viewMode==='open'&&((flags&1)||!LESSONS[k][i])))return;
+  if(advanced&&!extraOffers(bookMode,k,i))return;
+  const score=advanced?data.medals[bookMode][k+'-'+i]:flags&1;
+  if((viewMode==='review'&&!(advanced?score<3:flags&2))||(viewMode==='star'&&!(flags&4))||(viewMode==='open'&&(score||!LESSONS[k][i])))return;
   selection.push(i)
  });
  const n=selection.length,pages=Math.max(1,Math.ceil(n/chunkSize));
@@ -2865,7 +2912,10 @@ function renderRows(){
  $('#pages').innerHTML=pages<=1?'':`<button class="sub" data-go="page:-1" aria-label="上一页" ${pageNo===0?'disabled':''}>${ic('left')}</button>${pageNo+1} / ${pages}<button class="sub" data-go="page:1" aria-label="下一页" ${pageNo===pages-1?'disabled':''}>${ic('right')}</button>`;
  $('.reading').innerHTML=selection.slice(pageNo*chunkSize,(pageNo+1)*chunkSize).map(i=>{
   const [g,title,url]=CATALOG[k][i],memo=data.notes[k+':'+i],id=k+'-'+i,flags=data.chap[id]||0,lv=LESSONS[k][i];
-  return `<div class="resrow"><div><small>${num(i+1)} · ${esc(g)} ${flags&4?'★':''} ${flags&2?'· 待复习':''}</small><a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(title)} ↗</a></div><button data-go="write:${i}" class="sub">${memo?'看回信':'写回信'}</button>${lv?`<button class="launch ${flags&1?'done':''}" data-go="lesson:${id}">${flags&1?'✓ 重练':'闯关'}</button>`:''}</div>`
+  const score=advanced?data.medals[bookMode][id]:flags&1;
+  const summary=advanced?(score===undefined?'':score?'· '+score+' 星':'· 待重试'):flags&2?'· 待复习':'';
+  const link=advanced?'extra:'+bookMode+':'+id:'lesson:'+id;
+  return `<div class="resrow"><div><small>${num(i+1)} · ${esc(g)} ${flags&4?'★':''} ${summary}</small><a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(title)} ↗</a></div><button data-go="write:${i}" class="sub">${memo?'看回信':'写回信'}</button>${lv?`<button class="launch ${score?'done':''}" data-go="${link}">${score?'✓ 重练':advanced?'挑战':'闯关'}</button>`:''}</div>`
  }).join('')||'<p class="muted">这里暂时没有信件。可以清除筛选或更换章节。</p>';
  $('.reading').scrollTop=0
 }
@@ -2887,7 +2937,8 @@ function launchChapter(id,fromBook=false){
   const rank=selection.indexOf(i);
   if(rank>=0&&pageNo!==Math.floor(rank/chunkSize)){pageNo=Math.floor(rank/chunkSize);bookScroll=0}
  }
- if(k!==readIsland||!fromBook){
+ if(k!==readIsland||!fromBook||bookMode!=='base'){
+  bookMode='base';
   query=filterKey='';reviewOnly=false;viewMode='all';selection=[];pageNo=Math.floor(i/chunkSize);bookScroll=dialogScroll=0
  }
  cleanup();now='@'+id;readIsland=k;data.last=id;save();
@@ -2921,7 +2972,7 @@ function launchChapter(id,fromBook=false){
  function finish(){
   finished=true;winLock=true;
   const first=!(data.chap[id]&1);
-  data.chap[id]|=1;
+  data.chap[id]|=1;$('#atlasScore').textContent=totalDone()+' / '+bookCount();
   if(!assisted)data.chap[id]&=~2;
   save();tone([523,659,784,1046]);
   const scoped=selection.includes(i)&&selection.length<LESSONS[k].length;
@@ -2937,7 +2988,7 @@ function launchChapter(id,fromBook=false){
   <div class="recap"><b>本篇要点</b><br>${esc(recapText)}</div>
   <details class="trail"><summary>回顾这 ${n} 步</summary><ol>${trail.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
   <p class="muted">${assisted?'已加入逐篇复习。重新独立完成即可移出。':next!==undefined?'下一篇 · '+esc(CATALOG[k][next][1]):'本组任务完成，可以回到目录继续选关。'}</p>
-  <div class="actions"><button class="sub" data-go="backbook">回目录</button><button class="sub" data-go="restart">重练</button>
+  <div class="actions"><button class="sub" data-go="backbook">回目录</button><button class="sub" data-go="extra:scan:${id}">错件稽查</button><button class="sub" data-go="restart">重练</button>
   <button class="primary" data-go="${next!==undefined?'advance:'+k+'-'+next:'home'}">${next!==undefined?'下一篇':'回地图'} ${ic('next')}</button></div>`,'success')
  }
  function choose(key,text,on=false,done=false){
@@ -2978,6 +3029,202 @@ function launchChapter(id,fromBook=false){
  paint();note('可以先尝试，也可以打开随身手册查看规则。');scrollTo(0,0)
 }
 
+// The classic game and chapter flags keep their M6 identities. A medal is
+// a personal best: 0 is an attempted run, 1–3 are completed runs.
+const extraModes={scan:'错件稽查'};
+const extraOffers=(mode,k,i)=>mode==='scan'&&!!LESSONS[k]?.[i];
+let bookMode='base';
+function readMedals(raw,d){
+ for(const mode of Object.keys(extraModes)){
+  for(const [id,n] of Object.entries(raw.medals?.[mode]||{})){
+   if(hasChapter(id)&&Number.isInteger(n)&&n>=0&&n<=3&&extraOffers(mode,...id.split('-')))d.medals[mode][id]=n;
+  }
+ }
+}
+function mergeMedals(d){
+ for(const mode of Object.keys(extraModes)){
+  const records=data.medals[mode];
+  for(const [id,n] of Object.entries(d.medals[mode]))records[id]=Math.max(records[id]||0,n);
+ }
+}
+function recordRun(mode,id,n){
+ const records=data.medals[mode];
+ records[id]=Math.max(records[id]||0,n);
+ save();
+}
+function extraCount(mode,k){
+ let done=0,size=0;
+ for(let i=0;i<LESSONS[k].length;i++)if(extraOffers(mode,k,i)){
+  size++;if(data.medals[mode][k+'-'+i])done++
+ }
+ return [done,size];
+}
+function extraMenu(k,current){
+ const modes=Object.keys(extraModes).filter(m=>extraCount(m,k)[1]);
+ const choice=(m,label,n,size)=>`<button data-go="track:${m}:${k}" aria-pressed="${current===m}">${label}<small>${n} / ${size}</small></button>`;
+ return `<div class="tracks">${current?choice('base','逐篇投递',chapterCount(k),LESSONS[k].length):''}${modes.map(m=>choice(m,extraModes[m],...extraCount(m,k))).join('')}</div>`
+}
+function extraSummary(){
+ return Object.entries(extraModes).map(([m,name])=>`<div class="bookSummary"><b>${name}</b>${islands.map(k=>{
+  const [n,size]=extraCount(m,k);return size?tab('track:'+m+':'+k,false,I[k][0]+'　'+n+'/'+size):''
+ }).join('')}</div>`).join('')
+}
+function trackShelf(mode,k){
+ if(!islands.includes(k)||!(mode==='base'||Object.hasOwn(extraModes,mode)))return;
+ const same=k===readIsland&&modal.open&&!!$('#find');
+ if(!same){query=filterKey='';reviewOnly=false}
+ pageNo=bookScroll=dialogScroll=0;viewMode='all';readIsland=k;bookMode=mode;
+ shelf(k,true)
+}
+function launchExtra(mode,id){
+ if(!hasChapter(id))return;
+ const [k,j]=id.split('-'),i=+j;
+ if(!extraOffers(mode,k,i))return;
+ rememberScroll();
+ if(k!==readIsland||mode!==bookMode){
+  query=filterKey='';reviewOnly=false;viewMode='all';selection=[];bookScroll=dialogScroll=0
+ }
+ bookMode=mode;readIsland=k;
+ const indices=selection.includes(i)?selection.slice():LESSONS[k].map((_,x)=>x).filter(x=>extraOffers(mode,k,x));
+ const pos=indices.indexOf(i);
+ if(pageNo!==Math.floor(pos/chunkSize)){pageNo=Math.floor(pos/chunkSize);bookScroll=0}
+ const scope={query,filterKey,reviewOnly,viewMode,pageNo,bookScroll,dialogScroll};
+ function restore(){
+  ({query,filterKey,reviewOnly,viewMode,pageNo,bookScroll,dialogScroll}=scope);
+  selection=indices;bookMode=mode;readIsland=k
+ }
+ cleanup();now='@'+id;
+ const stamp=runner,[group,title,url]=CATALOG[k][i],lv=LESSONS[k][i];
+ const exercise=lv;
+ const control=(label,attr,icon)=>`<button class="sub" ${attr}>${ic(icon)}${label}</button>`;
+ const starText=()=>ic('star')+((data.chap[id]&4)?' 已收藏':' 收藏');
+ app.innerHTML=`<main class="stage chapter extraStage" style="--ink:${I[k][2]}">${top()}<div class="sheet">
+ <nav class="breadcrumb"><button data-go="home">${ic('left')} 地图</button>${ic('right')}<button data-extra="return">${I[k][1]} · 目录</button><button class="right" id="extraStar">${starText()}</button></nav>
+ <div class="stagegrid"><aside class="mission"><div class="miniart" style="--crop:${I[k][3]}"><div class="bn">${I[k][0]}　${num(i+1)} / ${LESSONS[k].length}</div></div>
+ <div class="kicker">${esc(group)}</div><h1>${esc(title)}</h1><p class="goal">${esc(exercise.goal)}</p>
+ <details class="readmore"><summary>随身手册 · 学习规则</summary><p>${esc(exercise.learn)}</p></details>
+ <a class="booklink" href="${esc(url)}" rel="noreferrer noopener" target="_blank">${ic('ext')} ${k==='park'?'作者目录':'查看教材'}</a></aside>
+ <section class="boardbox"><div class="boardhead"><h2>${extraModes[mode]}</h2><div class="actions">${control('重开','data-extra="retry"','reset')}</div></div>
+ <div id="arena"></div><div class="notice" role="status" id="feed"></div></section></div></div></main>`;
+ let finished=false;
+ const note=(text,style='')=>{
+  if(stamp!==runner||finished)return;
+  const feed=$('#feed');feed.className='notice '+style;
+  feed.innerHTML=ic(style==='bad'?'reset':style==='tip'?'bulb':'env')+'<div class="notetext">'+esc(text)+'</div>';
+ };
+ $('#extraStar').onclick=e=>{data.chap[id]^=4;save();e.currentTarget.innerHTML=starText()};
+ // Binding by element prevents a stale dialog or an unrelated shelf stealing this run.
+ function bind(){
+  document.querySelectorAll('[data-extra]').forEach(b=>b.onclick=()=>{
+   if(stamp!==runner)return;
+   restore();
+   if(b.dataset.extra==='return'){if(finished)home();shelf(k,true)}
+   else launchExtra(mode,b.dataset.extra==='retry'?id:b.dataset.extra)
+  })
+ }
+ const finish=(stars,message,log,failed=false)=>{
+  if(stamp!==runner||finished)return;
+  finished=winLock=true;
+  recordRun(mode,id,stars);
+  const best=data.medals[mode][id];
+  const next=indices.slice(pos+1).concat(indices.slice(0,pos)).find(x=>{
+   const prev=data.medals[mode][k+'-'+x];
+   return scope.viewMode==='review'?prev!==undefined&&prev<3:!prev
+  });
+  tone(failed?[349,294,220]:[523,659,784,1046]);
+  dialog(failed?'退回重整':extraModes[mode]+' · 送达',`
+   <div class="kicker">${esc(title)}</div>
+   <div class="rating" aria-label="本次 ${stars} 星">${'★'.repeat(stars)+'☆'.repeat(3-stars)}</div>
+   <h2 class="headline">${failed?'封签用完了':stars===3?'完美投递！':'投递完成！'}</h2>
+   <p class="muted">${esc(message)}　历史最佳 ${best} 星</p>
+   <div class="recap"><b>本篇要点</b><br>${esc(exercise.recap||exercise.learn)}</div>
+   <details class="trail" ${failed?'open':''}><summary>逐项复盘 · ${log.length} 条</summary><ol>${log.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol></details>
+   ${!failed&&next!==undefined?`<p class="muted">下一篇 · ${esc(CATALOG[k][next][1])}</p>`:''}
+   <div class="actions"><button class="sub" data-extra="return">回目录</button>
+   <button class="${failed||next===undefined?'primary':'sub'}" data-extra="retry">再来一次</button>
+   ${!failed&&next!==undefined?`<button class="primary" data-extra="${k}-${next}">下一篇 ${ic('next')}</button>`:''}</div>`,'success');
+  bind()
+ };
+ bind();
+ dispose=mountInspection($('#arena'),exercise,{note,finish,attempt:()=>recordRun(mode,id,0)});
+ scrollTo(0,0)
+}
+
+// Deal a damaged manifest. The player must fix it as a whole. Pair/sequence
+// moves are permutations, so the workload can never strand a required parcel.
+function mountInspection(el,lv,api){
+ const {items,kind,trap,explain}=lv,order=kind==='order',paired=order||kind==='match';
+ const rows=order?items.map((value,i)=>['第 '+(i+1)+' 步',value]):items;
+ if(order&&trap)rows.push(['不装船',trap]);
+ const target=rows.map(r=>r[1]),bins=Array.from(new Set(target)),n=rows.length;
+ const indices=rows.map((_,i)=>i),display=order?indices:shuffle(indices);
+ const options=rows.map(row=>shuffle(kind==='sort'?bins:row.slice(1)));
+ const draft=paired?shuffle(target,true):options.map(a=>a[0]);
+ const errors=()=>indices.filter(i=>draft[i]!==target[i]);
+ if(!errors().length){
+  const i=display[0];draft[i]=options[i].find(value=>value!==target[i])
+ }
+ const initial=draft.slice(),undo=[];
+ let remaining=3,active=-1,locked=false;
+ const advice=paired?'点两张白色标签交换位置。':'点白色标签，选择替换内容。';
+ const review=()=>display.map(i=>{
+  const wrong=draft[i]!==target[i];
+  const old=wrong?'仍错 · '+draft[i]:initial[i]!==target[i]?'原为 '+initial[i]:'原签正确';
+  return rows[i][0]+'\n'+old+' → '+target[i]+(explain?.[i]?'\n'+explain[i]:'')
+ });
+ function paint(focus){
+  el.innerHTML=`<div class="ledger"><div class="ledgerTop"><b>${ic('env')}　${order?'装船次序':kind==='sort'?'分拣清单':kind==='match'?'收件地址':'维修工单'}</b>
+  <span aria-label="剩余 ${remaining} 枚封签">封签　${[1,2,3].map(v=>`<i class="${v<=remaining?'live':''}"></i>`).join('')}</span></div>
+  <p>${advice}修好整单再盖章。误交扣一枚，也可花一枚请领班修一处。</p>
+  <div class="manifest ${order?'sequence':''}">${display.map(i=>`<div class="bundle ${i===active?'editing':''}"><div>${esc(rows[i][0])}</div>
+  <button aria-pressed="${i===active}" data-label="${i}">${esc(draft[i])}${ic(paired?'reset':'right')}</button>
+  ${i===active&&!paired?`<div class="alternates">${options[i].map((s,x)=>`<button data-alt="${x}" ${s===draft[i]?'disabled':''}>${esc(s)}</button>`).join('')}</div>`:''}</div>`).join('')}</div></div>
+  <div class="actions scanControls"><button class="sub" id="undoTag" ${undo.length?'':'disabled'}>撤销</button>
+  <button class="sub" id="fixTag" ${remaining===1?'disabled':''}>修一处 −1</button><button id="seal" class="primary sky">盖章发车 ${ic('next')}</button></div>`;
+  if(focus!=null)el.querySelector('[data-label="'+focus+'"]').focus({preventScroll:true})
+ }
+ const swap=(a,b)=>{[draft[a],draft[b]]=[draft[b],draft[a]]};
+ el.onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b||b.disabled||locked)return;
+  const {label,alt}=b.dataset;
+  if(label!==undefined){
+   const i=Number(label);
+   if(i===active)active=-1;
+   else if(paired&&active>=0){
+    undo.push(draft.slice());swap(active,i);active=-1;tone([622,784])
+   }else active=i;
+   paint(i);api.note(active<0?'核对完成后，点「盖章发车」。':paired?'再选另一张标签，与它交换。':'从下方选择替换标签。');
+   return
+  }
+  if(alt!==undefined&&active>=0){
+   undo.push(draft.slice());draft[active]=options[active][Number(alt)];
+   const i=active;active=-1;paint(i);api.note('标签已更新。可以继续修改，或盖章发车。');return
+  }
+  active=-1;
+  if(b.id==='undoTag'&&undo.length){
+   draft.splice(0,n,...undo.pop());paint();api.note('已撤销上一步。');return
+  }
+  const bad=errors();
+  if(b.id==='fixTag'&&remaining>1){
+   if(!bad.length){paint();api.note('领班确认无误，没有消耗封签。请盖章发车。');return}
+   const i=bad[0];
+   if(paired)swap(i,draft.indexOf(target[i]));else draft[i]=target[i];
+   remaining--;undo.length=0;api.attempt();paint();
+   api.note('领班修正了「'+rows[i][0]+'」 → '+target[i]+'。'+(explain?.[i]||lv.hint),'tip')
+  }else if(b.id==='seal'){
+   if(!bad.length||--remaining===0){
+    locked=true;
+    api.finish(remaining,bad.length?'还有 '+bad.length+' 处待修正。对照复盘再试一次。':'整单无误，保住 '+remaining+' 枚封签。',review(),!!bad.length);
+    return
+   }
+   api.attempt();tone([330,247]);paint();api.note('还剩 '+bad.length+' 处错误，扣除一枚封签。修改后再交。','bad')
+  }
+  $('#feed').scrollIntoView({block:'nearest'})
+ };
+ paint();api.note('这张运单至少有一处错误。撤销和修改都免费。')
+}
+
 try{const found=localStorage.getItem(KEY);if(found)data=clean(JSON.parse(found))}catch{temporary=true}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data));temporary=false}catch{temporary=true}}
 function toast(s){clearTimeout(toastTimer);let t=modal.open&&modal.querySelector('.toast')||$('#toast');t.textContent=s;toastTimer=setTimeout(()=>t.textContent='',3400)}
@@ -3006,7 +3253,7 @@ function dialog(title,html,cls=''){
 modal.className=cls;modal.innerHTML=`<div class="modhead"><h2 id="modtitle">${esc(title)}</h2><button class="round" aria-label="关闭" data-go="close">${ic('x')}</button></div><div class="modbody">${html}<div class="toast" role="status"></div></div>`;modal.setAttribute('aria-labelledby','modtitle');if(!modal.open)modal.showModal();modal.scrollTop=0
 }
 const lvButton=id=>{let [a,i]=id.split('-'),lv=get(id);return `<button class="lv ${data.won[id]?'won':data.current===id?'current':''}" data-go="play:${id}"><span class="num">${data.won[id]?ic('ok'):num(+i+1)}</span><div class="copy"><strong>${esc(lv.title)}</strong><small>${esc(lv.topic)}</small></div>${ic(data.bookmarks[id]?'star':'right')}</button>`};
-function isle(k){dialog(I[k][1]+' · '+I[k][0],`<div class="islecard"><div class="miniart" style="--crop:${I[k][3]}"></div><div><h3>${I[k][4]}</h3><p class="muted">${I[k][5]}</p><div class="doneTag">已送达 ${completed(k)} / ${C[k].length}</div></div></div>${entryCard(k)}<div class="level-list">${C[k].map((_,i)=>lvButton(idOf(k,i))).join('')}</div><div class="actions">${k!=='final'?`<button class="sub" data-go="shelf:${k}">${ic('book')} 查阅教材</button>`:''}${C.final&&k!=='final'?'<button class="sub final-btn" data-go="play:final-0">联合夜航　→</button>':''}</div>`)}
+function isle(k){dialog(I[k][1]+' · '+I[k][0],`<div class="islecard"><div class="miniart" style="--crop:${I[k][3]}"></div><div><h3>${I[k][4]}</h3><p class="muted">${I[k][5]}</p><div class="doneTag">已送达 ${completed(k)} / ${C[k].length}</div></div></div>${entryCard(k)}${extraMenu(k)}<div class="level-list">${C[k].map((_,i)=>lvButton(idOf(k,i))).join('')}</div><div class="actions">${k!=='final'?`<button class="sub" data-go="shelf:${k}">${ic('book')} 查阅教材</button>`:''}${C.final&&k!=='final'?'<button class="sub final-btn" data-go="play:final-0">联合夜航　→</button>':''}</div>`)}
 
 
 function play(id){
@@ -3048,12 +3295,12 @@ function album(mode='all'){
  dialog('邮票册',`<div class="tabs">${tab('album:all',mode==='all','已送达 '+earned()+' / '+count)}${tab('album:review',mode==='review','待复习 '+todo.length)}${tab('album:flag',mode==='flag','收藏 '+marks.length)}</div>
  ${mode==='all'?routes.map(k=>`<div class="line"><strong>${I[k][1]}</strong><span class="muted">${completed(k)} / ${C[k].length}</span></div><div class="stampgrid">${C[k].map((v,i)=>{let id=idOf(k,i);return `<button title="${esc(v.title)}" aria-label="${esc(v.title)}" class="seal ${data.won[id]?'won':''}" style="--tone:${I[k][2]}" data-go="play:${id}">${num(i+1)}</button>`}).join('')}</div>`).join(''):`<p class="muted" style="margin-bottom:12px">${mode==='review'?'看过提示或遇到错误的关卡会留在这里。重开后独立完成一次即可移出。':'在关卡上方点击星标，就能收在这里。'}</p><div class="level-list">${pick.map(lvButton).join('')}</div>`}
  <div class="bookSummary"><b>逐篇邮戳　${totalDone()} / ${bookCount()}</b>${islands.map(a=>`<button class="tab" data-go="shelf:${a}">${I[a][0]}　${chapterCount(a)}/${LESSONS[a].length}</button>`).join('')}</div>
- <div class="split"></div><p class="muted">${temporary?'当前浏览器限制了存储，关闭前请导出存档。':'进度保存在当前浏览器。更换设备或移动文件前，建议导出存档。'} 已写 ${Object.keys(data.notes).length} 封阅读回信。</p>
+ ${extraSummary()}<div class="split"></div><p class="muted">${temporary?'当前浏览器限制了存储，关闭前请导出存档。':'进度保存在当前浏览器。更换设备或移动文件前，建议导出存档。'} 已写 ${Object.keys(data.notes).length} 封阅读回信。</p>
  <div class="actions"><button class="primary" data-go="export">导出存档</button><button class="sub" data-go="import">合并存档</button>${C.final?'<button class="sub final-btn" data-go="play:final-0">联合夜航 →</button>':''}<input id="upload" type="file" accept=".json,application/json" hidden></div>`)
 }
 function exportSave(){let url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));let link=document.createElement('a');link.href=url;link.download='SkyPost-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
 async function importSave(f){
- if(!f)return;try{if(f.size>10000000)throw Error();let d=clean(JSON.parse(await f.text()));for(let key of ['won','stars','bookmarks','retry'])Object.assign(data[key],d[key]);for(let [k,v] of Object.entries(d.notes))if(!data.notes[k])data.notes[k]=v;for(const [id,flags] of Object.entries(d.chap))data.chap[id]|=flags;if(d.last)data.last=d.last;data.current=d.current;save();if(!now)home();else $('#score').textContent=earned()+' / '+count;$('#atlasScore').textContent=totalDone()+' / '+bookCount();album();toast('存档已合并，原有回信已保留。')}catch{toast('未能读取。请选择由云海邮局导出的 JSON 存档。')}}
+ if(!f)return;try{if(f.size>10000000)throw Error();let d=clean(JSON.parse(await f.text()));for(let key of ['won','stars','bookmarks','retry'])Object.assign(data[key],d[key]);for(let [k,v] of Object.entries(d.notes))if(!data.notes[k])data.notes[k]=v;for(const [id,flags] of Object.entries(d.chap))data.chap[id]|=flags;mergeMedals(d);if(d.last)data.last=d.last;data.current=d.current;save();if(!now)home();else $('#score').textContent=earned()+' / '+count;$('#atlasScore').textContent=totalDone()+' / '+bookCount();album();toast('存档已合并，原有回信已保留。')}catch{toast('未能读取。请选择由云海邮局导出的 JSON 存档。')}}
 function letter(i){
  let k=readIsland,[g,title,url]=CATALOG[k][i],memo=data.notes[k+':'+i]||'';
  dialog('阅读回信',`<div class="kicker">${esc(g)}</div><h3 style="margin:9px 0 14px">${esc(title)}</h3><p class="muted">合上原文，写给下一位邮差。这条规则能解决什么问题？举一个有效例子和一个会失败的例子。</p><textarea id="memo" class="letter" maxlength="1600" placeholder="用自己的话讲给另一位新手听…" aria-label="回信内容">${esc(memo)}</textarea>
@@ -3066,6 +3313,7 @@ function about(){
  <p>点击「开始投递」，把 <b>print</b> 和 <b>name</b> 依次放进两个空位，再按「运行投递」。想看看变量和文字的区别，可以先试一试带引号的 "name"。</p>
  <p>建议从起风邮局出发，再去齿轮钟楼、青叶货港和星轨天文台。点击地图上的岛可以自由选关。四条航线交汇在「联合夜航」，所有任务都可以反复练习。</p>
  <h3>怎么收集邮票？</h3><p>每关首次完成得一枚邮票。可以随时求助或重试，遇到困难的关卡会进入「邮票册 → 待复习」。重新独立通关可清除复习标记。邮票记录的是操作完成情况，建议再用自己的数据验证一遍。</p>
+ <h3>错件稽查</h3><p>点「逐篇闯关 → 错件稽查」。每张运单都有错误，配对和排序可以交换两张标签，分流和修复可以替换标签。误交一次或请领班帮忙一次各扣一枚封签。通关时每枚剩余封签换一星，按篇保留最高成绩。目录「补星」能找到尚未满星的尝试。中途退出会重开当篇。</p>
  <h3>学习范围与存档</h3><p>本作面向中文初学者，含 56 个精选任务、一次综合投递，另有 ${bookCount()} 个逐篇关卡。逐篇闯关可在目录筛选未过关、复习与收藏，邮戳和主线邮票分开记录。教材页含 ${Object.values(CATALOG).reduce((n,l)=>n+l.length,0)} 条学习索引，原文归各位作者所有，需联网查阅。游戏、代码运行和存档均在本机完成。请用浏览器打开下载的 HTML。移动文件或更换设备前可从邮票册导出进度。</p>
  <p>Python 工作台用 Skulpt 1.2.0 在浏览器运行内置语法子集。支持手写，也可以反复拼装积木。每道程序用三组样例检验，未覆盖全部输入，不支持文件、外部库或网络访问。其他关卡使用离线小数据和简化模型。</p>
  <h3>教材与署名</h3>
@@ -3075,7 +3323,7 @@ function about(){
 }
 document.addEventListener('click',ev=>{
  const btn=ev.target.closest('[data-go]');if(!btn)return;
- const [a,b]=btn.dataset.go.split(':');
+ const [a,b,c]=btn.dataset.go.split(':');
  if(a!=='sound'&&a!=='hint')tone([522]);
  switch(a){
  case 'home':home();break;
@@ -3086,6 +3334,8 @@ document.addEventListener('click',ev=>{
  case 'album':album(b);break;
  case 'about':about();break;
  case 'shelf':shelf(b||(now||data.last).replace('@','').split('-')[0]);break;
+ case 'track':trackShelf(b,c);break;
+ case 'extra':launchExtra(b,c);break;
  case 'resume':launchChapter(resumeID(b));break;
  case 'lesson':case 'advance':launchChapter(b,true);break;
  case 'page':pageNo+=Number(b);renderRows();break;
