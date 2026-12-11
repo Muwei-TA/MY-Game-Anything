@@ -2,3 +2,5 @@
 /issue*.png
 /win*.png
 /checked*.json
+
+/__pycache__/

@@ -1,0 +1,50 @@
+.bookStart{display:flex;align-items:center;background:#eaf6ed;border:1px solid #c3decf;gap:10px;padding:12px 14px;border-radius:15px;margin:12px 0 16px}
+.bookStart>div{flex:1;min-width:0;font-size:14px;line-height:1.5}
+.bookStart progress{display:block;width:100%;height:9px;margin-top:5px;accent-color:#137469}
+.bookStart .sub,.bookStart .primary{min-height:38px;padding:7px 13px;font-size:14px}
+.bookStart .ic{width:16px}.bookTitle{font-weight:800;font-size:17px}
+.bookTabs{margin-bottom:8px}.bookTabs .tab{font-size:13px;padding:7px 11px}
+.launch{min-width:66px;font-size:14px;color:white;font-weight:800;background:#107869;padding:9px 10px;border-radius:10px}
+.launch:hover{background:#075047}.launch.done{background:#e2f5ee;color:#075047}
+#pages{font-size:13px;white-space:nowrap}#pages .sub{min-height:32px;padding:4px 9px}
+.resrow>div,.chapter,.trail,.success .recap,.success .muted{overflow-wrap:anywhere}
+.chapter h1{font-size:clamp(20px,1.7vw,26px)}
+.chapter .goal,.parcel,.dispatch,.trail li,.chapter .notetext,.success .recap{white-space:pre-wrap}
+.chapter .goal{font-size:15px;line-height:1.66}
+.chapter .kicker{color:var(--ink)}
+.flight{display:flex;align-items:center;gap:6px;margin:0 0 10px;scroll-margin-top:10px}
+.flight span{color:var(--ink);display:flex;align-items:center;font-weight:850;margin-right:7px;font-size:15px}
+.flight i{height:10px;border-radius:5px;background:#e0eced;flex:1}
+.flight i.filled{background:#15947d;animation:postmark .26s ease-out}
+@keyframes postmark{0%{transform:translateY(-4px) scale(.8)}80%{transform:scale(1.08)}}
+.chapter #arena{margin:16px 0 0}
+.pairs,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pairs>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.parcel{position:relative;display:block;background:#f6fbff;border:1.5px solid #b2ced6;text-align:left;line-height:1.55;border-radius:14px;box-shadow:0 3px #cbdbdf;padding:14px 16px;font-size:15px;font-weight:650;overflow-wrap:anywhere;min-height:56px;flex:1}
+.pairs>div+div .parcel{background:#fffbf0;border-color:#dfcc9e;box-shadow:0 3px #e7ddc0}
+.parcel:not([disabled]):hover{border-color:var(--ink);transform:translateY(-1px)}
+.parcel.chosen{background:#ffe795;border-color:#b38325;box-shadow:0 3px #b38325}
+.chapter .parcel.sent{background:#e8f7ef;color:#11634f;border-color:#aad7c5;box-shadow:none;opacity:1}
+.parcel .ic{width:17px;margin-right:5px;vertical-align:middle}
+.chapter .parcel.miss{background:#ffebe2;border-color:#e68467;box-shadow:0 3px #e3b29f}
+.dispatch{font-weight:750;line-height:1.65;background:#203f5a;color:white;border-radius:14px;padding:16px 19px;white-space:pre-wrap;margin-bottom:14px;font-size:16px}
+.dispatch small{display:block;font-size:12px;letter-spacing:1px;color:#ffdc7b;margin-bottom:5px}
+.trail{margin:14px 0 2px;color:#315472;font-size:14px;line-height:1.6;text-align:left}
+.trail summary{font-weight:750;cursor:pointer}
+.trail ol{padding-left:22px}.trail li{margin:8px 0}
+.chapter .breadcrumb .right{margin-left:auto}
+.bookSummary{display:flex;align-items:center;gap:12px;margin:14px 0;font-size:14px;flex-wrap:wrap}
+@media(max-width:750px){
+.bookStart{padding:9px;gap:6px}.bookStart .sub,.bookStart .primary{padding:7px 10px;font-size:13px}
+.bookStart>div{font-size:13px}.bookStart .ic{display:none}
+.resrow{gap:5px}.resrow .sub,.launch{padding:6px 7px;font-size:12px;min-width:48px}
+.bookTabs .tab{padding:5px 8px;font-size:12px;min-height:34px}
+.pairs,.cards{gap:8px}.parcel{font-size:14px;padding:10px 11px;border-radius:11px}
+.dispatch{padding:12px 14px;font-size:15px}.chapter .boardhead h2{font-size:16px}
+.chapter .mission h1{font-size:19px}.chapter .breadcrumb{font-size:14px;gap:6px}
+.chapter .boardhead .sub{padding:7px 9px;font-size:13px}
+.tools .pill.bookPill span{display:inline;font-size:13px}.tools .pill.bookPill em,.tools .pill.bookPill .ic{display:none}
+}
+@media(max-width:550px){.cards{grid-template-columns:1fr}.pairs .parcel{font-size:13px;padding:9px}.chapter .notetext{font-size:13px}}
+@media(max-width:365px){.tools .pill.bookPill span{font-size:12px}.bar .brand .crest{display:none}}
+@media(prefers-reduced-motion:reduce){.flight i.filled{animation:none}}
