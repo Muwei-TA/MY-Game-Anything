@@ -1,0 +1,57 @@
+# 云海邮局
+
+一款供中文初学者自学的单人网页游戏。[下载 SkyPost.html](https://raw.githubusercontent.com/Muwei-TA/MY-Game-Anything/main/projects/sky-post/SkyPost.html)，保存后用新版 Chrome 或 Edge 打开。游戏与判题可离线运行，访问原始教材需要网络。
+
+![云海邮局的四座浮空岛](sky.png)
+
+## 怎么玩
+
+从起风邮局开始。先用积木拼出程序，接着试手写。算法、实战与 AI 航线可以独立选关。每枚邮票代表完成了一个任务，每关可重复练习。完成四条航线后，进入「邮票册 → 联合夜航」挑战综合投递。遇到错误或请求提示后，关卡会进入「待复习」。重开后独立过关可将它移出。
+
+建议每次选两关。先读任务描述并试一次，再展开知识手册。通关后用不同数据解释一次，最后打开「教材」给自己写一封回信。清除网页数据或换设备前，请在「邮票册」导出存档。合并时保留已有的同章回信。
+
+## 教材与内容
+
+| 航线 | 关卡 | 阅读索引 | 材料 |
+| --- | ---: | ---: | --- |
+| 起风邮局 | 20 | 102 | [骆昊 · Python-100-Days](https://github.com/jackfrued/Python-100-Days/tree/44b2575bf42a02d0a38d9dada3f60335c95c5ec2) |
+| 齿轮钟楼 | 12 | 99 | [Krahets · Hello 算法](https://github.com/krahets/hello-algo/tree/e6bd76fb753374929829a9cfb1d330d4c85ad82e) |
+| 青叶货港 | 12 | 196 | [Jack Cui · PythonPark](https://github.com/Jack-Cherish/PythonPark/tree/68ce4fdd3896a461d8c1a7024921a708ba28087d) |
+| 星轨天文台 | 12 | 542 | [Rohit Ghumare · AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch/tree/01eb60d5c8146f802016a4190e9a1952139eb2d8) |
+| 联合夜航 | 1 | — | 条件筛选、排队、去重与阈值判断 |
+
+游戏用原创故事和相互关联的任务演示所选概念。阅读索引覆盖面更广，保留上游标题和链接，未打包全文。Python 目录有合并天数及分篇，按文章计数。PythonPark 的链接定位到作者目录行，部分外部平台可能要求登录。算法相关改编内容按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 提供，改动包括中文叙事、交互操作与反馈。其余材料的权利以各自作者的声明为准。供个人非商业学习。
+
+## 构建与调试
+
+在本目录（`projects/sky-post/`）用 Python 3.9 或更新版运行以下命令。构建使用标准库，不下载依赖。
+
+~~~sh
+python3 build.py
+~~~
+
+输出的 SkyPost.html 可以单独分发给学习者，亦会生成一份带 ga.json 的 game-anything/sky-post-browser 游戏目录。没有外部服务、CDN 或模型密钥依赖。Python 关卡在 Web Worker 里运行 Skulpt 1.2.0 的 Python 3 子集，按三组样本对照打印结果。没有文件、网络或第三方导入练习。请只输入自己的练习代码。其余课程使用小型离线数据，旨在展示计算机制。样例通过不能证明对所有输入都正确，也不能衡量学习迁移。
+
+使用 [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything/tree/929cb38c57d500941ce1c23708132a995ba445a2) 0.1.1 创建工作区与浏览器工程，游戏规则及界面为独立实现，面向真人。调试时可在仓库根目录完成 npm ci 后，在本目录运行以下命令。限定在生成的 game 子目录。
+
+~~~sh
+node ../../harness/cli/ga.mjs serve game-anything/sky-post-browser/game --raw
+~~~
+
+也可直接打开 HTML。Game-Anything 默认的隔离预览会阻止 Skulpt 动态编译。无需更改浏览器安全设置。本作没有接入训练环境，也没有申请 GameHub 发布认证。
+
+## 源码与测试
+
+- shell.html、base.css、game.js 构成地图、关卡导航、存档及复习逻辑。sky.png 是原创地图插画。
+- py.js、algo.js、park.js、ai.js 和 finale.js 分别提供五段关卡。每关包含目标、讲解、提示、复盘、来源、交互和测试路径。catalog.js 保存书目索引。
+- worker.js、pybuiltins.js 与 py-engine/ 下的 Skulpt 运行时共同处理 Python。程序在本机新建的工作线程里执行，有输出上限和运行超时。组件授权见 licenses/ 和游戏内的「帮助」。
+- verify.cjs 用真实按钮逐步操作全部关卡。journey.cjs 检验错误答案、提示、手写代码、收藏、复习、回信、导出和跨浏览器上下文恢复。qa/ 保存本次测试结果。测试采用 Chromium 视口模拟，尚未在实体手机、Safari 或 Firefox 上验证。
+
+运行自动化测试需提前安装 Node.js、Playwright 1.65.1 及它使用的 Chromium。仅游玩无需安装这些依赖。
+
+~~~sh
+(cd ../.. && npm ci && npx --no-install playwright install --only-shell chromium)
+node verify.cjs
+node journey.cjs
+~~~
+
