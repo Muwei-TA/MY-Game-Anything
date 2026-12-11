@@ -6,7 +6,7 @@
 
 ## 逐篇闯关
 
-点「逐篇闯关」选择教材，或从岛上的「出发」开始。已开放 Python 的 123 关、Hello 算法的 100 关、PythonPark 17 栏的 347 关、AI 主课 542 关、认证课 67 关与项目实训 326 关，共 1,505 关。支持分流、配对、步骤排序和多步修复。打开随身手册可学习规则，按提示或答错后会加入本书的复习清单。每篇独立记邮戳，进度可随主线一起导出。原有回信与主线存档可继续使用。
+点击「逐篇闯关」选择教材，或从岛上的「出发」开始。四套教材共 **2,583 个逐篇任务**，另保留 **57 个经典主线任务**。每个逐篇任务都有自己的来源、规则、操作和复盘。点开随身手册学习规则，答错或使用提示后可到本书的「复习」重练。逐篇邮戳与主线邮票分别统计，可以一起导出。旧存档可继续使用。
 
 [逐篇清单与统计口径](COVERAGE.md) · [来源路径](sources.tsv) · 用 `python3 check_lessons.py` 查看已接入篇数。
 
@@ -16,17 +16,19 @@
 
 建议每次选两关。先读任务描述并试一次，再展开知识手册。通关后用不同数据解释一次，最后打开「逐篇闯关」给自己写一封回信。清除网页数据或换设备前，请在「邮票册」导出存档。合并时保留已有的同章回信。
 
-## 经典主线与首版阅读索引
+## 教材与内容
 
-| 航线 | 关卡 | 阅读索引 | 材料 |
+| 航线 | 经典主线 | 逐篇任务 | 来源与版本 |
 | --- | ---: | ---: | --- |
-| 起风邮局 | 20 | 102 | [骆昊 · Python-100-Days](https://github.com/jackfrued/Python-100-Days/tree/44b2575bf42a02d0a38d9dada3f60335c95c5ec2) |
-| 齿轮钟楼 | 12 | 99 | [Krahets · Hello 算法](https://github.com/krahets/hello-algo/tree/e6bd76fb753374929829a9cfb1d330d4c85ad82e) |
-| 青叶货港 | 12 | 196 | [Jack Cui · PythonPark](https://github.com/Jack-Cherish/PythonPark/tree/68ce4fdd3896a461d8c1a7024921a708ba28087d) |
-| 星轨天文台 | 12 | 542 | [Rohit Ghumare · AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch/tree/01eb60d5c8146f802016a4190e9a1952139eb2d8) |
+| 起风邮局 | 20 | 123 | [骆昊 · Python-100-Days](https://github.com/jackfrued/Python-100-Days/tree/44b2575bf42a02d0a38d9dada3f60335c95c5ec2) |
+| 齿轮钟楼 | 12 | 100 | [Krahets · Hello 算法](https://github.com/krahets/hello-algo/tree/e6bd76fb753374929829a9cfb1d330d4c85ad82e) |
+| 青叶货港 | 12 | 347 | [Jack Cui · PythonPark](https://github.com/Jack-Cherish/PythonPark/tree/68ce4fdd3896a461d8c1a7024921a708ba28087d) |
+| 星轨天文台 | 12 | 2,013 | [Rohit Ghumare · AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch/tree/01eb60d5c8146f802016a4190e9a1952139eb2d8) |
 | 联合夜航 | 1 | — | 条件筛选、排队、去重与阈值判断 |
 
-游戏用原创故事和相互关联的任务演示所选概念。阅读索引覆盖面更广，保留上游标题和链接，未打包全文。Python 目录有合并天数及分篇，按文章计数。PythonPark 的链接定位到作者目录行，部分外部平台可能要求登录。算法相关改编内容按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 提供，改动包括中文叙事、交互操作与反馈。其余材料的权利以各自作者的声明为准。供个人非商业学习。
+逐篇任务用一个小场景练习该篇的关键概念，包含步骤排序、信件配对、货物分流和多步修复。长项目的每一阶段有独立任务，练习使用模拟数据，完整项目实现、原课实验和阅读需回到原仓库。
+
+Python 的合并天数及分篇按文章计数。第 59、60、100 天为导读，练习按导读指向的主题设计。PythonPark 的条目包括技术文章、视频、随笔与资源分享，按专栏主题编写，链接定位到作者目录行，未逐篇核实外部平台全文。算法相关改编内容按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 提供，改动包括中文叙事、交互操作与反馈。其余材料的权利以各自作者的声明为准。供个人非商业学习。
 
 AI 部分按固定版本的 MIT 授权选用课程练习、选项、解释与术语表，改编为中文导读、连线和多步判断。英文原题保留了上游的技术用语和时间语境。认证练习供自学。授权见 [AI-Engineering.txt](licenses/AI-Engineering.txt)。
 
@@ -51,14 +53,15 @@ node ../../harness/cli/ga.mjs serve game-anything/sky-post-browser/game --raw
 ## 源码与测试
 
 - shell.html、base.css、game.js 构成地图、关卡导航、存档及复习逻辑。sky.png 是原创地图插画。
-- py.js、algo.js、park.js、ai.js 和 finale.js 分别提供五段关卡。每关包含目标、讲解、提示、复盘、来源、交互和测试路径。catalog.js 保存书目索引。
+- py.js、algo.js、park.js、ai.js 和 finale.js 分别提供五段关卡。每关包含目标、讲解、提示、复盘、来源、交互和测试路径。catalog.js 保留首版索引顺序。新增单元保存在 lessons/ 下，atlas.js 与 atlas.css 提供逐篇交互。构建时把关卡和书目按固定顺序嵌入 HTML。
 - worker.js、pybuiltins.js 与 py-engine/ 下的 Skulpt 运行时共同处理 Python。程序在本机新建的工作线程里执行，有输出上限和运行超时。组件授权见 licenses/ 和游戏内的「帮助」。
-- verify.cjs 用真实按钮逐步操作全部关卡。journey.cjs 检验错误答案、提示、手写代码、收藏、复习、回信、导出和跨浏览器上下文恢复。qa/ 保存本次测试结果。测试采用 Chromium 视口模拟，尚未在实体手机、Safari 或 Firefox 上验证。
+- verify.cjs 逐步操作 57 关经典主线。verify-atlas.cjs 在两种宽度下逐篇操作，每关先故意选错、用提示、重试，再验证正确路径与存档恢复。journey.cjs 检验错误答案、提示、手写代码、收藏、复习、回信、导出和跨浏览器上下文恢复。qa/ 保存本次测试结果。测试采用 Chromium 视口模拟，尚未在实体手机、Safari 或 Firefox 上验证。
 
 运行自动化测试需提前安装 Node.js、Playwright 1.65.1 及它使用的 Chromium。仅游玩无需安装这些依赖。
 
 ~~~sh
 (cd ../.. && npm ci && npx --no-install playwright install --only-shell chromium)
+python3 check_lessons.py --complete
 node verify.cjs
 node journey.cjs
 node verify-atlas.cjs
