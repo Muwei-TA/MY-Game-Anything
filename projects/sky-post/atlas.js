@@ -24,6 +24,16 @@ function resumeID(k){
  }
  return k+'-'+start
 }
+// A checkpoint points to a chapter, never a partially edited answer.
+// Filtered shelves wrap inside their own selection and skip completed chapters.
+function nextSelected(k){
+ if(!selection.length)return;
+ const base=bookMode==='base',mark=base?data.last:data.ports[bookMode+'-'+k];
+ const rank=mark?.startsWith(k+'-')?selection.indexOf(Number(mark.split('-')[1])):-1;
+ const start=Math.max(0,rank),list=selection.slice(start).concat(selection.slice(0,start));
+ if(viewMode==='review')return list[0];
+ return list.find(i=>base?!(data.chap[k+'-'+i]&1):!data.medals[bookMode][k+'-'+i])??list[0]
+}
 function entryCard(k){
  if(!LESSONS[k]?.length)return '';
  const progress=chapterCount(k),size=LESSONS[k].length;
@@ -42,9 +52,9 @@ function shelf(k='py',keep=false){
  dialog('逐篇闯关 · 教材与回信',`<div class="tabs">${islands.map(a=>tab('track:'+bookMode+':'+a,k===a,I[a][0])).join('')}</div>
  <a class="bookTitle" href="https://github.com/${I[k][6]}" target="_blank" rel="noreferrer noopener">${I[k][4]} ${ic('ext')}</a>
  ${extraMenu(k,bookMode)}
- ${advanced?`<p class="muted">${bookMode==='scan'?'找出错件再盖章。':k==='py'?'手写 Python，核对每组输入的运行结果。':'根据现场数据推演，重开可以换一组数据。'}每篇保留最高星数。</p>`:entryCard(k)}
+ ${advanced?`<p class="muted">${bookMode==='scan'?'找出错件再盖章。':k==='py'?'手写 Python，核对每组输入的运行结果。':'根据现场数据推演，重开可以换一组数据。'}每篇保留最高星数。</p><div id="quickTrack"></div>`:entryCard(k)}
  <p class="muted">${k==='park'?'关卡根据专栏主题设计，链接定位到作者目录。':k==='ai'?'主课在前，扩展材料在后。部分案例保留原文英语。':''}点击标题联网阅读，写回信可记录自己的例子。</p>
- <div class="resources"><input type="search" id="find" aria-label="搜索本书" placeholder="${k==='ai'?'搜索标题、中文要点或回信…':'标题、章节或回信…'}" value="${esc(query)}"><select id="group" aria-label="按章节筛选"><option value="">全部章节</option>${sections.map(t=>`<option value="${esc(t)}" ${t===filterKey?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+ <div class="resources"><input type="search" id="find" aria-label="搜索本书" placeholder="篇号 #12、标题、章节或回信…" value="${esc(query)}"><select id="group" aria-label="按章节筛选"><option value="">全部章节</option>${sections.map(t=>`<option value="${esc(t)}" ${t===filterKey?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
  <div class="tabs bookTabs">${tab('filter:all',viewMode==='all','全部')}${tab('filter:open',viewMode==='open','未过关')}${tab('filter:review',viewMode==='review',(advanced?'补星 ':'复习 ')+reviewCount)}${tab('filter:star',viewMode==='star','收藏 '+starCount)}${tab('letters',reviewOnly,'我的回信')}</div>
  <div class="line"><strong id="found"></strong><div class="line right" id="pages"></div></div><div class="reading"></div>`);
  $('#find').oninput=e=>{query=e.target.value;pageNo=0;renderRows()};
@@ -53,10 +63,16 @@ function shelf(k='py',keep=false){
 }
 function renderRows(){
  const k=readIsland,advanced=bookMode!=='base',needle=query.trim().toLowerCase();
+ const number=/^#\d+$/.test(needle)?Number(needle.slice(1)):null;
  selection=[];
  CATALOG[k].forEach(([g,title],i)=>{
   const memo=data.notes[k+':'+i]||'',flags=data.chap[k+'-'+i]||0;
-  if((filterKey&&filterKey!==g)||(reviewOnly&&!memo)||!(g+title+memo+(k==='ai'?LESSONS[k][i]?.goal||'':'')).toLowerCase().includes(needle))return;
+  if((filterKey&&filterKey!==g)||(reviewOnly&&!memo))return;
+  if(number!==null){if(number!==i+1)return}
+  else if(needle){
+   const unit=LESSONS[k][i],body=k==='ai'?[unit.goal,unit.learn,...(unit.explain||[])].join(' '):'';
+   if(![g,title,memo,body].join(' ').toLowerCase().includes(needle))return
+  }
   if(advanced&&!extraOffers(bookMode,k,i))return;
   const score=advanced?data.medals[bookMode][k+'-'+i]:flags&1;
   if((viewMode==='review'&&!(advanced?score<3:flags&2))||(viewMode==='star'&&!(flags&4))||(viewMode==='open'&&(score||!LESSONS[k][i])))return;
@@ -65,6 +81,15 @@ function renderRows(){
  const n=selection.length,pages=Math.max(1,Math.ceil(n/chunkSize));
  pageNo=Math.min(Math.max(0,pageNo),pages-1);bookScroll=0;
  $('#found').textContent=n+' 篇';
+ const next=nextSelected(k);
+ if(advanced){
+  const label=viewMode==='review'?'补星':data.ports[bookMode+'-'+k]?'继续':'出发';
+  $('#quickTrack').innerHTML=next===undefined?'':`<button data-go="nextTrack"><b>${label} · ${num(next+1)}</b><span>${esc(CATALOG[k][next][1])}</span>${ic('next')}</button>`;
+ }else{
+  const b=modal.querySelector('[data-go="resume:'+k+'"]');
+  b.disabled=next===undefined;
+  if(next!==undefined)b.title='第 '+(next+1)+' 篇 · '+CATALOG[k][next][1];else b.title='当前没有符合条件的篇目'
+ }
  $('#pages').innerHTML=pages<=1?'':`<button class="sub" data-go="page:-1" aria-label="上一页" ${pageNo===0?'disabled':''}>${ic('left')}</button>${pageNo+1} / ${pages}<button class="sub" data-go="page:1" aria-label="下一页" ${pageNo===pages-1?'disabled':''}>${ic('right')}</button>`;
  $('.reading').innerHTML=selection.slice(pageNo*chunkSize,(pageNo+1)*chunkSize).map(i=>{
   const [g,title,url]=CATALOG[k][i],memo=data.notes[k+':'+i],id=k+'-'+i,flags=data.chap[id]||0,lv=LESSONS[k][i];

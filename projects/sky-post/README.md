@@ -10,6 +10,19 @@
 
 [逐篇清单与统计口径](COVERAGE.md) · [来源路径](sources.tsv) · 用 `python3 check_lessons.py` 查看已接入篇数。
 
+## M10 · 从上次的篇目继续
+
+选中教材和玩法，在搜索框输入井号和本书篇号就能直达，例如 `#2016`。也可以搜 AI 课程的中文要点、手册和分步解释。75 篇原先缺少分步解释的 AI 关卡补写了 225 步中文决策与反馈。其它部分课程仍保留英文原题。
+
+| 动手写一段代码 | 推演一次查找 | 诊断一次内存不足 |
+| --- | --- | --- |
+| [![Python 装袋](docs/python-workshop.jpg)](docs/python-workshop.jpg) | [![二分查找](docs/binary-search.jpg)](docs/binary-search.jpg) | [![内存不足](docs/cache-inspection.jpg)](docs/cache-inspection.jpg) |
+| Python 基础 → 实操工坊 → `#4` | 算法与结构 → 实操工坊 → `#52` | AI 工程 → 错件稽查 → `#2016` |
+
+每本书的稽查与工坊各自记住最近进入的篇目。再次进入对应目录，点黄色条可以继续未完成的篇目。完成后优先找下一个未过关的篇目。使用章节、查询或收藏筛选时，继续按钮只在筛选结果内选关。重开会重新生成题面，已获星数保留。点击「邮票册」可导出与合并进度。
+
+[查看离线版验收记录及限制](qa/m10.md)
+
 ## M9 · 实操工坊
 
 打开「逐篇闯关 → 实操工坊」后，目录只保留能实操的篇目。可以先试起风邮局第 4 天，装袋时处理空袋、整除和有余量三种情况。想练二分查找，到齿轮钟楼搜「二分查找」。要做模型手算，在 AI 工程选择「练习 · 手算与排错」。
@@ -98,5 +111,6 @@ node test-py-lab.cjs
 node test-algo-lab.cjs
 node test-data-lab.cjs
 node verify-lab.cjs
+node verify-resume.cjs
 ~~~
 

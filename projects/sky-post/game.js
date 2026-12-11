@@ -26,7 +26,7 @@ ai:['AI 工程','星轨天文台','#6143a2','99% 21%','AI Engineering from Scrat
 final:['联合夜航','云海总局','#254a71','50% 42%','四岛联合任务','让最后一班飞艇带着正确的信件起飞。','']};
 const islands=['py','algo','park','ai'],routes=[...islands,...(C.final?['final']:[])],ids=routes.flatMap(k=>C[k].map((_,i)=>k+'-'+i)),count=ids.length;
 const num=i=>String(i).padStart(2,'0'),get=id=>{let [k,i]=id.split('-');return C[k][+i]},idOf=(k,i)=>k+'-'+i;
-const KEY='skypost.cn.1',blank=()=>({v:1,won:{},retry:{},notes:{},current:'py-0',audio:false,bookmarks:{},stars:{},chap:{},medals:{scan:{},lab:{}},last:''});
+const KEY='skypost.cn.1',blank=()=>({v:1,won:{},retry:{},notes:{},current:'py-0',audio:false,bookmarks:{},stars:{},chap:{},medals:{scan:{},lab:{}},ports:{},last:''});
 let data=blank(),temporary=false,now='',dispose,ctx,readIsland='py',filterKey='',query='',reviewOnly=false,winLock=false,runner=0,toastTimer;
 function clean(raw){
  if(raw?.v!==1||!raw.won||!raw.notes)throw Error('文件格式不符');
@@ -151,7 +151,18 @@ document.addEventListener('click',ev=>{
  case 'shelf':shelf(b||(now||data.last).replace('@','').split('-')[0]);break;
  case 'track':trackShelf(b,c);break;
  case 'extra':launchExtra(b,c);break;
- case 'resume':launchChapter(resumeID(b));break;
+ case 'resume':{
+  if(modal.open&&$('#find')&&readIsland===b&&bookMode==='base'){
+   const selected=nextSelected(b);
+   if(selected!==undefined)launchChapter(b+'-'+selected,true);
+  }else launchChapter(resumeID(b));
+  break
+ }
+ case 'nextTrack':{
+  const selected=nextSelected(readIsland);
+  if(selected!==undefined)launchExtra(bookMode,readIsland+'-'+selected);
+  break
+ }
  case 'lesson':case 'advance':launchChapter(b,true);break;
  case 'page':pageNo+=Number(b);renderRows();break;
  case 'filter':viewMode=b;pageNo=bookScroll=dialogScroll=0;shelf(readIsland,true);break;

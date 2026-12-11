@@ -37,3 +37,7 @@
 .scanControls{gap:6px}.scanControls .sub,.scanControls .primary{font-size:13px;padding:8px 11px;gap:4px}
 .scanControls .primary .ic{display:none}.extraStage .notice{font-size:13px}
 }
+
+#quickTrack button{display:flex;align-items:center;gap:11px;min-height:44px;max-width:100%;width:100%;background:#fff1cc;border:1px solid #e7c074;color:#173552;padding:9px 12px;border-radius:12px;font-size:14px;text-align:left;margin:7px 0}
+#quickTrack b{white-space:nowrap}#quickTrack span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#quickTrack svg{margin-left:auto;width:17px}
+#quickTrack button:hover{background:#ffe4a0}

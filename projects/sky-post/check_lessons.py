@@ -35,6 +35,10 @@ def check_puzzle(lesson, label):
     require(all(valid_text(lesson.get(k)) for k in ['learn', 'goal', 'hint']), label + ' missing briefing')
     cards = lesson['items']
     kind = lesson['kind']
+    if 'explain' in lesson:
+        notes = lesson['explain']
+        require(isinstance(notes, list) and len(notes) == len(cards) and all(map(valid_text, notes)),
+                label + ' invalid explanations')
     require(kind in ('patch', 'match', 'order', 'sort'), label + ' unknown puzzle')
     require(2 <= len(cards) <= 12, label + ' length')
     if kind == 'order':

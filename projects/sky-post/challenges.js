@@ -5,12 +5,17 @@ const extraOffers=(mode,k,i)=>mode==='lab'?hasLab(k,i):mode==='scan'&&!!LESSONS[
 let bookMode='base';
 function readMedals(raw,d){
  for(const mode of Object.keys(extraModes)){
+  for(const k of islands){
+   const slot=mode+'-'+k,id=raw.ports?.[slot];
+   if(hasChapter(id)&&id.startsWith(k+'-')&&extraOffers(mode,...id.split('-')))d.ports[slot]=id
+  }
   for(const [id,n] of Object.entries(raw.medals?.[mode]||{})){
    if(hasChapter(id)&&Number.isInteger(n)&&n>=0&&n<=3&&extraOffers(mode,...id.split('-')))d.medals[mode][id]=n;
   }
  }
 }
 function mergeMedals(d){
+ Object.assign(data.ports,d.ports);
  for(const mode of Object.keys(extraModes)){
   const records=data.medals[mode];
   for(const [id,n] of Object.entries(d.medals[mode]))records[id]=Math.max(records[id]||0,n);
@@ -62,7 +67,7 @@ function launchExtra(mode,id){
   ({query,filterKey,reviewOnly,viewMode,pageNo,bookScroll,dialogScroll}=scope);
   selection=indices;bookMode=mode;readIsland=k
  }
- cleanup();now='@'+id;
+ cleanup();now='@'+id;data.ports[mode+'-'+k]=id;save();
  const stamp=runner,[group,title,url]=CATALOG[k][i],lv=LESSONS[k][i];
  const exercise=mode==='lab'?labFor(k,i):lv;
  const heading=mode==='scan'?extraModes.scan:({py:'Python 实写',algo:'算法推演',park:'货港实验',ai:'数据实验'})[k];
